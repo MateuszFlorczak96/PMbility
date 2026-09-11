@@ -1,4 +1,16 @@
+import { BlogBrowser } from "./BlogBrowser";
+
 type Locale = "pl" | "en";
+
+export type BlogPost = {
+  title: string;
+  excerpt: string;
+  image?: string;
+  visualLabel?: string;
+  href: string;
+  category: string;
+  readMore: string;
+};
 
 type BlogCopy = {
   locale: Locale;
@@ -13,15 +25,7 @@ type BlogCopy = {
   searchLabel: string;
   searchPlaceholder: string;
   featuredLabel: string;
-  posts: Array<{
-    title: string;
-    excerpt: string;
-    image?: string;
-    visualLabel?: string;
-    href: string;
-    category: string;
-    readMore: string;
-  }>;
+  posts: BlogPost[];
   contactTitle: string;
   contactDetails: Array<{ label: string; href: string }>;
 };
@@ -1069,36 +1073,16 @@ export function BlogPage({ locale }: { locale: Locale }) {
         </div>
       </nav>
 
-      <section className="blog-hero">
-        <div>
-          <p className="eyebrow">{copy.heroEyebrow}</p>
-          <h1>{copy.heroTitle}</h1>
-          <p className="lead">{copy.heroText}</p>
-        </div>
-        <div className="blog-search">
-          <label htmlFor="blog-search">{copy.searchLabel}</label>
-          <input id="blog-search" type="search" placeholder={copy.searchPlaceholder} />
-        </div>
-      </section>
-
-      <section className="section">
-        <div className="section-header">
-          <h2>{copy.featuredLabel}</h2>
-        </div>
-        <div className="blog-grid">
-          {copy.posts.map((post) => (
-            <article className="blog-card" key={post.title}>
-              {post.image ? <img src={post.image} alt="" /> : <div className="blog-card-visual">{post.visualLabel}</div>}
-              <div className="blog-card-body">
-                <span>{post.category}</span>
-                <h3>{post.title}</h3>
-                <p>{post.excerpt}</p>
-                <a href={post.href}>{post.readMore}</a>
-              </div>
-            </article>
-          ))}
-        </div>
-      </section>
+      <BlogBrowser
+        posts={copy.posts}
+        heroEyebrow={copy.heroEyebrow}
+        heroTitle={copy.heroTitle}
+        heroText={copy.heroText}
+        searchLabel={copy.searchLabel}
+        searchPlaceholder={copy.searchPlaceholder}
+        featuredLabel={copy.featuredLabel}
+        locale={locale}
+      />
 
       <section className="section" id="contact">
         <div className="contact-band compact">
