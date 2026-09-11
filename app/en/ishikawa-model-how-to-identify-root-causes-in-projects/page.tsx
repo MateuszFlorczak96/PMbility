@@ -1,0 +1,19 @@
+import type { Metadata } from "next";
+import { IshikawaArticlePage } from "../../../components/IshikawaArticlePage";
+
+export const metadata: Metadata = {
+  title: "Ishikawa model - identify root causes in projects | PMbility",
+  description:
+    "Learn the Ishikawa model, fishbone diagram, 6M classification, and how to analyze root causes in projects.",
+  alternates: {
+    canonical: "/en/ishikawa-model-how-to-identify-root-causes-in-projects",
+    languages: {
+      pl: "/pl/model-ishikawy-jak-zidentyfikowac-przyczyny-problemow-w-projekcie",
+      en: "/en/ishikawa-model-how-to-identify-root-causes-in-projects"
+    }
+  }
+};
+
+export default function EnglishIshikawaArticlePage() {
+  return <IshikawaArticlePage locale="en" />;
+}
