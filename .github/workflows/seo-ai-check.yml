@@ -1,0 +1,49 @@
+name: Verify prepared PMbility SEO changes
+on:
+  push:
+    branches: [codex/seo-ai-foundations]
+    paths: [seo-ai.patch, .github/workflows/seo-ai-check.yml]
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - name: Confirm baseline and prepared patch
+        run: |
+          git diff --exit-code 397a09d688ccb190f12ce092d22a7e877d8259ad HEAD -- . ':(exclude)seo-ai.patch' ':(exclude).github/workflows/seo-ai-check.yml'
+          echo 'ff338f215b339ed1de31e858783c5c756a028b46dbdb14671a627b3c075bf1d6  seo-ai.patch' | sha256sum --check
+      - uses: actions/setup-node@v6
+        with:
+          node-version: '24'
+          package-manager-cache: false
+      - name: Apply proposed changes in the temporary runner
+        run: |
+          node --input-type=commonjs <<'NODE'
+          const fs=require('node:fs');
+          const files=require('node:child_process').execFileSync('git',['ls-files','-z']).toString().split('\0').filter(Boolean);
+          for(const file of files)if(/\.(tsx?|json|css|mjs|md)$/i.test(file)||file==='.gitignore')fs.writeFileSync(file,fs.readFileSync(file,'utf8').replace(/\r\n/g,'\n'));
+          NODE
+          git apply --check --binary seo-ai.patch
+          git apply --binary seo-ai.patch
+      - name: Install dependencies
+        run: npm install --no-audit --no-fund
+      - name: Type checks, unit tests and production build
+        run: npm run check
+      - name: HTTP verification
+        run: |
+          npm run start -- --hostname 127.0.0.1 --port 3000 > /tmp/pmbility-server.log 2>&1 &
+          server_pid=$!
+          trap 'kill "$server_pid"' EXIT
+          node scripts/smoke-http.mjs
+      - name: Record resolved lockfile without artifact storage
+        if: always()
+        run: |
+          node --input-type=commonjs <<'NODE'
+          const fs=require('node:fs');
+          if(fs.existsSync('package-lock.json')){console.log('PMBILITY_LOCKFILE_BASE64_BEGIN');console.log(fs.readFileSync('package-lock.json').toString('base64'));console.log('PMBILITY_LOCKFILE_BASE64_END');}
+          NODE
