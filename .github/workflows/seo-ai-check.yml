@@ -2,7 +2,7 @@ name: Verify prepared PMbility SEO changes
 on:
   push:
     branches: [codex/seo-ai-foundations]
-    paths: [seo-ai.patch, .github/workflows/seo-ai-check.yml]
+    paths: [seo-ai.patch, seo-ai-followup.patch, .github/workflows/seo-ai-check.yml]
 permissions:
   contents: read
 jobs:
@@ -16,8 +16,9 @@ jobs:
           fetch-depth: 0
       - name: Confirm baseline and prepared patch
         run: |
-          git diff --exit-code 397a09d688ccb190f12ce092d22a7e877d8259ad HEAD -- . ':(exclude)seo-ai.patch' ':(exclude).github/workflows/seo-ai-check.yml'
+          git diff --exit-code 397a09d688ccb190f12ce092d22a7e877d8259ad HEAD -- . ':(exclude)seo-ai.patch' ':(exclude).github/workflows/seo-ai-check.yml' ':(exclude)seo-ai-followup.patch'
           echo 'ff338f215b339ed1de31e858783c5c756a028b46dbdb14671a627b3c075bf1d6  seo-ai.patch' | sha256sum --check
+          echo 'a0298af3e9300fdf4dc1a1533afbfe049777abaf3390932174ff394716859864  seo-ai-followup.patch' | sha256sum --check
       - uses: actions/setup-node@v6
         with:
           node-version: '24'
@@ -31,6 +32,8 @@ jobs:
           NODE
           git apply --check --binary seo-ai.patch
           git apply --binary seo-ai.patch
+          git apply --check --binary seo-ai-followup.patch
+          git apply --binary seo-ai-followup.patch
       - name: Install dependencies
         run: npm install --no-audit --no-fund
       - name: Type checks, unit tests and production build
