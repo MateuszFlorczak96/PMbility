@@ -18,7 +18,7 @@ jobs:
         run: |
           git diff --exit-code 397a09d688ccb190f12ce092d22a7e877d8259ad HEAD -- . ':(exclude)seo-ai.patch' ':(exclude).github/workflows/seo-ai-check.yml' ':(exclude)seo-ai-followup.patch'
           echo 'ff338f215b339ed1de31e858783c5c756a028b46dbdb14671a627b3c075bf1d6  seo-ai.patch' | sha256sum --check
-          echo 'a0298af3e9300fdf4dc1a1533afbfe049777abaf3390932174ff394716859864  seo-ai-followup.patch' | sha256sum --check
+          echo '834f0811f1de3ee0a4c9965d73c5b8749b61615e6262cf042d0d91d5f4e4eeaf  seo-ai-followup.patch' | sha256sum --check
       - uses: actions/setup-node@v6
         with:
           node-version: '24'
@@ -38,12 +38,17 @@ jobs:
         run: npm install --no-audit --no-fund
       - name: Type checks, unit tests and production build
         run: npm run check
-      - name: HTTP verification
+      - name: Prepare isolated browser tests
         run: |
-          npm run start -- --hostname 127.0.0.1 --port 3000 > /tmp/pmbility-server.log 2>&1 &
+          npm install --no-save --package-lock=false --no-audit --no-fund playwright@1.62.1
+          npx playwright install --with-deps chromium
+      - name: HTTP and browser verification
+        run: |
+          node node_modules/next/dist/bin/next start --hostname 127.0.0.1 --port 3000 > /tmp/pmbility-server.log 2>&1 &
           server_pid=$!
           trap 'kill "$server_pid"' EXIT
           node scripts/smoke-http.mjs
+          node scripts/smoke-browser.mjs
       - name: Record resolved lockfile without artifact storage
         if: always()
         run: |
