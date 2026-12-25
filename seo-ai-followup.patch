@@ -1,3 +1,36 @@
+diff --git a/.github/workflows/quality.yml b/.github/workflows/quality.yml
+index fd6996f354767fc7e460515abc57d9601679c1cd..83e590336943b9ce57840151d7f26dd0ce4b9e9e 100644
+--- a/.github/workflows/quality.yml
++++ b/.github/workflows/quality.yml
+@@ -21,9 +21,14 @@ jobs:
+         run: |
+           if [ -f package-lock.json ]; then npm ci; else npm install; fi
+       - run: npm run check
+-      - name: Check HTTP responses
++      - name: Prepare isolated browser tests
+         run: |
+-          npm run start -- --hostname 127.0.0.1 --port 3000 > /tmp/pmbility-server.log 2>&1 &
++          npm install --no-save --package-lock=false --no-audit --no-fund playwright@1.62.1
++          npx playwright install --with-deps chromium
++      - name: Check HTTP responses and browser interactions
++        run: |
++          node node_modules/next/dist/bin/next start --hostname 127.0.0.1 --port 3000 > /tmp/pmbility-server.log 2>&1 &
+           server_pid=$!
+           trap 'kill "$server_pid"' EXIT
+           node scripts/smoke-http.mjs
++          node scripts/smoke-browser.mjs
+diff --git a/.gitignore b/.gitignore
+index 63425264ea6c96ee02bf5fd44f6363344117ab79..245893a001113cbb2fb3eb214911c14e1d30ff5f 100644
+--- a/.gitignore
++++ b/.gitignore
+@@ -5,6 +5,7 @@ dist
+ .env*
+ !.env.example
+ *.log
++*.tsbuildinfo
+ tools/
+ source-*.html
+ .vercel
 diff --git a/lib/site.ts b/lib/site.ts
 index 3445012b46b44f9f51ae37940b32c6e41fa3920b..c2a572cd99ba648ba783fa3cd8184d711b154cf4 100644
 --- a/lib/site.ts
@@ -1294,17 +1327,63 @@ index 0000000000000000000000000000000000000000..db4665d2913eac287c97aa3c0da5f6d2
 +    }
 +  }
 +}
+diff --git a/scripts/smoke-browser.mjs b/scripts/smoke-browser.mjs
+new file mode 100644
+index 0000000000000000000000000000000000000000..3fe9ab23e80c4e23b22af31b139db1e7df3bc5ac
+--- /dev/null
++++ b/scripts/smoke-browser.mjs
+@@ -0,0 +1,32 @@
++import assert from 'node:assert/strict';
++import {chromium} from 'playwright';
++const origin=process.env.PMBILITY_TEST_ORIGIN||'http://127.0.0.1:3000';
++const browser=await chromium.launch();
++try{
++ const context=await browser.newContext({viewport:{width:390,height:844},locale:'pl-PL'});
++ const page=await context.newPage();const errors=[],analyticsRequests=[];
++ page.on('pageerror',error=>errors.push(error.message));page.on('request',request=>{if(/googletagmanager\.com\/gtag/.test(request.url()))analyticsRequests.push(request.url());});
++ await page.goto(origin+'/pl/');await page.getByRole('button',{name:'Odrzuć analitykę',exact:true}).click();
++ assert.match(await page.locator('h1').innerText(),/Praktyczne narzędzia/);
++ assert.equal(await page.locator('html').getAttribute('lang'),'pl');
++ assert.ok(await page.locator('img.portrait').evaluate(image=>image.complete&&image.naturalWidth>0));
++ assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),'Mobile horizontal overflow');
++ console.log('PMBILITY_SCREENSHOT_MOBILE_BEGIN');console.log((await page.screenshot()).toString('base64'));console.log('PMBILITY_SCREENSHOT_MOBILE_END');
++ const menu=page.locator('details.mobile-menu');await menu.locator('summary').click();assert.ok(await menu.evaluate(element=>element.open));
++ await menu.getByRole('link',{name:'Kalkulatory',exact:true}).click();await page.waitForURL('**/pl/kalkulatory/');
++ await page.goto(origin+'/pl/evm/');await page.getByRole('button',{name:'Oblicz',exact:true}).click();
++ const metric=label=>page.evaluate(label=>[...document.querySelectorAll('.evm-results .evm-result-grid > div')].find(element=>element.querySelector('span')?.textContent===label)?.querySelector('strong')?.textContent,label);
++ const number=text=>Number(text.replace(/[^\d.,-]/g,'').replace(',','.'));
++ assert.equal(number(await metric('EV')),55000);assert.equal(number(await metric('CPI')),1.22);assert.equal(number(await metric('SPI')),1.1);
++ await page.getByLabel('Wartość planowana (PV)',{exact:false}).fill('0');await page.getByLabel('Ukończono',{exact:false}).fill('0');await page.getByLabel('Wydano do tej pory (AC)',{exact:false}).fill('0');await page.getByRole('button',{name:'Oblicz',exact:true}).click();assert.match(await metric('EAC'),/^\s*-/);
++ await page.getByRole('button',{name:'Ustawienia analityki',exact:true}).click();await page.getByRole('button',{name:'Akceptuję analitykę',exact:true}).click();
++ assert.equal(await page.evaluate(()=>localStorage.getItem('pmbility.analytics-consent.v1')),'granted');
++ await context.addCookies([{name:'_ga',value:'synthetic-test',url:origin}]);await page.getByRole('button',{name:'Ustawienia analityki',exact:true}).click();await page.getByRole('button',{name:'Odrzuć analitykę',exact:true}).click();assert.ok(!(await context.cookies()).some(cookie=>cookie.name==='_ga'));
++ await page.goto(origin+'/pl/kontakt/');const form=page.locator('form.message-form');assert.equal(await form.evaluate(element=>element.checkValidity()),false);await page.getByLabel('Temat',{exact:true}).fill('Test formularza');await page.getByLabel('Wiadomość',{exact:true}).fill('Przykładowa wiadomość testowa bez danych osobowych.');assert.equal(await form.evaluate(element=>element.checkValidity()),true);assert.ok(!page.url().includes('Test'));
++ await page.goto(origin+'/en/blog/?page=2');assert.equal(await page.locator('html').getAttribute('lang'),'en');assert.equal(await page.locator('.blog-page-numbers [aria-current="page"]').innerText(),'2');assert.equal(await page.locator('.blog-card').count(),6);
++ for(const tool of ['pert','kanal-komunikacji','cpm','macierz-raci','pareto','diagram-ishikawy','metryki-finansowe']){await page.goto(`${origin}/pl/${tool}/`);assert.equal(await page.locator('h1').count(),1,tool);}
++ await page.setViewportSize({width:1440,height:1000});await page.goto(origin+'/en/');assert.match(await page.locator('h1').innerText(),/Practical project management tools/);assert.ok(!(await page.locator('details.mobile-menu').isVisible()));
++ console.log('PMBILITY_SCREENSHOT_DESKTOP_BEGIN');console.log((await page.screenshot()).toString('base64'));console.log('PMBILITY_SCREENSHOT_DESKTOP_END');
++ assert.deepEqual(errors,[]);assert.deepEqual(analyticsRequests,[]);
++ console.log('Browser checks passed: mobile menu, images, EVM, consent and withdrawal, contact validation, English pagination, desktop layout, no preview GA4 and no page errors.');
++}finally{await browser.close();}
 diff --git a/scripts/smoke-http.mjs b/scripts/smoke-http.mjs
-index cd76e652b5b8e91be993037f2a875ad6d2404efc..f0d24c407afbb4f71b5998e30bda9d453436d879 100644
+index cd76e652b5b8e91be993037f2a875ad6d2404efc..45f0052502e79f17c4a754e75d4cb481e798c822 100644
 --- a/scripts/smoke-http.mjs
 +++ b/scripts/smoke-http.mjs
-@@ -15,6 +15,6 @@ for(const path of ['/this-page-does-not-exist/','/pl/this-page-does-not-exist/',
+@@ -1,5 +1,6 @@
+ import assert from 'node:assert/strict';
+ import fs from 'node:fs';
++import http from 'node:http';
+ const origin=process.env.PMBILITY_TEST_ORIGIN||'http://127.0.0.1:3000';
+ const routes=JSON.parse(fs.readFileSync(new URL('../data/routes.json',import.meta.url),'utf8'));
+ const posts=JSON.parse(fs.readFileSync(new URL('../data/blog-posts.json',import.meta.url),'utf8'));
+@@ -15,6 +16,6 @@ for(const path of ['/this-page-does-not-exist/','/pl/this-page-does-not-exist/',
  for(const value of ['0','10','hello','1&page=2']){const path='/pl/blog/?page='+value,response=await get(path),html=await response.text();assert.ok(response.status===404||html.includes('noindex'),path);}
  const sitemap=await get('/sitemap.xml');assert.equal(sitemap.status,200);const xml=await sitemap.text();assert.equal((xml.match(/<loc>/g)||[]).length,154);
  const robots=await get('/robots.txt');assert.equal(robots.status,200);assert.ok((await robots.text()).includes('https://pmbility.com/sitemap.xml'));
 -for(const redirect of redirects){let url=redirect.source;let reached=false;for(let hop=0;hop<5;hop++){const response=await get(url);if(response.status===200){assert.equal(new URL(url,origin).pathname,redirect.destination+'/');reached=true;break;}assert.ok([301,302,307,308].includes(response.status),redirect.source);const location=response.headers.get('location');assert.ok(location);url=new URL(location,origin).pathname;}assert.ok(reached,redirect.source+' redirect loop');}
+-const www=await fetch(origin+'/pl/',{redirect:'manual',headers:{host:'www.pmbility.com'}});assert.equal(www.status,308);assert.equal(www.headers.get('location'),'https://pmbility.com/pl/');
 +for(const redirect of redirects){let url=redirect.source;let reached=false;for(let hop=0;hop<5;hop++){const response=await get(url);if(response.status===200){assert.equal(new URL(url,origin).pathname,redirect.destination+'/');reached=true;break;}assert.ok([301,302,307,308].includes(response.status),`${redirect.source}: HTTP ${response.status} at ${url}`);const location=response.headers.get('location');assert.ok(location);url=new URL(location,origin).pathname;}assert.ok(reached,redirect.source+' redirect loop');}
- const www=await fetch(origin+'/pl/',{redirect:'manual',headers:{host:'www.pmbility.com'}});assert.equal(www.status,308);assert.equal(www.headers.get('location'),'https://pmbility.com/pl/');
++const www=await new Promise((resolve,reject)=>{const request=http.request(new URL('/pl/',origin),{headers:{host:'www.pmbility.com'}},response=>{response.resume();resolve({status:response.statusCode,location:response.headers.location});});request.on('error',reject);request.end();});assert.equal(www.status,308);assert.equal(www.location,'https://pmbility.com/pl/');
  console.log(`HTTP checks passed: ${checked} canonical pages, 18 blog listings, sitemap, robots, 404s and ${redirects.length} legacy redirects.`);
 diff --git a/tests/metadata.test.mjs b/tests/metadata.test.mjs
 index 77e52fcef0565bc03de0ff3bff790aadf808f6fe..b44219a9b73c059ba1d810c35d29b6a64886b918 100644
@@ -1335,3 +1414,24 @@ index 77e52fcef0565bc03de0ff3bff790aadf808f6fe..b44219a9b73c059ba1d810c35d29b6a6
 + const pkg=JSON.parse(fs.readFileSync(new URL('../package.json',import.meta.url),'utf8'));
 + assert.deepEqual(lock.packages[''].dependencies,pkg.dependencies);assert.deepEqual(lock.packages[''].devDependencies,pkg.devDependencies);
 +});
+diff --git a/tsconfig.json b/tsconfig.json
+index 70496bac3c74167c2c86474125bd442bbbe5cada..76e64b627b3376da8c66ae5526a4db5f2a1f4b88 100644
+--- a/tsconfig.json
++++ b/tsconfig.json
+@@ -12,7 +12,7 @@
+     "baseUrl": ".",
+     "resolveJsonModule": true,
+     "isolatedModules": true,
+-    "jsx": "preserve",
++    "jsx": "react-jsx",
+     "incremental": true,
+     "plugins": [
+       {
+@@ -23,6 +23,6 @@
+       "@/*": ["./*"]
+     }
+   },
+-  "include": ["next-env.d.ts", "**/*.ts", "**/*.tsx", ".next/types/**/*.ts"],
++  "include": ["next-env.d.ts", "**/*.ts", "**/*.tsx", ".next/types/**/*.ts", ".next/dev/types/**/*.ts"],
+   "exclude": ["node_modules"]
+ }
