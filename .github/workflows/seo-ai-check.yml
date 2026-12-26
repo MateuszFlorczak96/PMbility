@@ -18,7 +18,7 @@ jobs:
         run: |
           git diff --exit-code 397a09d688ccb190f12ce092d22a7e877d8259ad HEAD -- . ':(exclude)seo-ai.patch' ':(exclude).github/workflows/seo-ai-check.yml' ':(exclude)seo-ai-followup.patch'
           echo 'ff338f215b339ed1de31e858783c5c756a028b46dbdb14671a627b3c075bf1d6  seo-ai.patch' | sha256sum --check
-          echo '834f0811f1de3ee0a4c9965d73c5b8749b61615e6262cf042d0d91d5f4e4eeaf  seo-ai-followup.patch' | sha256sum --check
+          echo 'f117c1c1a565f5f9cd09936f894e6ce2137e9caa013253c41304c58a522e7ca4  seo-ai-followup.patch' | sha256sum --check
       - uses: actions/setup-node@v6
         with:
           node-version: '24'
