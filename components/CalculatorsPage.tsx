@@ -1,3 +1,4 @@
+import { SiteNavigation } from "./SiteNavigation";
 type Locale = "pl" | "en";
 
 type CalculatorsCopy = {
@@ -60,7 +61,7 @@ export const calculatorsCopy: Record<Locale, CalculatorsCopy> = {
     ],
     sectionTitle: "Wybierz narzędzie",
     sectionText:
-      "Strona pełni rolę centrum nawigacyjnego. Konkretne kalkulatory i diagramy będą rozwijane jako osobne moduły, zgodnie z kolejnymi pozycjami migracji.",
+      "Wybierz gotowe narzędzie, wprowadź dane i sprawdź wynik wraz z opisem interpretacji.",
     categories: [
       {
         title: "Kalkulatory finansowe",
@@ -143,7 +144,7 @@ export const calculatorsCopy: Record<Locale, CalculatorsCopy> = {
     ],
     noteTitle: "Jak korzystać z Calc-Managera",
     noteText:
-      "Zacznij od obszaru, który chcesz uporządkować: finanse, czas, komunikację, role albo przyczyny problemów. Każde narzędzie będzie mieć osobną stronę z danymi wejściowymi, wzorami, wynikiem i opisem interpretacji.",
+      "Wybierz obszar: finanse, czas, komunikacja, role albo przyczyny problemów. Obliczenia wykonujesz w przeglądarce; dane wejściowe nie są wysyłane do analityki.",
     contactTitle: "Kontakt",
     contactDetails: [
       { label: "mateusz.florczak.96@gmail.com", href: "mailto:mateusz.florczak.96@gmail.com" },
@@ -178,7 +179,7 @@ export const calculatorsCopy: Record<Locale, CalculatorsCopy> = {
     ],
     sectionTitle: "Choose a tool",
     sectionText:
-      "This page works as a navigation center. The individual calculators and diagrams will be developed as separate modules according to the next migration items.",
+      "Choose a working calculator or diagram, enter your data and use the result in your project. Calculations run locally in your browser.",
     categories: [
       {
         title: "Financial calculators",
@@ -261,7 +262,7 @@ export const calculatorsCopy: Record<Locale, CalculatorsCopy> = {
     ],
     noteTitle: "How to use Calc-Manager",
     noteText:
-      "Start with the area you want to organize: finance, time, communication, roles, or causes of problems. Each tool will have a separate page with inputs, formulas, output, and interpretation guidance.",
+      "Choose costs, time, communication, roles, or root causes. Calculations run in your browser; input values are not sent to analytics.",
     contactTitle: "Contact",
     contactDetails: [
       { label: "mateusz.florczak.96@gmail.com", href: "mailto:mateusz.florczak.96@gmail.com" },
@@ -275,26 +276,7 @@ export function CalculatorsPage({ locale }: { locale: Locale }) {
 
   return (
     <main className="site-shell">
-      <nav className="nav" aria-label="Primary navigation">
-        <div className="nav-inner">
-          <a className="brand" href={`/${locale}`}>
-            PMbility
-            <span>{copy.brandLine}</span>
-          </a>
-          <div className="nav-links">
-            {copy.nav.map((item) => (
-              <a href={item.href} key={item.href}>
-                {item.label}
-              </a>
-            ))}
-          </div>
-          <div className="lang-switch" aria-label="Language switcher">
-            <span className="active">{locale.toUpperCase()}</span>
-            <span>/</span>
-            <a href={copy.otherLocale.href}>{copy.otherLocale.label}</a>
-          </div>
-        </div>
-      </nav>
+      <SiteNavigation locale={locale} brandLine={copy.brandLine} links={copy.nav} otherLocale={copy.otherLocale} />
 
       <section className="calculators-hero">
         <div className="calculators-hero-copy">

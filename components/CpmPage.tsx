@@ -1,4 +1,7 @@
 "use client";
+import { SiteNavigation } from "./SiteNavigation";
+
+import { trackEvent } from "@/lib/analytics";
 
 import { useMemo, useState } from "react";
 
@@ -428,26 +431,7 @@ export function CpmPage({ locale }: { locale: Locale }) {
 
   return (
     <main className="site-shell">
-      <nav className="nav" aria-label="Primary navigation">
-        <div className="nav-inner">
-          <a className="brand" href={`/${locale}`}>
-            PMbility
-            <span>{t.brandLine}</span>
-          </a>
-          <div className="nav-links">
-            {t.nav.map((item) => (
-              <a href={item.href} key={item.href}>
-                {item.label}
-              </a>
-            ))}
-          </div>
-          <div className="lang-switch" aria-label="Language switcher">
-            <span className="active">{locale.toUpperCase()}</span>
-            <span>/</span>
-            <a href={t.otherLocale.href}>{t.otherLocale.label}</a>
-          </div>
-        </div>
-      </nav>
+      <SiteNavigation locale={locale} brandLine={t.brandLine} links={t.nav} otherLocale={t.otherLocale} />
 
       <section className="evm-hero">
         <div>
@@ -479,7 +463,7 @@ export function CpmPage({ locale }: { locale: Locale }) {
           <button type="button" onClick={() => addTask()}>
             {t.addTask}
           </button>
-          <button type="button" className="primary-action" onClick={() => setCalculated(true)}>
+          <button type="button" className="primary-action" onClick={() => {setCalculated(true);trackEvent(computeCpm(rows,t).ok ? "calculator_calculate" : "calculator_error",{tool:"cpm",locale});}}>
             {t.calculate}
           </button>
         </div>

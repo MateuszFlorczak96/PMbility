@@ -1,0 +1,1 @@
+export default function NotFound(){return <main className="site-shell section" id="page-content"><h1>Page not found</h1><p>Check the address or choose a guide from the blog.</p><a href="/en/blog/">Open the blog</a></main>;}

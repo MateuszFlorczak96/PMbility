@@ -1,4 +1,6 @@
 "use client";
+import { SiteNavigation } from "./SiteNavigation";
+
 
 import { useMemo, useState } from "react";
 
@@ -251,26 +253,7 @@ export function RaciPage({ locale }: { locale: Locale }) {
 
   return (
     <main className="site-shell">
-      <nav className="nav" aria-label="Primary navigation">
-        <div className="nav-inner">
-          <a className="brand" href={`/${locale}`}>
-            PMbility
-            <span>{t.brandLine}</span>
-          </a>
-          <div className="nav-links">
-            {t.nav.map((item) => (
-              <a href={item.href} key={item.href}>
-                {item.label}
-              </a>
-            ))}
-          </div>
-          <div className="lang-switch" aria-label="Language switcher">
-            <span className="active">{locale.toUpperCase()}</span>
-            <span>/</span>
-            <a href={t.otherLocale.href}>{t.otherLocale.label}</a>
-          </div>
-        </div>
-      </nav>
+      <SiteNavigation locale={locale} brandLine={t.brandLine} links={t.nav} otherLocale={t.otherLocale} />
 
       <section className="evm-hero">
         <div>

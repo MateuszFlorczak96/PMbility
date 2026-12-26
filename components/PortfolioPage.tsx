@@ -1,3 +1,5 @@
+import { SiteNavigation } from "./SiteNavigation";
+import { SiteImage } from "./SiteImage";
 type Locale = "pl" | "en";
 
 type PortfolioCopy = {
@@ -169,26 +171,7 @@ export function PortfolioPage({ locale }: { locale: Locale }) {
 
   return (
     <main className="site-shell">
-      <nav className="nav" aria-label="Primary navigation">
-        <div className="nav-inner">
-          <a className="brand" href={`/${locale}`}>
-            PMbility
-            <span>{copy.brandLine}</span>
-          </a>
-          <div className="nav-links">
-            {copy.nav.map((item) => (
-              <a href={item.href} key={item.href}>
-                {item.label}
-              </a>
-            ))}
-          </div>
-          <div className="lang-switch" aria-label="Language switcher">
-            <span className="active">{locale.toUpperCase()}</span>
-            <span>/</span>
-            <a href={copy.otherLocale.href}>{copy.otherLocale.label}</a>
-          </div>
-        </div>
-      </nav>
+      <SiteNavigation locale={locale} brandLine={copy.brandLine} links={copy.nav} otherLocale={copy.otherLocale} />
 
       <section className="portfolio-hero pro">
         <div className="portfolio-hero-copy">
@@ -202,7 +185,7 @@ export function PortfolioPage({ locale }: { locale: Locale }) {
           </div>
         </div>
         <div className="portfolio-summary-card">
-          <img src="/images/portfolio/pmbility-logo.png" alt="PMbility" />
+          <SiteImage src="/images/portfolio/pmbility-logo.webp" alt="PMbility" />
           <div className="portfolio-summary-lines">
             {copy.stats.map((stat) => (
               <div key={stat.label}>

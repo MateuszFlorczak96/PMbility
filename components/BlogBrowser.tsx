@@ -1,4 +1,6 @@
 "use client";
+import { SiteImage } from "./SiteImage";
+
 
 import { useMemo, useState } from "react";
 import type { BlogPost } from "./BlogPage";
@@ -10,6 +12,7 @@ const normalizeText = (value: string) =>
   value
     .toLowerCase()
     .normalize("NFD")
+    .replace(/ł/g, "l")
     .replace(/[\u0300-\u036f]/g, "")
     .replace(/[^a-z0-9\s-]/g, " ")
     .replace(/\s+/g, " ")
@@ -44,6 +47,7 @@ type BlogBrowserProps = {
   searchPlaceholder: string;
   featuredLabel: string;
   locale: "pl" | "en";
+  initialPage?: number;
 };
 
 export function BlogBrowser({
@@ -54,10 +58,10 @@ export function BlogBrowser({
   searchLabel,
   searchPlaceholder,
   featuredLabel,
-  locale
+  locale, initialPage = 1
 }: BlogBrowserProps) {
   const [query, setQuery] = useState("");
-  const [page, setPage] = useState(0);
+  const page = Math.max(0, Math.min(Math.ceil(posts.length / POSTS_PER_PAGE) - 1, initialPage - 1));
 
   const terms = useMemo(() => getTerms(query), [query]);
   const pageCount = Math.max(1, Math.ceil(posts.length / POSTS_PER_PAGE));
@@ -74,8 +78,6 @@ export function BlogBrowser({
       .map((result) => result.post);
   }, [posts, terms]);
 
-  const previousPage = () => setPage((current) => (current === 0 ? pageCount - 1 : current - 1));
-  const nextPage = () => setPage((current) => (current + 1) % pageCount);
 
   return (
     <>
@@ -123,22 +125,23 @@ export function BlogBrowser({
             <h2>{featuredLabel}</h2>
           </div>
           <div className="blog-carousel-controls" aria-label={locale === "pl" ? "Przełączanie stron bloga" : "Blog page controls"}>
-            <button type="button" onClick={previousPage} aria-label={locale === "pl" ? "Poprzednia strona" : "Previous page"}>
+            <a href={page <= 1 ? `/${locale}/blog/` : `/${locale}/blog/?page=${page}`} aria-label={locale === "pl" ? "Poprzednia strona" : "Previous page"}>
               &lt;
-            </button>
+            </a>
             <span>
               {page + 1} / {pageCount}
             </span>
-            <button type="button" onClick={nextPage} aria-label={locale === "pl" ? "Następna strona" : "Next page"}>
+            <a href={`/${locale}/blog/?page=${Math.min(pageCount,page + 2)}`} aria-label={locale === "pl" ? "Następna strona" : "Next page"}>
               &gt;
-            </button>
+            </a>
           </div>
         </div>
+        <nav className="blog-page-numbers" aria-label={locale === "pl" ? "Strony bloga" : "Blog pages"}>{Array.from({ length: pageCount }, (_, i) => <a key={i} href={i === 0 ? `/${locale}/blog/` : `/${locale}/blog/?page=${i+1}`} aria-current={i === page ? "page" : undefined}>{i+1}</a>)}</nav>
         <div className="blog-carousel" aria-live="polite">
           <div className="blog-grid">
             {visiblePosts.map((post) => (
               <article className="blog-card" key={post.title}>
-                {post.image ? <img src={post.image} alt="" /> : <div className="blog-card-visual">{post.visualLabel}</div>}
+                {post.image ? <SiteImage src={post.image} alt="" /> : <div className="blog-card-visual">{post.visualLabel}</div>}
                 <div className="blog-card-body">
                   <span>{post.category}</span>
                   <h3>{post.title}</h3>

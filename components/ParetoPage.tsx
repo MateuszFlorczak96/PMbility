@@ -1,4 +1,7 @@
 "use client";
+import { SiteNavigation } from "./SiteNavigation";
+
+import { trackEvent } from "@/lib/analytics";
 
 import { useMemo, useState } from "react";
 import { MathFormula } from "./MathFormula";
@@ -262,26 +265,7 @@ export function ParetoPage({ locale }: { locale: Locale }) {
 
   return (
     <main className="site-shell">
-      <nav className="nav" aria-label="Primary navigation">
-        <div className="nav-inner">
-          <a className="brand" href={`/${locale}`}>
-            PMbility
-            <span>{t.brandLine}</span>
-          </a>
-          <div className="nav-links">
-            {t.nav.map((item) => (
-              <a href={item.href} key={item.href}>
-                {item.label}
-              </a>
-            ))}
-          </div>
-          <div className="lang-switch" aria-label="Language switcher">
-            <span className="active">{locale.toUpperCase()}</span>
-            <span>/</span>
-            <a href={t.otherLocale.href}>{t.otherLocale.label}</a>
-          </div>
-        </div>
-      </nav>
+      <SiteNavigation locale={locale} brandLine={t.brandLine} links={t.nav} otherLocale={t.otherLocale} />
 
       <section className="evm-hero">
         <div>
@@ -310,7 +294,7 @@ export function ParetoPage({ locale }: { locale: Locale }) {
       </section>
 
       <section className="section pareto-layout" id="calculator">
-        <form className="evm-form pareto-form" onSubmit={(event) => event.preventDefault()}>
+        <form className="evm-form pareto-form" onSubmit={(event) => event.preventDefault()} onBlur={() => {if(!analysis.errors.length)trackEvent("calculator_update",{tool:"pareto",locale});}}>
           <h2>{t.formTitle}</h2>
           <div className="pareto-input-list">
             {rows.map((row, index) => (

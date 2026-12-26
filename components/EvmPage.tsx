@@ -1,11 +1,15 @@
 "use client";
+import { SiteNavigation } from "./SiteNavigation";
+
 
 import { useMemo, useState } from "react";
+import { calculateEvm } from "@/lib/evm";
+import { trackEvent } from "@/lib/analytics";
 import { evmFormulaValues, evmFormulaValuesEn, MathFormula } from "./MathFormula";
 
 type Locale = "pl" | "en";
 
-type FieldKey = "budget" | "duration" | "now" | "completed" | "spent";
+type FieldKey = "budget" | "planned" | "completed" | "spent";
 
 type EvmCopy = {
   locale: Locale;
@@ -46,8 +50,7 @@ type EvmCopy = {
 
 const defaults: Record<FieldKey, string> = {
   budget: "100000",
-  duration: "12",
-  now: "50",
+  planned: "50000",
   completed: "55",
   spent: "45000"
 };
@@ -74,8 +77,7 @@ const copy: Record<Locale, EvmCopy> = {
     formTitle: "Dane wejściowe",
     fields: {
       budget: { label: "Budżet (BAC)", helper: "Całkowity budżet projektu.", suffix: "zł" },
-      duration: { label: "Czas trwania projektu", helper: "Planowany czas trwania.", suffix: "msc" },
-      now: { label: "Aktualny czas", helper: "Procent zaplanowanego czasu, który już minął.", suffix: "%" },
+      planned: { label: "Wartość planowana (PV)", helper: "Wartość pracy zaplanowanej do dnia pomiaru według planu bazowego, nie procent czasu.", suffix: "zł" },
       completed: { label: "Ukończono", helper: "Procent faktycznie wykonanej pracy.", suffix: "%" },
       spent: { label: "Wydano do tej pory (AC)", helper: "Rzeczywisty koszt poniesiony do teraz.", suffix: "zł" }
     },
@@ -86,7 +88,7 @@ const copy: Record<Locale, EvmCopy> = {
     validation: {
       required: "Uzupełnij wszystkie pola.",
       nonNegative: "Wartości nie mogą być ujemne.",
-      percent: "Aktualny czas i wykonanie muszą mieścić się w zakresie 0-100%.",
+      percent: "Wykonanie musi mieścić się w zakresie 0–100%.",
       duration: "Czas trwania projektu musi być większy od 0.",
       division: "Niektóre wskaźniki wymagają wartości większych od 0, aby uniknąć dzielenia przez zero."
     },
@@ -131,8 +133,7 @@ const copy: Record<Locale, EvmCopy> = {
     formTitle: "Inputs",
     fields: {
       budget: { label: "Budget (BAC)", helper: "Total project budget.", suffix: "PLN" },
-      duration: { label: "Project duration", helper: "Planned project duration.", suffix: "months" },
-      now: { label: "Current time", helper: "Percentage of planned time that has already passed.", suffix: "%" },
+      planned: { label: "Planned value (PV)", helper: "Budgeted value of work scheduled by the measurement date, from your baseline.", suffix: "PLN" },
       completed: { label: "Completed", helper: "Percentage of actual work completed.", suffix: "%" },
       spent: { label: "Actual Cost to date (AC)", helper: "Actual cost incurred so far.", suffix: "PLN" }
     },
@@ -143,7 +144,7 @@ const copy: Record<Locale, EvmCopy> = {
     validation: {
       required: "Complete all fields.",
       nonNegative: "Values cannot be negative.",
-      percent: "Current time and completion must be between 0 and 100%.",
+      percent: "Completion must be between 0 and 100%.",
       duration: "Project duration must be greater than 0.",
       division: "Some indicators require values greater than 0 to avoid division by zero."
     },
@@ -170,6 +171,7 @@ const copy: Record<Locale, EvmCopy> = {
 };
 
 function formatCurrency(value: number, locale: Locale) {
+  if (!Number.isFinite(value)) return "—";
   return new Intl.NumberFormat(locale === "pl" ? "pl-PL" : "en-US", {
     maximumFractionDigits: 2,
     minimumFractionDigits: 2
@@ -177,6 +179,7 @@ function formatCurrency(value: number, locale: Locale) {
 }
 
 function formatRatio(value: number, locale: Locale) {
+  if (!Number.isFinite(value)) return "—";
   return new Intl.NumberFormat(locale === "pl" ? "pl-PL" : "en-US", {
     maximumFractionDigits: 2,
     minimumFractionDigits: 2
@@ -200,11 +203,11 @@ export function EvmPage({ locale }: { locale: Locale }) {
     const hasEmpty = Object.values(values).some((value) => value.trim() === "");
     const hasNegative = Object.values(parsed).some((value) => Number.isFinite(value) && value < 0);
 
-    if (hasEmpty || Object.values(parsed).some((value) => Number.isNaN(value))) next.push(t.validation.required);
+    if (hasEmpty || Object.values(parsed).some((value) => !Number.isFinite(value))) next.push(t.validation.required);
     if (hasNegative) next.push(t.validation.nonNegative);
-    if (parsed.duration <= 0) next.push(t.validation.duration);
-    if (parsed.now > 100 || parsed.completed > 100) next.push(t.validation.percent);
-    if (parsed.spent === 0 || parsed.now === 0 || parsed.budget === parsed.spent) next.push(t.validation.division);
+    if (parsed.budget <= 0) next.push(locale === "pl" ? "Budżet musi być większy od zera." : "Budget must be positive.");
+    if (parsed.planned > parsed.budget) next.push(locale === "pl" ? "PV nie może przekraczać budżetu BAC." : "PV cannot exceed BAC.");
+    if (parsed.completed > 100) next.push(t.validation.percent);
 
     return next;
   }, [parsed, t, values]);
@@ -212,20 +215,7 @@ export function EvmPage({ locale }: { locale: Locale }) {
   const results = useMemo(() => {
     if (errors.length) return null;
 
-    const BAC = parsed.budget;
-    const AC = parsed.spent;
-    const PV = (parsed.now / 100) * BAC;
-    const EV = (parsed.completed / 100) * BAC;
-    const CV = EV - AC;
-    const CPI = EV / AC;
-    const SV = EV - PV;
-    const SPI = EV / PV;
-    const EAC = BAC / CPI;
-    const ETC = EAC - AC;
-    const VAC = BAC - EAC;
-    const TCPI = (BAC - EV) / (BAC - AC);
-
-    return { BAC, PV, EV, AC, CV, CPI, SV, SPI, EAC, ETC, VAC, TCPI };
+    return calculateEvm(parsed.budget, parsed.planned, parsed.completed, parsed.spent);
   }, [errors.length, parsed]);
 
   const resultGroups = results
@@ -282,26 +272,7 @@ export function EvmPage({ locale }: { locale: Locale }) {
 
   return (
     <main className="site-shell">
-      <nav className="nav" aria-label="Primary navigation">
-        <div className="nav-inner">
-          <a className="brand" href={`/${locale}`}>
-            PMbility
-            <span>{t.brandLine}</span>
-          </a>
-          <div className="nav-links">
-            {t.nav.map((item) => (
-              <a href={item.href} key={item.href}>
-                {item.label}
-              </a>
-            ))}
-          </div>
-          <div className="lang-switch" aria-label="Language switcher">
-            <span className="active">{locale.toUpperCase()}</span>
-            <span>/</span>
-            <a href={t.otherLocale.href}>{t.otherLocale.label}</a>
-          </div>
-        </div>
-      </nav>
+      <SiteNavigation locale={locale} brandLine={t.brandLine} links={t.nav} otherLocale={t.otherLocale} />
 
       <section className="evm-hero">
         <div>
@@ -330,17 +301,20 @@ export function EvmPage({ locale }: { locale: Locale }) {
           onSubmit={(event) => {
             event.preventDefault();
             setTouched(true);
+            trackEvent(errors.length ? "calculator_error" : "calculator_calculate", { tool: "evm", locale });
           }}
         >
-          <h2>{t.formTitle}</h2>
+          <h2>{t.formTitle}</h2><p>{locale === "pl" ? "PV wpisz z planu bazowego. Nie zakładamy liniowego rozkładu prac. Znak — oznacza wskaźnik, którego nie można wyznaczyć (np. brak kosztu, brak EV lub wyczerpany budżet)." : "Enter PV from your baseline. A linear schedule is not assumed. — marks an undefined indicator, for example when cost or EV is zero, or the budget is exhausted."}</p>
           {(Object.keys(t.fields) as FieldKey[]).map((key) => (
             <label className="evm-field" key={key}>
               <span>{t.fields[key].label}</span>
               <div>
                 <input
-                  min={key === "duration" ? 1 : 0}
-                  max={key === "now" || key === "completed" ? 100 : undefined}
+                  min={0}
+                  max={key === "completed" ? 100 : undefined}
                   type="number"
+                  step="any"
+                  required
                   value={values[key]}
                   onChange={(event) => setValues((current) => ({ ...current, [key]: event.target.value }))}
                 />

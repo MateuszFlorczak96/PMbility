@@ -1,3 +1,6 @@
+import { SiteNavigation } from "./SiteNavigation";
+import { SiteImage } from "./SiteImage";
+import { ContactComposer } from "./ContactComposer";
 type Locale = "pl" | "en";
 
 type ContactCopy = {
@@ -93,26 +96,7 @@ export function ContactPage({ locale }: { locale: Locale }) {
 
   return (
     <main className="site-shell">
-      <nav className="nav" aria-label="Primary navigation">
-        <div className="nav-inner">
-          <a className="brand" href={`/${locale}`}>
-            PMbility
-            <span>{copy.brandLine}</span>
-          </a>
-          <div className="nav-links">
-            {copy.nav.map((item) => (
-              <a href={item.href} key={item.href}>
-                {item.label}
-              </a>
-            ))}
-          </div>
-          <div className="lang-switch" aria-label="Language switcher">
-            <span className="active">{locale.toUpperCase()}</span>
-            <span>/</span>
-            <a href={copy.otherLocale.href}>{copy.otherLocale.label}</a>
-          </div>
-        </div>
-      </nav>
+      <SiteNavigation locale={locale} brandLine={copy.brandLine} links={copy.nav} otherLocale={copy.otherLocale} />
 
       <section className="contact-hero">
         <div>
@@ -121,27 +105,12 @@ export function ContactPage({ locale }: { locale: Locale }) {
           <p className="lead">{copy.heroText}</p>
         </div>
         <div className="contact-portrait">
-          <img src="/images/contact/contact-portrait.jpg" alt="Mateusz Florczak" />
+          <SiteImage src="/images/contact/contact-portrait.webp" alt="Mateusz Florczak" />
         </div>
       </section>
 
       <section className="section contact-layout">
-        <form className="message-form">
-          <h2>{copy.formTitle}</h2>
-          <label>
-            <span>{copy.fields.name}</span>
-            <input type="text" name="name" />
-          </label>
-          <label>
-            <span>{copy.fields.email}</span>
-            <input type="email" name="email" />
-          </label>
-          <label>
-            <span>{copy.fields.message}</span>
-            <textarea name="message" rows={7} />
-          </label>
-          <button type="submit">{copy.fields.submit}</button>
-        </form>
+        <ContactComposer locale={locale} />
 
         <aside className="contact-aside">
           <h2>{copy.contactTitle}</h2>
