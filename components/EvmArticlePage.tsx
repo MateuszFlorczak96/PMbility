@@ -1,3 +1,5 @@
+import { SiteNavigation } from "./SiteNavigation";
+import { SiteImage } from "./SiteImage";
 import { MathFormula } from "./MathFormula";
 
 type Locale = "pl" | "en";
@@ -73,7 +75,7 @@ const articleCopy: Record<Locale, ArticleCopy> = {
       {
         code: "PV",
         name: "Planned Value",
-        formula: "PV = % zaplanowanego czasu x BAC",
+        formula: "PV = wartość planowana według planu bazowego",
         description: "Wartość zaplanowana, czyli ile prac powinno być wykonane na danym etapie według planu."
       },
       {
@@ -196,7 +198,7 @@ const articleCopy: Record<Locale, ArticleCopy> = {
       {
         code: "PV",
         name: "Planned Value",
-        formula: "PV = % of planned time x BAC",
+        formula: "PV = planned value from the baseline",
         description: "The planned value, meaning how much work should have been completed at a given point."
       },
       {
@@ -289,26 +291,7 @@ export function EvmArticlePage({ locale }: { locale: Locale }) {
 
   return (
     <main className="site-shell">
-      <nav className="nav" aria-label="Primary navigation">
-        <div className="nav-inner">
-          <a className="brand" href={`/${locale}`}>
-            PMbility
-            <span>{t.brandLine}</span>
-          </a>
-          <div className="nav-links">
-            {t.nav.map((item) => (
-              <a href={item.href} key={item.href}>
-                {item.label}
-              </a>
-            ))}
-          </div>
-          <div className="lang-switch" aria-label="Language switcher">
-            <span className="active">{locale.toUpperCase()}</span>
-            <span>/</span>
-            <a href={t.otherLocale.href}>{t.otherLocale.label}</a>
-          </div>
-        </div>
-      </nav>
+      <SiteNavigation locale={locale} brandLine={t.brandLine} links={t.nav} otherLocale={t.otherLocale} />
 
       <article className="article-shell">
         <header className="article-hero">
@@ -325,9 +308,9 @@ export function EvmArticlePage({ locale }: { locale: Locale }) {
                 {t.calculatorLabel}
               </a>
             </div>
-            <img
+            <SiteImage
               className="article-hero-image"
-              src="/images/blog/earned-value-management.png"
+              src="/images/blog/earned-value-management.webp"
               alt={locale === "pl" ? "Grafika przedstawiająca wskaźniki PV, EV i AC w Earned Value Management" : "Graphic showing PV, EV, and AC indicators in Earned Value Management"}
             />
           </div>

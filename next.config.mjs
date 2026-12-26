@@ -1,10 +1,23 @@
-/** @type {import('next').NextConfig} */
-const nextConfig = {
+import fs from "node:fs";
+const migrationRedirects=JSON.parse(fs.readFileSync(new URL("./data/redirects.json",import.meta.url),"utf8")).map(r=>({...r,source:encodeURI(r.source).replace(/[(){}\[\]+?:*]/g,"\\$&")}));
+const wwwHost = [{ type: "host", value: "www\\.pmbility\\.com" }];
+export default {
   trailingSlash: true,
-  images: {
-    formats: ["image/avif", "image/webp"],
-    unoptimized: true
+  experimental: { globalNotFound: true },
+  images: { formats: ["image/avif", "image/webp"] },
+  async redirects() {
+    return [
+      { source: "/", has: wwwHost, destination: "https://pmbility.com/", permanent: true },
+      { source: "/:path(.*\\..*)", has: wwwHost, destination: "https://pmbility.com/:path", permanent: true },
+      { source: "/:path*", has: wwwHost, destination: "https://pmbility.com/:path*/", permanent: true },
+      ...migrationRedirects
+    ];
+  },
+  async headers() {
+    return [{ source: "/:path*", headers: [
+      { key: "X-Content-Type-Options", value: "nosniff" },
+      { key: "Referrer-Policy", value: "strict-origin-when-cross-origin" },
+      { key: "X-Frame-Options", value: "SAMEORIGIN" }
+    ] }];
   }
 };
-
-export default nextConfig;

@@ -1,3 +1,5 @@
+import { SiteNavigation } from "./SiteNavigation";
+import { SiteImage } from "./SiteImage";
 import { MathFormula } from "./MathFormula";
 
 type Locale = "pl" | "en";
@@ -180,26 +182,7 @@ export function ParetoArticlePage({ locale }: { locale: Locale }) {
 
   return (
     <main className="site-shell">
-      <nav className="nav" aria-label="Primary navigation">
-        <div className="nav-inner">
-          <a className="brand" href={`/${locale}`}>
-            PMbility
-            <span>{t.brandLine}</span>
-          </a>
-          <div className="nav-links">
-            {t.nav.map((item) => (
-              <a href={item.href} key={item.href}>
-                {item.label}
-              </a>
-            ))}
-          </div>
-          <div className="lang-switch" aria-label="Language switcher">
-            <span className="active">{locale.toUpperCase()}</span>
-            <span>/</span>
-            <a href={t.otherLocale.href}>{t.otherLocale.label}</a>
-          </div>
-        </div>
-      </nav>
+      <SiteNavigation locale={locale} brandLine={t.brandLine} links={t.nav} otherLocale={t.otherLocale} />
 
       <article className="article-shell">
         <header className="article-hero">
@@ -216,9 +199,9 @@ export function ParetoArticlePage({ locale }: { locale: Locale }) {
                 {t.calculatorLabel}
               </a>
             </div>
-            <img
+            <SiteImage
               className="article-hero-image"
-              src="/images/blog/pareto.png"
+              src="/images/blog/pareto.webp"
               alt={locale === "pl" ? "Grafika przedstawiająca metodę Pareto i zasadę 80/20" : "Graphic showing the Pareto method and the 80/20 rule"}
             />
           </div>

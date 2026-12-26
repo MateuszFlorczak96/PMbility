@@ -1,3 +1,5 @@
+import { SiteNavigation } from "./SiteNavigation";
+import { SiteImage } from "./SiteImage";
 type Locale = "pl" | "en";
 
 type AboutCopy = {
@@ -88,25 +90,25 @@ export const aboutCopy: Record<Locale, AboutCopy> = {
     ],
     toolLogosTitle: "Grafiki narzędzi ze strony źródłowej",
     toolLogos: [
-      { label: "Canva", src: "/images/about/canva.png" },
-      { label: "WebWave", src: "/images/about/webwave.png" },
-      { label: "Figma", src: "/images/about/figma.png" },
-      { label: "Microsoft Office", src: "/images/about/microsoft-office.png" },
-      { label: "Jira", src: "/images/about/jira.png" },
-      { label: "Azure DevOps", src: "/images/about/azure-devops.png" },
-      { label: "Confluence", src: "/images/about/confluence.png" },
-      { label: "Asana", src: "/images/about/asana.png" },
+      { label: "Canva", src: "/images/about/canva.webp" },
+      { label: "WebWave", src: "/images/about/webwave.webp" },
+      { label: "Figma", src: "/images/about/figma.webp" },
+      { label: "Microsoft Office", src: "/images/about/microsoft-office.webp" },
+      { label: "Jira", src: "/images/about/jira.webp" },
+      { label: "Azure DevOps", src: "/images/about/azure-devops.webp" },
+      { label: "Confluence", src: "/images/about/confluence.webp" },
+      { label: "Asana", src: "/images/about/asana.webp" },
       { label: "MS Project", src: "/images/about/ms-project.png" },
-      { label: "draw.io", src: "/images/about/drawio.png" },
-      { label: "Discord", src: "/images/about/discord.jpg" },
-      { label: "Slack", src: "/images/about/slack.png" },
+      { label: "draw.io", src: "/images/about/drawio.webp" },
+      { label: "Discord", src: "/images/about/discord.webp" },
+      { label: "Slack", src: "/images/about/slack.webp" },
       { label: "Mattermost", src: "/images/about/mattermost.png" }
     ],
     languagesTitle: "Języki",
     languages: [
-      { level: "Ojczysty", label: "Polski", src: "/images/about/flag-poland.png" },
-      { level: "B2+", label: "Angielski", src: "/images/about/flag-uk.png" },
-      { level: "Podstawowy", label: "Niemiecki", src: "/images/about/flag-germany.png" }
+      { level: "Ojczysty", label: "Polski", src: "/images/about/flag-poland.webp" },
+      { level: "B2+", label: "Angielski", src: "/images/about/flag-uk.webp" },
+      { level: "Podstawowy", label: "Niemiecki", src: "/images/about/flag-germany.webp" }
     ],
     additionalTitle: "Dodatkowe umiejętności",
     additionalItems: [
@@ -118,16 +120,16 @@ export const aboutCopy: Record<Locale, AboutCopy> = {
     stackItems: ["Next.js", "React", "TypeScript", "HTML", "CSS", "Sanity CMS", "narzędzia Microsoft"],
     aiToolsTitle: "Narzędzia AI",
     aiTools: [
-      { label: "OpenAI", src: "/images/about/openai.png" },
-      { label: "Gemini", src: "/images/about/gemini.png" },
-      { label: "Perplexity", src: "/images/about/perplexity.png" },
-      { label: "Copilot", src: "/images/about/copilot.png" }
+      { label: "OpenAI", src: "/images/about/openai.webp" },
+      { label: "Gemini", src: "/images/about/gemini.webp" },
+      { label: "Perplexity", src: "/images/about/perplexity.webp" },
+      { label: "Copilot", src: "/images/about/copilot.webp" }
     ],
     certificatesTitle: "Lista certyfikatów",
     certificates: [
-      { label: "PeopleCert Scrum Master I Certificate", src: "/images/about/scrum-master.png" },
-      { label: "AgilePM Foundation", src: "/images/about/agilepm-foundation.png" },
-      { label: "Project Management Professional (PMP)", src: "/images/about/pmp.png" }
+      { label: "PeopleCert Scrum Master I Certificate", src: "/images/about/scrum-master.webp" },
+      { label: "AgilePM Foundation", src: "/images/about/agilepm-foundation.webp" },
+      { label: "Project Management Professional (PMP)", src: "/images/about/pmp.webp" }
     ],
     contactTitle: "Kontakt",
     contactDetails: [
@@ -191,25 +193,25 @@ export const aboutCopy: Record<Locale, AboutCopy> = {
     ],
     toolLogosTitle: "Tool graphics from the source page",
     toolLogos: [
-      { label: "Canva", src: "/images/about/canva.png" },
-      { label: "WebWave", src: "/images/about/webwave.png" },
-      { label: "Figma", src: "/images/about/figma.png" },
-      { label: "Microsoft Office", src: "/images/about/microsoft-office.png" },
-      { label: "Jira", src: "/images/about/jira.png" },
-      { label: "Azure DevOps", src: "/images/about/azure-devops.png" },
-      { label: "Confluence", src: "/images/about/confluence.png" },
-      { label: "Asana", src: "/images/about/asana.png" },
+      { label: "Canva", src: "/images/about/canva.webp" },
+      { label: "WebWave", src: "/images/about/webwave.webp" },
+      { label: "Figma", src: "/images/about/figma.webp" },
+      { label: "Microsoft Office", src: "/images/about/microsoft-office.webp" },
+      { label: "Jira", src: "/images/about/jira.webp" },
+      { label: "Azure DevOps", src: "/images/about/azure-devops.webp" },
+      { label: "Confluence", src: "/images/about/confluence.webp" },
+      { label: "Asana", src: "/images/about/asana.webp" },
       { label: "MS Project", src: "/images/about/ms-project.png" },
-      { label: "draw.io", src: "/images/about/drawio.png" },
-      { label: "Discord", src: "/images/about/discord.jpg" },
-      { label: "Slack", src: "/images/about/slack.png" },
+      { label: "draw.io", src: "/images/about/drawio.webp" },
+      { label: "Discord", src: "/images/about/discord.webp" },
+      { label: "Slack", src: "/images/about/slack.webp" },
       { label: "Mattermost", src: "/images/about/mattermost.png" }
     ],
     languagesTitle: "Languages",
     languages: [
-      { level: "Native", label: "Polish", src: "/images/about/flag-poland.png" },
-      { level: "B2+", label: "English", src: "/images/about/flag-uk.png" },
-      { level: "Basic", label: "German", src: "/images/about/flag-germany.png" }
+      { level: "Native", label: "Polish", src: "/images/about/flag-poland.webp" },
+      { level: "B2+", label: "English", src: "/images/about/flag-uk.webp" },
+      { level: "Basic", label: "German", src: "/images/about/flag-germany.webp" }
     ],
     additionalTitle: "Additional skills",
     additionalItems: [
@@ -221,16 +223,16 @@ export const aboutCopy: Record<Locale, AboutCopy> = {
     stackItems: ["Next.js", "React", "TypeScript", "HTML", "CSS", "Sanity CMS", "Microsoft tools"],
     aiToolsTitle: "AI tools",
     aiTools: [
-      { label: "OpenAI", src: "/images/about/openai.png" },
-      { label: "Gemini", src: "/images/about/gemini.png" },
-      { label: "Perplexity", src: "/images/about/perplexity.png" },
-      { label: "Copilot", src: "/images/about/copilot.png" }
+      { label: "OpenAI", src: "/images/about/openai.webp" },
+      { label: "Gemini", src: "/images/about/gemini.webp" },
+      { label: "Perplexity", src: "/images/about/perplexity.webp" },
+      { label: "Copilot", src: "/images/about/copilot.webp" }
     ],
     certificatesTitle: "Certificate list",
     certificates: [
-      { label: "PeopleCert Scrum Master I Certificate", src: "/images/about/scrum-master.png" },
-      { label: "AgilePM Foundation", src: "/images/about/agilepm-foundation.png" },
-      { label: "Project Management Professional (PMP)", src: "/images/about/pmp.png" }
+      { label: "PeopleCert Scrum Master I Certificate", src: "/images/about/scrum-master.webp" },
+      { label: "AgilePM Foundation", src: "/images/about/agilepm-foundation.webp" },
+      { label: "Project Management Professional (PMP)", src: "/images/about/pmp.webp" }
     ],
     contactTitle: "Contact",
     contactDetails: [
@@ -245,26 +247,7 @@ export function AboutPage({ locale }: { locale: Locale }) {
 
   return (
     <main className="site-shell">
-      <nav className="nav" aria-label="Primary navigation">
-        <div className="nav-inner">
-          <a className="brand" href={`/${locale}`}>
-            PMbility
-            <span>{copy.brandLine}</span>
-          </a>
-          <div className="nav-links">
-            {copy.nav.map((item) => (
-              <a href={item.href} key={item.href}>
-                {item.label}
-              </a>
-            ))}
-          </div>
-          <div className="lang-switch" aria-label="Language switcher">
-            <span className="active">{locale.toUpperCase()}</span>
-            <span>/</span>
-            <a href={copy.otherLocale.href}>{copy.otherLocale.label}</a>
-          </div>
-        </div>
-      </nav>
+      <SiteNavigation locale={locale} brandLine={copy.brandLine} links={copy.nav} otherLocale={copy.otherLocale} />
 
       <section className="about-hero">
         <div>
@@ -273,7 +256,7 @@ export function AboutPage({ locale }: { locale: Locale }) {
           <p className="lead">{copy.heroText}</p>
         </div>
         <div className="about-portrait">
-          <img src="/images/about/mateusz-about.jpg" alt="Mateusz Florczak" />
+          <SiteImage src="/images/about/mateusz-about.webp" alt="Mateusz Florczak" />
         </div>
       </section>
 
@@ -322,7 +305,7 @@ export function AboutPage({ locale }: { locale: Locale }) {
         <div className="logo-grid">
           {copy.toolLogos.map((logo) => (
             <figure className="logo-tile" key={logo.label}>
-              <img src={logo.src} alt={logo.label} />
+              <SiteImage src={logo.src} alt={logo.label} />
               <figcaption>{logo.label}</figcaption>
             </figure>
           ))}
@@ -335,7 +318,7 @@ export function AboutPage({ locale }: { locale: Locale }) {
           <div className="language-list">
             {copy.languages.map((language) => (
               <div className="language-row" key={language.label}>
-                <img src={language.src} alt="" />
+                <SiteImage src={language.src} alt="" />
                 <strong>{language.level}</strong>
                 <span>{language.label}</span>
               </div>
@@ -366,7 +349,7 @@ export function AboutPage({ locale }: { locale: Locale }) {
           <div className="mini-logo-grid">
             {copy.aiTools.map((tool) => (
               <figure className="logo-tile compact-logo" key={tool.label}>
-                <img src={tool.src} alt={tool.label} />
+                <SiteImage src={tool.src} alt={tool.label} />
                 <figcaption>{tool.label}</figcaption>
               </figure>
             ))}
@@ -381,7 +364,7 @@ export function AboutPage({ locale }: { locale: Locale }) {
         <div className="certificate-list">
             {copy.certificates.map((certificate) => (
             <figure className="certificate-card" key={certificate.label}>
-              <img src={certificate.src} alt={certificate.label} />
+              <SiteImage src={certificate.src} alt={certificate.label} />
               <figcaption>{certificate.label}</figcaption>
             </figure>
             ))}

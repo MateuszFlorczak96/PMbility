@@ -1,0 +1,354 @@
+{
+  "/images/about/agilepm-foundation.webp": {
+    "width": 145,
+    "height": 145
+  },
+  "/images/about/asana.webp": {
+    "width": 75,
+    "height": 50
+  },
+  "/images/about/azure-devops.webp": {
+    "width": 89,
+    "height": 50
+  },
+  "/images/about/canva.webp": {
+    "width": 50,
+    "height": 50
+  },
+  "/images/about/confluence.webp": {
+    "width": 67,
+    "height": 50
+  },
+  "/images/about/copilot.webp": {
+    "width": 220,
+    "height": 124
+  },
+  "/images/about/discord.webp": {
+    "width": 183,
+    "height": 103
+  },
+  "/images/about/drawio.webp": {
+    "width": 37,
+    "height": 50
+  },
+  "/images/about/figma.webp": {
+    "width": 181,
+    "height": 50
+  },
+  "/images/about/flag-germany.webp": {
+    "width": 136,
+    "height": 136
+  },
+  "/images/about/flag-poland.webp": {
+    "width": 360,
+    "height": 360
+  },
+  "/images/about/flag-uk.webp": {
+    "width": 95,
+    "height": 95
+  },
+  "/images/about/gemini.webp": {
+    "width": 271,
+    "height": 100
+  },
+  "/images/about/jira.webp": {
+    "width": 95,
+    "height": 40
+  },
+  "/images/about/mateusz-about.webp": {
+    "width": 444,
+    "height": 667
+  },
+  "/images/about/mattermost.png": {
+    "width": 302,
+    "height": 167
+  },
+  "/images/about/microsoft-office.webp": {
+    "width": 158,
+    "height": 50
+  },
+  "/images/about/ms-project.png": {
+    "width": 1024,
+    "height": 288
+  },
+  "/images/about/openai.webp": {
+    "width": 100,
+    "height": 102
+  },
+  "/images/about/perplexity.webp": {
+    "width": 325,
+    "height": 183
+  },
+  "/images/about/pmp.webp": {
+    "width": 145,
+    "height": 145
+  },
+  "/images/about/scrum-master.webp": {
+    "width": 180,
+    "height": 176
+  },
+  "/images/about/slack.webp": {
+    "width": 200,
+    "height": 51
+  },
+  "/images/about/webwave.webp": {
+    "width": 88,
+    "height": 66
+  },
+  "/images/blog/5s.webp": {
+    "width": 1536,
+    "height": 1024
+  },
+  "/images/blog/adkar.webp": {
+    "width": 1536,
+    "height": 1024
+  },
+  "/images/blog/adr.webp": {
+    "width": 1536,
+    "height": 1024
+  },
+  "/images/blog/agile-interdependence.webp": {
+    "width": 1536,
+    "height": 1024
+  },
+  "/images/blog/agile-techniques.webp": {
+    "width": 1536,
+    "height": 1024
+  },
+  "/images/blog/assumption-log.webp": {
+    "width": 1536,
+    "height": 1024
+  },
+  "/images/blog/bcr.webp": {
+    "width": 1536,
+    "height": 1024
+  },
+  "/images/blog/ccb.webp": {
+    "width": 1536,
+    "height": 1024
+  },
+  "/images/blog/conflict-management-models.webp": {
+    "width": 1536,
+    "height": 1024
+  },
+  "/images/blog/conflict-models.webp": {
+    "width": 1536,
+    "height": 1024
+  },
+  "/images/blog/contingency-reserve.webp": {
+    "width": 1536,
+    "height": 1024
+  },
+  "/images/blog/cynefin.webp": {
+    "width": 1536,
+    "height": 1024
+  },
+  "/images/blog/daniel-pink-motivation.webp": {
+    "width": 1536,
+    "height": 1024
+  },
+  "/images/blog/dispute-reactions.webp": {
+    "width": 1536,
+    "height": 1024
+  },
+  "/images/blog/dropped-baton.webp": {
+    "width": 1536,
+    "height": 1024
+  },
+  "/images/blog/earned-value-management.webp": {
+    "width": 1536,
+    "height": 1024
+  },
+  "/images/blog/fast-tracking-crashing.webp": {
+    "width": 1536,
+    "height": 1024
+  },
+  "/images/blog/financial-metrics.webp": {
+    "width": 1536,
+    "height": 1024
+  },
+  "/images/blog/fist-to-five.webp": {
+    "width": 1536,
+    "height": 1024
+  },
+  "/images/blog/herzberg.webp": {
+    "width": 1536,
+    "height": 1024
+  },
+  "/images/blog/ishikawa-model.webp": {
+    "width": 1536,
+    "height": 1024
+  },
+  "/images/blog/just-in-time.webp": {
+    "width": 1600,
+    "height": 900
+  },
+  "/images/blog/kaizen.webp": {
+    "width": 1536,
+    "height": 1024
+  },
+  "/images/blog/kanban.webp": {
+    "width": 1536,
+    "height": 1024
+  },
+  "/images/blog/kano-model.webp": {
+    "width": 1536,
+    "height": 1024
+  },
+  "/images/blog/leadership-models.webp": {
+    "width": 1536,
+    "height": 1024
+  },
+  "/images/blog/lean-management.webp": {
+    "width": 1536,
+    "height": 1024
+  },
+  "/images/blog/littles-law.webp": {
+    "width": 1536,
+    "height": 1024
+  },
+  "/images/blog/mbti.webp": {
+    "width": 1536,
+    "height": 1024
+  },
+  "/images/blog/mcclelland-needs.webp": {
+    "width": 1536,
+    "height": 1024
+  },
+  "/images/blog/oligopoly.webp": {
+    "width": 1536,
+    "height": 1024
+  },
+  "/images/blog/opa.webp": {
+    "width": 1536,
+    "height": 1024
+  },
+  "/images/blog/oscar.webp": {
+    "width": 1536,
+    "height": 1024
+  },
+  "/images/blog/pareto.webp": {
+    "width": 1536,
+    "height": 1024
+  },
+  "/images/blog/pert-formula.webp": {
+    "width": 1536,
+    "height": 1024
+  },
+  "/images/blog/pmis.webp": {
+    "width": 1536,
+    "height": 1024
+  },
+  "/images/blog/poka-yoke.webp": {
+    "width": 1600,
+    "height": 900
+  },
+  "/images/blog/power-types.webp": {
+    "width": 1536,
+    "height": 1024
+  },
+  "/images/blog/push-pull.webp": {
+    "width": 1536,
+    "height": 1024
+  },
+  "/images/blog/ram-matrix.webp": {
+    "width": 1536,
+    "height": 1024
+  },
+  "/images/blog/risk-management.webp": {
+    "width": 1536,
+    "height": 1024
+  },
+  "/images/blog/rolling-wave.webp": {
+    "width": 1536,
+    "height": 1024
+  },
+  "/images/blog/salience-model.webp": {
+    "width": 1536,
+    "height": 1024
+  },
+  "/images/blog/smart-goals.webp": {
+    "width": 1536,
+    "height": 1024
+  },
+  "/images/blog/stacey-matrix.webp": {
+    "width": 1536,
+    "height": 1024
+  },
+  "/images/blog/stakeholder-cube.webp": {
+    "width": 1536,
+    "height": 1024
+  },
+  "/images/blog/swot.webp": {
+    "width": 1536,
+    "height": 1024
+  },
+  "/images/blog/tailoring.webp": {
+    "width": 1536,
+    "height": 1024
+  },
+  "/images/blog/team-performance.webp": {
+    "width": 1536,
+    "height": 1024
+  },
+  "/images/blog/theories-xyz.webp": {
+    "width": 1536,
+    "height": 1024
+  },
+  "/images/blog/tuckman.webp": {
+    "width": 1536,
+    "height": 1024
+  },
+  "/images/blog/value-stream-mapping.webp": {
+    "width": 1536,
+    "height": 1024
+  },
+  "/images/blog/wbs.webp": {
+    "width": 1536,
+    "height": 1024
+  },
+  "/images/calculators/pert-estimation.webp": {
+    "width": 1600,
+    "height": 854
+  },
+  "/images/contact/contact-portrait.webp": {
+    "width": 560,
+    "height": 842
+  },
+  "/images/home/baby-hand.webp": {
+    "width": 1600,
+    "height": 1067
+  },
+  "/images/home/community.webp": {
+    "width": 450,
+    "height": 300
+  },
+  "/images/home/hero-wide.webp": {
+    "width": 1065,
+    "height": 1600
+  },
+  "/images/home/private-life.webp": {
+    "width": 450,
+    "height": 300
+  },
+  "/images/home/professional-work.webp": {
+    "width": 450,
+    "height": 300
+  },
+  "/images/portfolio/pmbility-logo.webp": {
+    "width": 202,
+    "height": 57
+  },
+  "/images/home/hero-mobile.webp": {
+    "width": 640,
+    "height": 962
+  },
+  "/images/mateusz-home.webp": {
+    "width": 640,
+    "height": 962
+  },
+  "/images/pmp-certificate.webp": {
+    "width": 145,
+    "height": 145
+  }
+}

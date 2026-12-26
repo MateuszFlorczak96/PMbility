@@ -1,0 +1,14 @@
+import fs from 'node:fs';
+const origin='https://pmbility.com';
+const {key}=JSON.parse(fs.readFileSync(new URL('../data/indexnow.json',import.meta.url),'utf8'));
+const keyLocation=`${origin}/${key}.txt`;
+const proof=await fetch(keyLocation,{signal:AbortSignal.timeout(15000)});
+if(!proof.ok||(await proof.text()).trim()!==key)throw new Error('Production ownership file is not deployed; nothing submitted.');
+const response=await fetch(`${origin}/sitemap.xml`,{signal:AbortSignal.timeout(15000)});
+if(!response.ok)throw new Error('Production sitemap is unavailable; nothing submitted.');
+const xml=await response.text();
+const urlList=[...new Set([...xml.matchAll(/<loc>(.*?)<\/loc>/gs)].map(m=>m[1].replaceAll('&amp;','&')))];
+if(!urlList.length||urlList.length>10000||urlList.some(url=>new URL(url).origin!==origin))throw new Error('Invalid production sitemap; nothing submitted.');
+const submitted=await fetch('https://api.indexnow.org/indexnow',{method:'POST',headers:{'Content-Type':'application/json; charset=utf-8'},body:JSON.stringify({host:'pmbility.com',key,keyLocation,urlList}),signal:AbortSignal.timeout(15000)});
+if(![200,202].includes(submitted.status))throw new Error(`IndexNow returned HTTP ${submitted.status}`);
+console.log(`IndexNow received ${urlList.length} URLs (HTTP ${submitted.status}). Receipt does not guarantee indexing.`);

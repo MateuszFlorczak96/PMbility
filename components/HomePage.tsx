@@ -1,3 +1,5 @@
+import { SiteNavigation } from "./SiteNavigation";
+import { SiteImage } from "./SiteImage";
 type Locale = "pl" | "en";
 
 type HomeCopy = {
@@ -24,9 +26,9 @@ type HomeCopy = {
 export const homeCopy: Record<Locale, HomeCopy> = {
   pl: {
     locale: "pl",
-    metaTitle: "PMbility - Projekty, pasja, życie | Mateusz Florczak, Project Manager",
+    metaTitle: "PMbility — kalkulatory i narzędzia zarządzania projektami",
     metaDescription:
-      "Poznaj PMbility - osobistą przestrzeń Mateusza, Project Managera z certyfikatem PMP.",
+      "Bezpłatne kalkulatory EVM, PERT i CPM, macierz RACI oraz szablony zarządzania projektami. Praktyczne poradniki Mateusza Florczaka, PMP.",
     brandLine: "Projekty, pasja, życie",
     nav: [
       { label: "Strona główna", href: "/pl" },
@@ -38,11 +40,11 @@ export const homeCopy: Record<Locale, HomeCopy> = {
     ],
     otherLocale: { label: "EN", href: "/en" },
     heroEyebrow: "PMbility",
-    heroTitle: "Bo życie, to jeden wielki projekt",
+    heroTitle: "Praktyczne narzędzia zarządzania projektami",
     heroText:
-      "Cześć, jestem Mateusz. Ta strona to miejsce o moim doświadczeniu, przemyśleniach i sytuacjach związanych z prowadzeniem projektów. Chcę pokazać, że każdy z nas prowadzi projekty na swój sposób: od negocjacji z trudnym klientem, przez rozmowy z dzieckiem o pójściu do szkoły, po zarządzanie ryzykiem i codzienne decyzje. Udanej eksploracji.",
-    primaryCta: "Pogadajmy",
-    secondaryCta: "LinkedIn",
+      "Oblicz koszty i postęp projektu, oszacuj czas zadań i uporządkuj odpowiedzialność w zespole. Skorzystaj z bezpłatnych kalkulatorów, pobierz szablony i poznaj metody na praktycznych przykładach. Jestem Mateusz Florczak, Project Manager z certyfikatem PMP.",
+    primaryCta: "Uruchom kalkulator",
+    secondaryCta: "Zobacz poradniki",
     storyTitle: "Management w praktyce, nie tylko w slajdach",
     storyIntro:
       "PMbility łączy zawodowe zarządzanie projektami z codziennym życiem, bo planowanie, ryzyko, komunikacja i decyzje pojawiają się dużo częściej niż tylko na statusach projektowych.",
@@ -51,19 +53,19 @@ export const homeCopy: Record<Locale, HomeCopy> = {
         title: "Życie jako projekt",
         body:
           "Największe doświadczenie zbieram od prawie 30 lat: przyjście na świat, relacje, oświadczyny, ślub, rodzina i codzienne decyzje, które wpływają na teraz oraz na długoterminowe plany.",
-        image: "/images/home/private-life.jpg"
+        image: "/images/home/private-life.webp"
       },
       {
         title: "Doświadczenie zawodowe",
         body:
-          "Ponad 3 lata ciągłości zawodowej w świecie managementu pozwoliły mi zdobyć certyfikat PMP. Pracuję jako Project Manager w dziale PMO w MS POS Poland S.A., prowadząc projekty wdrożeniowe ERP i CRM w rozwiązaniach Microsoft dla klientów z branż medycznej, farmaceutycznej, FMCG i fashion.",
-        image: "/images/home/professional-work.jpg"
+          "Jako Project Manager z certyfikatem PMP mam doświadczenie we wdrożeniach ERP i CRM. Łączę planowanie, zarządzanie ryzykiem i komunikację z praktycznymi narzędziami, które udostępniam w PMbility.",
+        image: "/images/home/professional-work.webp"
       },
       {
         title: "Rozwój i społeczność",
         body:
           "Regularnie poszerzam wiedzę przez szkolenia z managementu i rozwoju osobistego. Działam też jako wolontariusz w PMI Poland Chapter Łódź Branch, współorganizując konferencje, webinary i warsztaty.",
-        image: "/images/home/community.jpg"
+        image: "/images/home/community.webp"
       }
     ],
     contactTitle: "Pogadajmy",
@@ -78,9 +80,9 @@ export const homeCopy: Record<Locale, HomeCopy> = {
   },
   en: {
     locale: "en",
-    metaTitle: "PMbility - Projects, passion, life | Mateusz Florczak, Project Manager",
+    metaTitle: "PMbility — project management calculators and templates",
     metaDescription:
-      "Meet PMbility - Mateusz Florczak's personal space, created by a PMP-certified Project Manager.",
+      "Free EVM, PERT and CPM calculators, RACI matrices and project templates. Practical guides by Mateusz Florczak, PMP.",
     brandLine: "Projects, passion, life",
     nav: [
       { label: "Home", href: "/en" },
@@ -92,11 +94,11 @@ export const homeCopy: Record<Locale, HomeCopy> = {
     ],
     otherLocale: { label: "PL", href: "/pl" },
     heroEyebrow: "PMbility",
-    heroTitle: "Because life is one big project",
+    heroTitle: "Practical project management tools",
     heroText:
-      "Hi, I am Mateusz. This website is a place for my experience, reflections, and situations connected with running projects. I want to show that each of us runs projects in our own way: from negotiating with a difficult client, through conversations with a child about going to school, to risk management and everyday decisions. Enjoy exploring.",
-    primaryCta: "Let's talk",
-    secondaryCta: "LinkedIn",
+      "Track project costs and progress, estimate task durations and clarify team responsibilities. Use free calculators, download templates and learn through practical examples. I am Mateusz Florczak, a PMP-certified Project Manager.",
+    primaryCta: "Open a calculator",
+    secondaryCta: "Read the guides",
     storyTitle: "Management in practice, not only in slides",
     storyIntro:
       "PMbility connects professional project management with everyday life, because planning, risk, communication, and decisions appear far more often than only during project status meetings.",
@@ -105,19 +107,19 @@ export const homeCopy: Record<Locale, HomeCopy> = {
         title: "Life as a project",
         body:
           "I have been collecting my biggest experience for almost 30 years: being born, relationships, proposing, getting married, family, and daily decisions that influence both the present and long-term plans.",
-        image: "/images/home/private-life.jpg"
+        image: "/images/home/private-life.webp"
       },
       {
         title: "Professional experience",
         body:
-          "More than 3 years of continuous professional experience in management allowed me to earn the PMP certification. I work as a Project Manager in the PMO department at MS POS Poland S.A., leading ERP and CRM implementation projects in Microsoft solutions for clients from the medical, pharmaceutical, FMCG, and fashion industries.",
-        image: "/images/home/professional-work.jpg"
+          "I am a certified Project Management Professional (PMP) with experience in ERP and CRM implementations. On PMbility I share practical tools and explain project management methods through examples.",
+        image: "/images/home/professional-work.webp"
       },
       {
         title: "Growth and community",
         body:
           "I regularly expand my knowledge through training in management and personal development. I also volunteer with PMI Poland Chapter Lodz Branch, co-organizing conferences, webinars, and workshops.",
-        image: "/images/home/community.jpg"
+        image: "/images/home/community.webp"
       }
     ],
     contactTitle: "Let's talk",
@@ -137,26 +139,7 @@ export function HomePage({ locale }: { locale: Locale }) {
 
   return (
     <main className="site-shell">
-      <nav className="nav" aria-label="Primary navigation">
-        <div className="nav-inner">
-          <a className="brand" href={`/${locale}`}>
-            PMbility
-            <span>{copy.brandLine}</span>
-          </a>
-          <div className="nav-links">
-            {copy.nav.map((item) => (
-              <a href={item.href} key={item.href}>
-                {item.label}
-              </a>
-            ))}
-          </div>
-          <div className="lang-switch" aria-label="Language switcher">
-            <span className="active">{locale.toUpperCase()}</span>
-            <span>/</span>
-            <a href={copy.otherLocale.href}>{copy.otherLocale.label}</a>
-          </div>
-        </div>
-      </nav>
+      <SiteNavigation locale={locale} brandLine={copy.brandLine} links={copy.nav} otherLocale={copy.otherLocale} />
 
       <section className="hero">
         <div>
@@ -164,23 +147,23 @@ export function HomePage({ locale }: { locale: Locale }) {
           <h1>{copy.heroTitle}</h1>
           <p className="lead">{copy.heroText}</p>
           <div className="hero-actions">
-            <a className="button" href="#contact">
+            <a className="button" href={`/${locale}/kalkulatory/`}>
               {copy.primaryCta}
             </a>
-            <a className="button secondary" href="https://www.linkedin.com/in/mateusz-florczak/">
+            <a className="button secondary" href={`/${locale}/blog/`}>
               {copy.secondaryCta}
             </a>
           </div>
         </div>
         <div className="portrait-wrap">
-          <img
-            className="portrait"
+          <SiteImage             className="portrait"
             src="/images/home/hero-mobile.webp"
             alt={locale === "pl" ? "Mateusz Florczak" : "Mateusz Florczak"}
           />
         </div>
       </section>
 
+      <section className="section"><h2>{locale === "pl" ? "Zacznij od narzędzia" : "Start with a tool"}</h2><div className="resource-links">{["evm","pert","macierz-raci"].map(tool => <a href={`/${locale}/${tool}/`} key={tool}>{tool === "macierz-raci" ? "RACI" : tool.toUpperCase()}</a>)}<a href={`/${locale}/materialy/`}>{locale === "pl" ? "Pobierz szablony" : "Download templates"}</a></div></section>
       <section className="section">
         <div className="section-header">
           <h2>{copy.storyTitle}</h2>
@@ -189,7 +172,7 @@ export function HomePage({ locale }: { locale: Locale }) {
         <div className="story-grid">
           {copy.cards.map((card) => (
             <article className="story-card" key={card.title}>
-              <img src={card.image} alt="" />
+              <SiteImage src={card.image} alt="" />
               <h3>{card.title}</h3>
               <p>{card.body}</p>
             </article>
@@ -198,7 +181,7 @@ export function HomePage({ locale }: { locale: Locale }) {
       </section>
 
       <section className="section" id="contact">
-        <img className="wide-photo" src="/images/home/baby-hand.jpg" alt="" />
+        <SiteImage className="wide-photo" src="/images/home/baby-hand.webp" alt="" />
         <div className="contact-band">
           <div>
             <p className="eyebrow">Contact</p>
@@ -215,7 +198,7 @@ export function HomePage({ locale }: { locale: Locale }) {
         </div>
       </section>
 
-      <footer className="footer">{copy.footer}</footer>
+
     </main>
   );
 }

@@ -1,0 +1,312 @@
+[
+  {
+    "source": "/o-mnie",
+    "destination": "/pl/o-mnie",
+    "permanent": true
+  },
+  {
+    "source": "/portfolio",
+    "destination": "/pl/portfolio",
+    "permanent": true
+  },
+  {
+    "source": "/blog",
+    "destination": "/pl/blog",
+    "permanent": true
+  },
+  {
+    "source": "/kontakt",
+    "destination": "/pl/kontakt",
+    "permanent": true
+  },
+  {
+    "source": "/kalkulatory",
+    "destination": "/pl/kalkulatory",
+    "permanent": true
+  },
+  {
+    "source": "/EVM",
+    "destination": "/pl/evm",
+    "permanent": true
+  },
+  {
+    "source": "/pert",
+    "destination": "/pl/pert",
+    "permanent": true
+  },
+  {
+    "source": "/kanal_komunikacji",
+    "destination": "/pl/kanal-komunikacji",
+    "permanent": true
+  },
+  {
+    "source": "/macierz-raci",
+    "destination": "/pl/macierz-raci",
+    "permanent": true
+  },
+  {
+    "source": "/diagram-ishikawy",
+    "destination": "/pl/diagram-ishikawy",
+    "permanent": true
+  },
+  {
+    "source": "/cpm",
+    "destination": "/pl/cpm",
+    "permanent": true
+  },
+  {
+    "source": "/earned-value-management-–-czym-jest-i-jak-pomaga-w-zarzadzaniu-projektami",
+    "destination": "/pl/earned-value-management-czym-jest-i-jak-pomaga-w-zarzadzaniu-projektami",
+    "permanent": true
+  },
+  {
+    "source": "/formula-pert-–-jak-precyzyjnie-szacowac-czas-trwania-zadan-w-projekcie",
+    "destination": "/pl/formula-pert-jak-precyzyjnie-szacowac-czas-trwania-zadan-w-projekcie",
+    "permanent": true
+  },
+  {
+    "source": "/work-breakdown-structure-(wbs)-–-jak-skutecznie-uporzadkowac-projekt",
+    "destination": "/pl/work-breakdown-structure-wbs-jak-skutecznie-uporzadkowac-projekt",
+    "permanent": true
+  },
+  {
+    "source": "/fist-to-five-–-metoda-piesc-do-pieciu-w-zarzadzaniu-projektami",
+    "destination": "/pl/fist-to-five-metoda-piesc-do-pieciu-w-zarzadzaniu-projektami",
+    "permanent": true
+  },
+  {
+    "source": "/teorie-x-y-i-z-–-jak-rozne-podejscia-do-motywacji-wplywaja-na-zarzadzanie",
+    "destination": "/pl/teorie-x-y-i-z-jak-rozne-podejscia-do-motywacji-wplywaja-na-zarzadzanie",
+    "permanent": true
+  },
+  {
+    "source": "/modele-konfliktu-w-zarzadzaniu-projektami-–-6-strategii-wg-pmi",
+    "destination": "/pl/modele-konfliktu-w-zarzadzaniu-projektami-6-strategii-wg-pmi",
+    "permanent": true
+  },
+  {
+    "source": "/teoria-motywacji-herzberga-–-jak-skutecznie-motywowac-zespol",
+    "destination": "/pl/teoria-motywacji-herzberga-jak-skutecznie-motywowac-zespol",
+    "permanent": true
+  },
+  {
+    "source": "/model-adkar-–-5-krokow-skutecznej-zmiany-w-organizacji",
+    "destination": "/pl/model-adkar-5-krokow-skutecznej-zmiany-w-organizacji",
+    "permanent": true
+  },
+  {
+    "source": "/metoda-pareto-–-zasada-8020-w-zarzadzaniu-projektami-(pmi)",
+    "destination": "/pl/metoda-pareto-zasada-8020-w-zarzadzaniu-projektami-pmi",
+    "permanent": true
+  },
+  {
+    "source": "/rodzaje-wladzy-w-zarzadzaniu-projektami-–-ktore-z-nich-dzialaja-najlepiej",
+    "destination": "/pl/rodzaje-wladzy-w-zarzadzaniu-projektami-ktore-z-nich-dzialaja-najlepiej",
+    "permanent": true
+  },
+  {
+    "source": "/komunikacja-push-i-pull-–-dwa-podejscia-do-przekazywania-informacji-w-projektach",
+    "destination": "/pl/komunikacja-push-i-pull-dwa-podejscia-do-przekazywania-informacji-w-projektach",
+    "permanent": true
+  },
+  {
+    "source": "/model-oscar-–-praktyczne-narzedzie-w-coachingu-i-mentoringu",
+    "destination": "/pl/model-oscar-praktyczne-narzedzie-w-coachingu-i-mentoringu",
+    "permanent": true
+  },
+  {
+    "source": "/model-drexlersibbet-team-performance-–-7-krokow-do-wydajnego-zespolu",
+    "destination": "/pl/model-drexler-sibbet-team-performance-7-krokow-do-wydajnego-zespolu",
+    "permanent": true
+  },
+  {
+    "source": "/project-management-information-system-(pmis)-–-system-informacyjny-w-zarzadzaniu-projektem",
+    "destination": "/pl/project-management-information-system-pmis-system-informacyjny-w-zarzadzaniu-projektem",
+    "permanent": true
+  },
+  {
+    "source": "/model-ishikawy-–-jak-zidentyfikowac-przyczyny-problemow-w-projekcie",
+    "destination": "/pl/model-ishikawy-jak-zidentyfikowac-przyczyny-problemow-w-projekcie",
+    "permanent": true
+  },
+  {
+    "source": "/macierz-ram-(resource-assignment-matrix)",
+    "destination": "/pl/macierz-ram-resource-assignment-matrix",
+    "permanent": true
+  },
+  {
+    "source": "/metryki-finansowe-–-kluczowe-wskazniki-oceny-kondycji-firmy",
+    "destination": "/pl/metryki-finansowe-kluczowe-wskazniki-oceny-kondycji-firmy",
+    "permanent": true
+  },
+  {
+    "source": "/prawo-little’a-–-zwiazek-miedzy-czasem-wip-i-przepustowoscia",
+    "destination": "/pl/prawo-littlea-zwiazek-miedzy-czasem-wip-i-przepustowoscia",
+    "permanent": true
+  },
+  {
+    "source": "/lean-management",
+    "destination": "/pl/lean-management",
+    "permanent": true
+  },
+  {
+    "source": "/model-kano-–-analiza-cech-produktow-z-perspektywy-klienta",
+    "destination": "/pl/model-kano-analiza-cech-produktow-z-perspektywy-klienta",
+    "permanent": true
+  },
+  {
+    "source": "/modele-zarzadzanie-konfliktem",
+    "destination": "/pl/modele-zarzadzania-konfliktem",
+    "permanent": true
+  },
+  {
+    "source": "/myers-briggs-type-indicator-(mbti®)-–-poznaj-swoj-typ-osobowosci",
+    "destination": "/pl/myers-briggs-type-indicator-mbti-poznaj-swoj-typ-osobowosci",
+    "permanent": true
+  },
+  {
+    "source": "/macierz-staceya-–-jak-dobrac-styl-zarzadzania-do-poziomu-zlozonosci",
+    "destination": "/pl/macierz-staceya-jak-dobrac-styl-zarzadzania-do-poziomu-zlozonosci",
+    "permanent": true
+  },
+  {
+    "source": "/model-cynefin-–-jak-podejmowac-decyzje-w-zlozonym-swiecie",
+    "destination": "/pl/model-cynefin-jak-podejmowac-decyzje-w-zlozonym-swiecie",
+    "permanent": true
+  },
+  {
+    "source": "/macierz-interesariuszy-(stakeholder-cube)-–-skuteczne-zarzadzanie-zaangazowaniem",
+    "destination": "/pl/macierz-interesariuszy-stakeholder-cube-skuteczne-zarzadzanie-zaangazowaniem",
+    "permanent": true
+  },
+  {
+    "source": "/pairing-swarming-mobbing-i-refactoring-–-techniki-zespolow-agile",
+    "destination": "/pl/pairing-swarming-mobbing-i-refactoring-techniki-zespolow-agile",
+    "permanent": true
+  },
+  {
+    "source": "/Tailoring-dostosowanie-podejcia-do-projektu",
+    "destination": "/pl/tailoring-dostosowanie-podejscia-do-projektu",
+    "permanent": true
+  },
+  {
+    "source": "/model-saliencji-(istotnosci)-–-zarzadzanie-interesariuszami-wg-wplywu-pilnosci-i-legitymacji",
+    "destination": "/pl/model-saliencji-istotnosci-zarzadzanie-interesariuszami-wg-wplywu-pilnosci-i-legitymacji",
+    "permanent": true
+  },
+  {
+    "source": "/reakcje-na-spory-w-projektach-–-podejscie-pmi",
+    "destination": "/pl/reakcje-na-spory-w-projektach-podejscie-pmi",
+    "permanent": true
+  },
+  {
+    "source": "/rezerwa-awaryjna-(contingency-reserve)-w-zarzadzaniu-projektami",
+    "destination": "/pl/rezerwa-awaryjna-contingency-reserve-w-zarzadzaniu-projektami",
+    "permanent": true
+  },
+  {
+    "source": "/teoria-potrzeb-davida-mcclellanda-w-zarzadzaniu-projektami",
+    "destination": "/pl/teoria-potrzeb-davida-mcclellanda-w-zarzadzaniu-projektami",
+    "permanent": true
+  },
+  {
+    "source": "/metoda-fali-toczacej-(rolling-wave-planning)-w-zarzadzaniu-projektami",
+    "destination": "/pl/metoda-fali-toczacej-rolling-wave-planning-w-zarzadzaniu-projektami",
+    "permanent": true
+  },
+  {
+    "source": "/alternatywne-rozwiazywanie-sporow-(adr)-w-projektach",
+    "destination": "/pl/alternatywne-rozwiazywanie-sporow-adr-w-projektach",
+    "permanent": true
+  },
+  {
+    "source": "/wskaznik-bcr-–-benefit-cost-ratio",
+    "destination": "/pl/wskaznik-bcr-benefit-cost-ratio",
+    "permanent": true
+  },
+  {
+    "source": "/motywacja-wewnetrzna-wg-daniela-pinka-w-zarzadzaniu-projektami-pmi",
+    "destination": "/pl/motywacja-wewnetrzna-wg-daniela-pinka-w-zarzadzaniu-projektami-pmi",
+    "permanent": true
+  },
+  {
+    "source": "/aktywa-procesow-organizacyjnych-(opa-–-organizational-process-assets)",
+    "destination": "/pl/aktywa-procesow-organizacyjnych-opa-organizational-process-assets",
+    "permanent": true
+  },
+  {
+    "source": "/oligopol-–-rynek-pod-kontrola-kilku-graczy",
+    "destination": "/pl/oligopol-rynek-pod-kontrola-kilku-graczy",
+    "permanent": true
+  },
+  {
+    "source": "/fast-tracking-i-crashing-–-techniki-przyspieszania-harmonogramu-projektu",
+    "destination": "/pl/fast-tracking-i-crashing-techniki-przyspieszania-harmonogramu-projektu",
+    "permanent": true
+  },
+  {
+    "source": "/analiza-swot-–-ocena-strategiczna-projektu-i-organizacji",
+    "destination": "/pl/analiza-swot-ocena-strategiczna-projektu-i-organizacji",
+    "permanent": true
+  },
+  {
+    "source": "/modele-przywodztwa-–-rozne-style-jeden-cel-skuteczne-kierowanie-zespolem",
+    "destination": "/pl/modele-przywodztwa-rozne-style-jeden-cel-skuteczne-kierowanie-zespolem",
+    "permanent": true
+  },
+  {
+    "source": "/assumption-log-–-dziennik-zalozen-i-ograniczen-w-projekcie",
+    "destination": "/pl/assumption-log-dziennik-zalozen-i-ograniczen-w-projekcie",
+    "permanent": true
+  },
+  {
+    "source": "/opuszczona-paleczka-(dropped-baton)-w-zarzadzaniu-projektami",
+    "destination": "/pl/opuszczona-paleczka-dropped-baton-w-zarzadzaniu-projektami",
+    "permanent": true
+  },
+  {
+    "source": "/smart-–-formulowanie-celow-w-projektach-zgodnie-z-metodyka-pmi",
+    "destination": "/pl/smart-formulowanie-celow-w-projektach-zgodnie-z-metodyka-pmi",
+    "permanent": true
+  },
+  {
+    "source": "/deklaracja-wspolzaleznosci-agile-(declaration-of-interdependence)",
+    "destination": "/pl/deklaracja-wspolzaleznosci-agile-declaration-of-interdependence",
+    "permanent": true
+  },
+  {
+    "source": "/change-control-board-(zarzad-kontroli-zmian-–-ccb)",
+    "destination": "/pl/change-control-board-zarzad-kontroli-zmian-ccb",
+    "permanent": true
+  },
+  {
+    "source": "/ryzyka-w-projektach-–-strategie-reakcji-wedlug-pmi",
+    "destination": "/pl/ryzyka-w-projektach-strategie-reakcji-wedlug-pmi",
+    "permanent": true
+  },
+  {
+    "source": "/mapa-strumienia-wartosci-(value-stream-mapping)",
+    "destination": "/pl/mapa-strumienia-wartosci-value-stream-mapping",
+    "permanent": true
+  },
+  {
+    "source": "/model-tuckmana-–-etapy-rozwoju-zespolu",
+    "destination": "/pl/model-tuckmana-etapy-rozwoju-zespolu",
+    "permanent": true
+  },
+  {
+    "source": "/evm",
+    "destination": "/pl/evm",
+    "permanent": true
+  },
+  {
+    "source": "/pl/home",
+    "destination": "/pl",
+    "permanent": true
+  },
+  {
+    "source": "/en/home",
+    "destination": "/en",
+    "permanent": true
+  }
+]

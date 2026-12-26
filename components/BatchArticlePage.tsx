@@ -1,3 +1,5 @@
+import { SiteNavigation } from "./SiteNavigation";
+import { SiteImage } from "./SiteImage";
 type Locale = "pl" | "en";
 
 type ArticleBlock = {
@@ -92,7 +94,7 @@ const articles: Record<ArticleId, Record<Locale, ArticleCopy>> = {
       title: "Aktywa procesów organizacyjnych (OPA)",
       date: "03 października 2025",
       lead: "OPA to firmowa pamięć projektu: procedury, szablony, lekcje wyniesione i wiedza, która pomaga prowadzić kolejne inicjatywy sprawniej.",
-      image: "/images/blog/opa.png",
+      image: "/images/blog/opa.webp",
       imageAlt: "Grafika o aktywach procesów organizacyjnych",
       introTitle: "Czym są OPA?",
       introText:
@@ -126,7 +128,7 @@ const articles: Record<ArticleId, Record<Locale, ArticleCopy>> = {
       title: "Organizational Process Assets (OPA)",
       date: "October 3, 2025",
       lead: "OPA are the organization's project memory: procedures, templates, lessons learned, and knowledge that help future initiatives run better.",
-      image: "/images/blog/opa.png",
+      image: "/images/blog/opa.webp",
       imageAlt: "Graphic about organizational process assets",
       introTitle: "What are OPA?",
       introText:
@@ -162,7 +164,7 @@ const articles: Record<ArticleId, Record<Locale, ArticleCopy>> = {
       title: "Oligopol - rynek pod kontrolą kilku graczy",
       date: "03 października 2025",
       lead: "Oligopol opisuje rynek, na którym kilka silnych firm ma znaczący wpływ na ceny, warunki konkurencji i zachowania klientów.",
-      image: "/images/blog/oligopoly.png",
+      image: "/images/blog/oligopoly.webp",
       imageAlt: "Grafika o oligopolu",
       introTitle: "Czym jest oligopol?",
       introText:
@@ -196,7 +198,7 @@ const articles: Record<ArticleId, Record<Locale, ArticleCopy>> = {
       title: "Oligopoly - a market controlled by a few players",
       date: "October 3, 2025",
       lead: "Oligopoly describes a market where a few strong companies significantly influence prices, competition, and customer behavior.",
-      image: "/images/blog/oligopoly.png",
+      image: "/images/blog/oligopoly.webp",
       imageAlt: "Graphic about oligopoly",
       introTitle: "What is an oligopoly?",
       introText:
@@ -232,7 +234,7 @@ const articles: Record<ArticleId, Record<Locale, ArticleCopy>> = {
       title: "Fast Tracking i Crashing - techniki przyspieszania harmonogramu projektu",
       date: "03 października 2025",
       lead: "Fast tracking i crashing pomagają skrócić czas projektu, ale każda z tych technik ma inny koszt i inne ryzyko.",
-      image: "/images/blog/fast-tracking-crashing.png",
+      image: "/images/blog/fast-tracking-crashing.webp",
       imageAlt: "Grafika o fast trackingu i crashingu",
       introTitle: "Po co kompresować harmonogram?",
       introText:
@@ -266,7 +268,7 @@ const articles: Record<ArticleId, Record<Locale, ArticleCopy>> = {
       title: "Fast Tracking and Crashing - schedule compression techniques",
       date: "October 3, 2025",
       lead: "Fast tracking and crashing help shorten a project, but each technique has a different cost and risk profile.",
-      image: "/images/blog/fast-tracking-crashing.png",
+      image: "/images/blog/fast-tracking-crashing.webp",
       imageAlt: "Graphic about fast tracking and crashing",
       introTitle: "Why compress the schedule?",
       introText:
@@ -302,7 +304,7 @@ const articles: Record<ArticleId, Record<Locale, ArticleCopy>> = {
       title: "Analiza SWOT - ocena strategiczna projektu i organizacji",
       date: "03 października 2025",
       lead: "SWOT pomaga uporządkować mocne strony, słabości, szanse i zagrożenia przed podjęciem decyzji strategicznych.",
-      image: "/images/blog/swot.png",
+      image: "/images/blog/swot.webp",
       imageAlt: "Grafika o analizie SWOT",
       introTitle: "Czym jest analiza SWOT?",
       introText:
@@ -338,7 +340,7 @@ const articles: Record<ArticleId, Record<Locale, ArticleCopy>> = {
       title: "SWOT Analysis - strategic assessment of a project and organization",
       date: "October 3, 2025",
       lead: "SWOT helps structure strengths, weaknesses, opportunities, and threats before strategic decisions.",
-      image: "/images/blog/swot.png",
+      image: "/images/blog/swot.webp",
       imageAlt: "Graphic about SWOT analysis",
       introTitle: "What is SWOT analysis?",
       introText:
@@ -376,7 +378,7 @@ const articles: Record<ArticleId, Record<Locale, ArticleCopy>> = {
       title: "Modele przywództwa - różne style, jeden cel: skuteczne kierowanie zespołem",
       date: "03 października 2025",
       lead: "Skuteczne przywództwo polega na dobraniu stylu do ludzi, sytuacji, dojrzałości zespołu i celu projektu.",
-      image: "/images/blog/leadership-models.png",
+      image: "/images/blog/leadership-models.webp",
       imageAlt: "Grafika o modelach przywództwa",
       introTitle: "Dlaczego styl przywództwa ma znaczenie?",
       introText:
@@ -412,7 +414,7 @@ const articles: Record<ArticleId, Record<Locale, ArticleCopy>> = {
       title: "Leadership models - different styles, one goal",
       date: "October 3, 2025",
       lead: "Effective leadership means matching the style to people, context, team maturity, and project goals.",
-      image: "/images/blog/leadership-models.png",
+      image: "/images/blog/leadership-models.webp",
       imageAlt: "Graphic about leadership models",
       introTitle: "Why does leadership style matter?",
       introText:
@@ -450,7 +452,7 @@ const articles: Record<ArticleId, Record<Locale, ArticleCopy>> = {
       title: "Assumption Log - dziennik założeń i ograniczeń w projekcie",
       date: "03 października 2025",
       lead: "Assumption Log porządkuje założenia, ograniczenia i niepewności, zanim zmienią się w problemy projektowe.",
-      image: "/images/blog/assumption-log.png",
+      image: "/images/blog/assumption-log.webp",
       imageAlt: "Grafika o Assumption Log",
       introTitle: "Czym jest Assumption Log?",
       introText:
@@ -484,7 +486,7 @@ const articles: Record<ArticleId, Record<Locale, ArticleCopy>> = {
       title: "Assumption Log in project management",
       date: "October 3, 2025",
       lead: "An Assumption Log organizes assumptions, constraints, and uncertainty before they turn into project issues.",
-      image: "/images/blog/assumption-log.png",
+      image: "/images/blog/assumption-log.webp",
       imageAlt: "Graphic about Assumption Log",
       introTitle: "What is an Assumption Log?",
       introText:
@@ -520,7 +522,7 @@ const articles: Record<ArticleId, Record<Locale, ArticleCopy>> = {
       title: "Opuszczona pałeczka (Dropped Baton) w zarządzaniu projektami",
       date: "03 października 2025",
       lead: "Dropped Baton opisuje sytuację, w której odpowiedzialność nie zostaje skutecznie przekazana między osobami lub etapami projektu.",
-      image: "/images/blog/dropped-baton.png",
+      image: "/images/blog/dropped-baton.webp",
       imageAlt: "Grafika o dropped baton w projektach",
       introTitle: "Co oznacza opuszczona pałeczka?",
       introText:
@@ -554,7 +556,7 @@ const articles: Record<ArticleId, Record<Locale, ArticleCopy>> = {
       title: "Dropped Baton in project management",
       date: "October 3, 2025",
       lead: "Dropped Baton describes a situation where responsibility is not effectively transferred between people or project stages.",
-      image: "/images/blog/dropped-baton.png",
+      image: "/images/blog/dropped-baton.webp",
       imageAlt: "Graphic about dropped baton in projects",
       introTitle: "What does dropped baton mean?",
       introText:
@@ -590,7 +592,7 @@ const articles: Record<ArticleId, Record<Locale, ArticleCopy>> = {
       title: "SMART - formułowanie celów w projektach zgodnie z metodyką PMI",
       date: "03 października 2025",
       lead: "SMART pomaga zamienić ogólną intencję w cel, który można zrozumieć, zmierzyć i rozliczyć.",
-      image: "/images/blog/smart-goals.png",
+      image: "/images/blog/smart-goals.webp",
       imageAlt: "Grafika o celach SMART",
       introTitle: "Czym jest SMART?",
       introText:
@@ -626,7 +628,7 @@ const articles: Record<ArticleId, Record<Locale, ArticleCopy>> = {
       title: "SMART goals in project management",
       date: "October 3, 2025",
       lead: "SMART turns a broad intention into a goal that can be understood, measured, and reviewed.",
-      image: "/images/blog/smart-goals.png",
+      image: "/images/blog/smart-goals.webp",
       imageAlt: "Graphic about SMART goals",
       introTitle: "What is SMART?",
       introText:
@@ -664,7 +666,7 @@ const articles: Record<ArticleId, Record<Locale, ArticleCopy>> = {
       title: "Deklaracja Współzależności Agile (Declaration of Interdependence)",
       date: "03 października 2025",
       lead: "Deklaracja Współzależności Agile podkreśla, że wartość powstaje przez współpracę ludzi, klientów i zespołów.",
-      image: "/images/blog/agile-interdependence.png",
+      image: "/images/blog/agile-interdependence.webp",
       imageAlt: "Grafika o Deklaracji Współzależności Agile",
       introTitle: "O co chodzi w deklaracji?",
       introText:
@@ -698,7 +700,7 @@ const articles: Record<ArticleId, Record<Locale, ArticleCopy>> = {
       title: "Agile Declaration of Interdependence",
       date: "October 3, 2025",
       lead: "The Agile Declaration of Interdependence emphasizes that value is created through collaboration between people, clients, and teams.",
-      image: "/images/blog/agile-interdependence.png",
+      image: "/images/blog/agile-interdependence.webp",
       imageAlt: "Graphic about the Agile Declaration of Interdependence",
       introTitle: "What is the declaration about?",
       introText:
@@ -734,7 +736,7 @@ const articles: Record<ArticleId, Record<Locale, ArticleCopy>> = {
       title: "Change Control Board (zarząd kontroli zmian - CCB)",
       date: "03 października 2025",
       lead: "CCB pomaga oceniać, zatwierdzać lub odrzucać zmiany w projekcie tak, aby zakres, czas i budżet pozostawały pod kontrolą.",
-      image: "/images/blog/ccb.png",
+      image: "/images/blog/ccb.webp",
       imageAlt: "Grafika o Change Control Board",
       introTitle: "Czym jest CCB?",
       introText:
@@ -768,7 +770,7 @@ const articles: Record<ArticleId, Record<Locale, ArticleCopy>> = {
       title: "Change Control Board (CCB)",
       date: "October 3, 2025",
       lead: "A CCB helps assess, approve, or reject project changes so scope, time, and budget remain under control.",
-      image: "/images/blog/ccb.png",
+      image: "/images/blog/ccb.webp",
       imageAlt: "Graphic about Change Control Board",
       introTitle: "What is a CCB?",
       introText:
@@ -804,7 +806,7 @@ const articles: Record<ArticleId, Record<Locale, ArticleCopy>> = {
       title: "Ryzyka w projektach - strategie reakcji według PMI",
       date: "03 października 2025",
       lead: "PMI opisuje różne reakcje na ryzyka negatywne i pozytywne, żeby projekt świadomie ograniczał zagrożenia oraz wykorzystywał szanse.",
-      image: "/images/blog/risk-management.png",
+      image: "/images/blog/risk-management.webp",
       imageAlt: "Grafika o strategiach reakcji na ryzyko",
       introTitle: "Dlaczego reakcja na ryzyko jest ważna?",
       introText:
@@ -840,7 +842,7 @@ const articles: Record<ArticleId, Record<Locale, ArticleCopy>> = {
       title: "Project risks - response strategies according to PMI",
       date: "October 3, 2025",
       lead: "PMI describes different responses to negative and positive risks so a project can reduce threats and use opportunities consciously.",
-      image: "/images/blog/risk-management.png",
+      image: "/images/blog/risk-management.webp",
       imageAlt: "Graphic about risk response strategies",
       introTitle: "Why does risk response matter?",
       introText:
@@ -878,7 +880,7 @@ const articles: Record<ArticleId, Record<Locale, ArticleCopy>> = {
       title: "Model Tuckmana - etapy rozwoju zespołu",
       date: "03 października 2025",
       lead: "Model Tuckmana pokazuje, jak zespół przechodzi od formowania do dojrzałej współpracy i zakończenia pracy.",
-      image: "/images/blog/tuckman.png",
+      image: "/images/blog/tuckman.webp",
       imageAlt: "Grafika o modelu Tuckmana",
       introTitle: "Czym jest model Tuckmana?",
       introText:
@@ -916,7 +918,7 @@ const articles: Record<ArticleId, Record<Locale, ArticleCopy>> = {
       title: "Tuckman's model - stages of team development",
       date: "October 3, 2025",
       lead: "Tuckman's model shows how a team moves from formation to mature collaboration and closure.",
-      image: "/images/blog/tuckman.png",
+      image: "/images/blog/tuckman.webp",
       imageAlt: "Graphic about Tuckman's model",
       introTitle: "What is Tuckman's model?",
       introText:
@@ -953,26 +955,7 @@ export function BatchArticlePage({ articleId, locale }: { articleId: ArticleId; 
 
   return (
     <main className="site-shell">
-      <nav className="nav" aria-label="Primary navigation">
-        <div className="nav-inner">
-          <a className="brand" href={`/${locale}`}>
-            PMbility
-            <span>{t.brandLine}</span>
-          </a>
-          <div className="nav-links">
-            {t.nav.map((item) => (
-              <a href={item.href} key={item.href}>
-                {item.label}
-              </a>
-            ))}
-          </div>
-          <div className="lang-switch" aria-label="Language switcher">
-            <span className="active">{locale.toUpperCase()}</span>
-            <span>/</span>
-            <a href={t.otherLocale.href}>{t.otherLocale.label}</a>
-          </div>
-        </div>
-      </nav>
+      <SiteNavigation locale={locale} brandLine={t.brandLine} links={t.nav} otherLocale={t.otherLocale} />
 
       <article className="article-shell">
         <header className="article-hero">
@@ -986,7 +969,7 @@ export function BatchArticlePage({ articleId, locale }: { articleId: ArticleId; 
               <p className="article-date">{t.date}</p>
               <p className="lead">{t.lead}</p>
             </div>
-            <img className="article-hero-image" src={t.image} alt={t.imageAlt} />
+            <SiteImage className="article-hero-image" src={t.image} alt={t.imageAlt} />
           </div>
         </header>
 

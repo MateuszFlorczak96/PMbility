@@ -17,10 +17,10 @@ export function MathFormula({ value }: { value: string }) {
   const compact = value.trim();
 
   switch (compact) {
-    case "PV = % zaplanowanego czasu x BAC":
-      return <code className="math-formula">PV = % zaplanowanego czasu x BAC</code>;
-    case "PV = % of planned time x BAC":
-      return <code className="math-formula">PV = % of planned time x BAC</code>;
+    case "PV = wartość planowana według planu bazowego":
+      return <code className="math-formula">PV = wartość planowana według planu bazowego</code>;
+    case "PV = planned value from the baseline":
+      return <code className="math-formula">PV = planned value from the baseline</code>;
     case "EV = % zrealizowanych prac x BAC":
       return <code className="math-formula">EV = % zrealizowanych prac x BAC</code>;
     case "EV = % of completed work x BAC":
@@ -242,7 +242,7 @@ export function MathFormula({ value }: { value: string }) {
 }
 
 export const evmFormulaValues = [
-  "PV = % zaplanowanego czasu x BAC",
+  "PV = wartość planowana według planu bazowego",
   "EV = % zrealizowanych prac x BAC",
   "CV = EV - AC",
   "CPI = EV / AC",
@@ -255,7 +255,7 @@ export const evmFormulaValues = [
 ];
 
 export const evmFormulaValuesEn = [
-  "PV = % of planned time x BAC",
+  "PV = planned value from the baseline",
   "EV = % of completed work x BAC",
   "CV = EV - AC",
   "CPI = EV / AC",

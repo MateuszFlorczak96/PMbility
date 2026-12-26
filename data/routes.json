@@ -1,0 +1,1106 @@
+[
+  {
+    "path": "/pl/5s-metoda-organizacji-miejsca-pracy-w-lean-management",
+    "locale": "pl",
+    "alternate": "/en/5s-workplace-organization-method-in-lean-management",
+    "title": "5S - metoda organizacji miejsca pracy w Lean Management | PMbility",
+    "description": "Poznaj metodę 5S w Lean Management: sortowanie, systematykę, sprzątanie, standaryzację i samodyscyplinę w pracy projektowej.",
+    "kind": "article"
+  },
+  {
+    "path": "/pl/aktywa-procesow-organizacyjnych-opa-organizational-process-assets",
+    "locale": "pl",
+    "alternate": "/en/organizational-process-assets-opa",
+    "title": "Aktywa procesów organizacyjnych OPA | PMbility",
+    "description": "Dowiedz się, czym są OPA i jak wykorzystać firmowe standardy, szablony oraz lekcje wyniesione w projektach.",
+    "kind": "article"
+  },
+  {
+    "path": "/pl/alternatywne-rozwiazywanie-sporow-adr-w-projektach",
+    "locale": "pl",
+    "alternate": "/en/alternative-dispute-resolution-adr-in-projects",
+    "title": "ADR - alternatywne rozwiązywanie sporów w projektach | PMbility",
+    "description": "Poznaj metody ADR: mediację, arbitraż, negocjacje i koncyliację oraz ich zastosowanie w zarządzaniu projektami.",
+    "kind": "article"
+  },
+  {
+    "path": "/pl/analiza-swot-ocena-strategiczna-projektu-i-organizacji",
+    "locale": "pl",
+    "alternate": "/en/swot-analysis-strategic-assessment",
+    "title": "Analiza SWOT - ocena strategiczna projektu i organizacji | PMbility",
+    "description": "Poznaj analizę SWOT i sprawdź, jak uporządkować mocne strony, słabości, szanse oraz zagrożenia.",
+    "kind": "article"
+  },
+  {
+    "path": "/pl/assumption-log-dziennik-zalozen-i-ograniczen-w-projekcie",
+    "locale": "pl",
+    "alternate": "/en/assumption-log-in-project-management",
+    "title": "Assumption Log - dziennik założeń i ograniczeń | PMbility",
+    "description": "Dowiedz się, jak prowadzić Assumption Log i kontrolować założenia, ograniczenia oraz niepewności projektu.",
+    "kind": "article"
+  },
+  {
+    "path": "/pl/blog",
+    "locale": "pl",
+    "alternate": "/en/blog",
+    "title": "Blog o zarządzaniu projektami - Inspiracje i porady | Strefa wiedzy",
+    "description": "Praktyczne materiały, porady i inspiracje na temat zarządzania projektami, pracy zespołów i rozwoju osobistego.",
+    "kind": "page"
+  },
+  {
+    "path": "/pl/change-control-board-zarzad-kontroli-zmian-ccb",
+    "locale": "pl",
+    "alternate": "/en/change-control-board-ccb",
+    "title": "Change Control Board CCB - zarząd kontroli zmian | PMbility",
+    "description": "Dowiedz się, jak CCB ocenia i zatwierdza zmiany w projekcie, chroniąc zakres, czas i budżet.",
+    "kind": "article"
+  },
+  {
+    "path": "/pl/cpm",
+    "locale": "pl",
+    "alternate": "/en/cpm",
+    "title": "CPM - kalkulator ścieżki krytycznej | PMbility",
+    "description": "Utwórz ścieżkę krytyczną projektu online. Wpisz zadania, czasy trwania i poprzedników, a kalkulator CPM wygeneruje wyniki oraz diagram AON.",
+    "kind": "page"
+  },
+  {
+    "path": "/pl/deklaracja-wspolzaleznosci-agile-declaration-of-interdependence",
+    "locale": "pl",
+    "alternate": "/en/agile-declaration-of-interdependence",
+    "title": "Deklaracja Współzależności Agile | PMbility",
+    "description": "Poznaj Declaration of Interdependence i zobacz, jak wspiera zwinne zarządzanie projektami.",
+    "kind": "article"
+  },
+  {
+    "path": "/pl/diagram-ishikawy",
+    "locale": "pl",
+    "alternate": "/en/diagram-ishikawy",
+    "title": "Diagram Ishikawy - analiza przyczyn i skutków | PMbility",
+    "description": "Utwórz diagram Ishikawy online. Opisz problem, dodaj kategorie i przyczyny, a potem analizuj czynniki wpływające na jakość, proces lub ryzyko projektu.",
+    "kind": "page"
+  },
+  {
+    "path": "/pl/earned-value-management-czym-jest-i-jak-pomaga-w-zarzadzaniu-projektami",
+    "locale": "pl",
+    "alternate": "/en/earned-value-management-what-it-is-and-how-it-helps-project-management",
+    "title": "Earned Value Management (EVM) - wzory i wskaźniki | PMbility",
+    "description": "Poznaj wzory i wskaźniki Earned Value Management (EVM), które pomagają skutecznie monitorować koszty i harmonogramy w zarządzaniu projektami.",
+    "kind": "article"
+  },
+  {
+    "path": "/pl/evm",
+    "locale": "pl",
+    "alternate": "/en/evm",
+    "title": "Kalkulator EVM - Earned Value Management | PMbility",
+    "description": "Oblicz wskaźniki EVM online: EV, PV, AC, CPI, SPI, CV, SV, EAC, ETC, VAC i TCPI. Sprawdź budżet, harmonogram i prognozę projektu.",
+    "kind": "page"
+  },
+  {
+    "path": "/pl/fast-tracking-i-crashing-techniki-przyspieszania-harmonogramu-projektu",
+    "locale": "pl",
+    "alternate": "/en/fast-tracking-and-crashing-schedule-compression",
+    "title": "Fast Tracking i Crashing - przyspieszanie harmonogramu | PMbility",
+    "description": "Poznaj techniki kompresji harmonogramu projektu: fast tracking i crashing oraz ich koszty i ryzyka.",
+    "kind": "article"
+  },
+  {
+    "path": "/pl/fist-to-five-metoda-piesc-do-pieciu-w-zarzadzaniu-projektami",
+    "locale": "pl",
+    "alternate": "/en/fist-to-five-method-in-project-management",
+    "title": "Fist to Five - metoda pięść do pięciu | PMbility",
+    "description": "Dowiedz się, jak działa metoda Fist to Five, jak interpretować skalę 0-5 i jak wykorzystać ją do szybkiego podejmowania decyzji w zespole.",
+    "kind": "article"
+  },
+  {
+    "path": "/pl/formula-pert-jak-precyzyjnie-szacowac-czas-trwania-zadan-w-projekcie",
+    "locale": "pl",
+    "alternate": "/en/pert-formula-how-to-estimate-task-duration-in-projects",
+    "title": "PERT - jak dokładnie szacować czas trwania zadań | PMbility",
+    "description": "Dowiedz się, czym jest technika PERT i jak stosować ją w projektach. Poznaj wzory na czas oczekiwany, wariancję i odchylenie standardowe.",
+    "kind": "article"
+  },
+  {
+    "path": "/pl/just-in-time-jit-w-lean-management",
+    "locale": "pl",
+    "alternate": "/en/just-in-time-jit-in-lean-management",
+    "title": "Just in Time (JIT) w Lean Management | PMbility",
+    "description": "Poznaj Just in Time w Lean Management: zasady, wdrożenie w projektach, korzyści, ryzyka i przykłady zastosowania.",
+    "kind": "article"
+  },
+  {
+    "path": "/pl/kaizen-ciagle-doskonalenie-w-lean-management",
+    "locale": "pl",
+    "alternate": "/en/kaizen-continuous-improvement-in-lean-management",
+    "title": "Kaizen - ciągłe doskonalenie w Lean Management | PMbility",
+    "description": "Poznaj Kaizen w Lean Management: małe usprawnienia, cykl doskonalenia, przykłady projektowe, korzyści i błędy wdrożenia.",
+    "kind": "article"
+  },
+  {
+    "path": "/pl/kalkulatory",
+    "locale": "pl",
+    "alternate": "/en/kalkulatory",
+    "title": "Calc-Manager - kalkulatory dla Project Managerów | PMbility",
+    "description": "Calc-Manager to katalog praktycznych kalkulatorów i narzędzi dla Project Managerów: EVM, PERT, Pareto, kanały komunikacji, RACI, Ishikawa i CPM.",
+    "kind": "page"
+  },
+  {
+    "path": "/pl/kanal-komunikacji",
+    "locale": "pl",
+    "alternate": "/en/kanal-komunikacji",
+    "title": "Liczba kanałów komunikacji - wzór i kalkulator | PMbility",
+    "description": "Oblicz liczbę kanałów komunikacji w projekcie za pomocą wzoru n(n-1)/2. Sprawdź, jak liczba osób wpływa na złożoność komunikacji.",
+    "kind": "page"
+  },
+  {
+    "path": "/pl/kanban-w-lean-management",
+    "locale": "pl",
+    "alternate": "/en/kanban-in-lean-management",
+    "title": "Kanban w Lean Management | PMbility",
+    "description": "Poznaj Kanban w Lean Management: zasady, tablicę, limity WIP, wdrożenie, korzyści i najczęstsze błędy.",
+    "kind": "article"
+  },
+  {
+    "path": "/pl/komunikacja-push-i-pull-dwa-podejscia-do-przekazywania-informacji-w-projektach",
+    "locale": "pl",
+    "alternate": "/en/push-and-pull-communication-two-approaches-to-sharing-information-in-projects",
+    "title": "Komunikacja Push i Pull - dwa podejścia w projektach | PMbility",
+    "description": "Poznaj różnice między komunikacją push i pull, ich cechy, przykłady, zalety, wady oraz zastosowanie w zarządzaniu projektami.",
+    "kind": "article"
+  },
+  {
+    "path": "/pl/kontakt",
+    "locale": "pl",
+    "alternate": "/en/kontakt",
+    "title": "PMbility - Kontakt",
+    "description": "Skontaktuj się z Mateuszem Florczakiem w sprawie projektów, zarządzania lub współpracy.",
+    "kind": "page"
+  },
+  {
+    "path": "/pl/lean-management",
+    "locale": "pl",
+    "alternate": "/en/lean-management",
+    "title": "Lean Management - eliminacja marnotrawstwa | PMbility",
+    "description": "Poznaj Lean Management: zasady, 7 rodzajów marnotrawstwa, narzędzia Lean, Kaizen, VSM, Kanban i korzyści z wdrożenia.",
+    "kind": "article"
+  },
+  {
+    "path": "/pl/macierz-interesariuszy-stakeholder-cube-skuteczne-zarzadzanie-zaangazowaniem",
+    "locale": "pl",
+    "alternate": "/en/stakeholder-cube-effective-engagement-management",
+    "title": "Macierz interesariuszy (Stakeholder Cube) - skuteczne zarządzanie zaangażowaniem | PMbility",
+    "description": "Poznaj Stakeholder Cube i sprawdź, jak klasyfikować interesariuszy według władzy, zainteresowania oraz postawy.",
+    "kind": "article"
+  },
+  {
+    "path": "/pl/macierz-raci",
+    "locale": "pl",
+    "alternate": "/en/macierz-raci",
+    "title": "Macierz RACI - role i odpowiedzialności w projekcie | PMbility",
+    "description": "Stwórz macierz RACI online. Określ role Responsible, Accountable, Consulted i Informed, sprawdź poprawność macierzy i wygeneruj XLS.",
+    "kind": "page"
+  },
+  {
+    "path": "/pl/macierz-ram-resource-assignment-matrix",
+    "locale": "pl",
+    "alternate": "/en/ram-matrix-resource-assignment-matrix",
+    "title": "Macierz RAM - Resource Assignment Matrix | PMbility",
+    "description": "Dowiedz się, czym jest macierz RAM, jak wspiera przypisanie zasobów i jak łączy się z modelem RACI w zarządzaniu projektami.",
+    "kind": "article"
+  },
+  {
+    "path": "/pl/macierz-staceya-jak-dobrac-styl-zarzadzania-do-poziomu-zlozonosci",
+    "locale": "pl",
+    "alternate": "/en/stacey-matrix-how-to-choose-management-style-for-complexity",
+    "title": "Macierz Staceya - jak dobrać styl zarządzania do poziomu złożoności? | PMbility",
+    "description": "Poznaj Macierz Staceya i sprawdź, jak dobrać podejście projektowe do jasności wymagań, sposobu realizacji i poziomu złożoności.",
+    "kind": "article"
+  },
+  {
+    "path": "/pl/mapa-strumienia-wartosci-value-stream-mapping",
+    "locale": "pl",
+    "alternate": "/en/mapa-strumienia-wartosci-value-stream-mapping",
+    "title": "Mapa Strumienia Wartości (VSM) - jak analizować i usprawniać procesy? | PMbility",
+    "description": "Dowiedz się, czym jest Mapa Strumienia Wartości, jak ją stworzyć i jak wykorzystać ją do eliminacji marnotrawstwa w procesach.",
+    "kind": "article"
+  },
+  {
+    "path": "/pl/metoda-fali-toczacej-rolling-wave-planning-w-zarzadzaniu-projektami",
+    "locale": "pl",
+    "alternate": "/en/rolling-wave-planning-in-project-management",
+    "title": "Rolling Wave - metoda fali toczącej w projektach | PMbility",
+    "description": "Poznaj metodę fali toczącej: technikę progresywnego planowania, która łączy elastyczność i precyzję w projektach.",
+    "kind": "article"
+  },
+  {
+    "path": "/pl/metoda-pareto-zasada-8020-w-zarzadzaniu-projektami-pmi",
+    "locale": "pl",
+    "alternate": "/en/pareto-method-8020-rule-in-project-management-pmi",
+    "title": "Metoda Pareto w PMI - analiza 80/20 w projektach | PMbility",
+    "description": "Dowiedz się, jak wykorzystać wykres Pareto i zasadę 80/20 w zarządzaniu projektami PMI, analizie jakości oraz identyfikacji kluczowych problemów.",
+    "kind": "article"
+  },
+  {
+    "path": "/pl/metryki-finansowe",
+    "locale": "pl",
+    "alternate": "/en/financial-metrics",
+    "title": "Kalkulator metryk finansowych | PMbility",
+    "description": "Oblicz zysk brutto, zysk operacyjny, zysk netto, marżę netto, EBITDA, ROA, ROE, wskaźnik zadłużenia i wskaźnik bieżący.",
+    "kind": "page"
+  },
+  {
+    "path": "/pl/metryki-finansowe-kluczowe-wskazniki-oceny-kondycji-firmy",
+    "locale": "pl",
+    "alternate": "/en/financial-metrics-key-indicators-of-company-health",
+    "title": "Metryki finansowe - kluczowe wskaźniki firmy | PMbility",
+    "description": "Poznaj najważniejsze metryki finansowe: przychody, zysk brutto, zysk netto, marżę netto, EBITDA, ROA, ROE, zadłużenie i płynność.",
+    "kind": "article"
+  },
+  {
+    "path": "/pl/model-adkar-5-krokow-skutecznej-zmiany-w-organizacji",
+    "locale": "pl",
+    "alternate": "/en/adkar-model-5-steps-to-effective-change-in-an-organization",
+    "title": "Model ADKAR - 5 kroków skutecznej zmiany | PMbility",
+    "description": "Poznaj model ADKAR, pięć etapów skutecznego zarządzania zmianą oraz praktyczne sposoby utrwalania zmian w organizacji.",
+    "kind": "article"
+  },
+  {
+    "path": "/pl/model-cynefin-jak-podejmowac-decyzje-w-zlozonym-swiecie",
+    "locale": "pl",
+    "alternate": "/en/cynefin-model-how-to-make-decisions-in-a-complex-world",
+    "title": "Model Cynefin - jak podejmować decyzje w złożonym świecie? | PMbility",
+    "description": "Poznaj model Cynefin, pięć domen decyzyjnych i sposoby dopasowania stylu zarządzania do poziomu złożoności sytuacji.",
+    "kind": "article"
+  },
+  {
+    "path": "/pl/model-drexler-sibbet-team-performance-7-krokow-do-wydajnego-zespolu",
+    "locale": "pl",
+    "alternate": "/en/drexler-sibbet-team-performance-model-7-steps-to-a-high-performing-team",
+    "title": "Model Drexler/Sibbet - 7 kroków do wydajnego zespołu | PMbility",
+    "description": "Poznaj model Drexler/Sibbet Team Performance: 7 etapów rozwoju zespołu od orientacji i zaufania po wysoką wydajność oraz odnowienie.",
+    "kind": "article"
+  },
+  {
+    "path": "/pl/model-ishikawy-jak-zidentyfikowac-przyczyny-problemow-w-projekcie",
+    "locale": "pl",
+    "alternate": "/en/ishikawa-model-how-to-identify-root-causes-in-projects",
+    "title": "Model Ishikawy - przyczyny problemów w projekcie | PMbility",
+    "description": "Poznaj model Ishikawy, diagram rybiej ości, klasyfikację 6M i sposób analizy przyczyn problemów w projektach.",
+    "kind": "article"
+  },
+  {
+    "path": "/pl/model-kano-analiza-cech-produktow-z-perspektywy-klienta",
+    "locale": "pl",
+    "alternate": "/en/kano-model-product-features-from-the-customer-perspective",
+    "title": "Model Kano - analiza cech produktów z perspektywy klienta | PMbility",
+    "description": "Dowiedz się, jak Model Kano pomaga analizować potrzeby klientów, klasyfikować cechy produktu i priorytetyzować funkcje zwiększające satysfakcję.",
+    "kind": "article"
+  },
+  {
+    "path": "/pl/model-oscar-praktyczne-narzedzie-w-coachingu-i-mentoringu",
+    "locale": "pl",
+    "alternate": "/en/oscar-model-practical-tool-in-coaching-and-mentoring",
+    "title": "Model OSCAR - coaching i mentoring w 5 krokach | PMbility",
+    "description": "Poznaj model OSCAR: Outcome, Situation, Choices, Actions i Review. Praktyczne narzędzie do coachingu, mentoringu i rozmów rozwojowych.",
+    "kind": "article"
+  },
+  {
+    "path": "/pl/model-saliencji-istotnosci-zarzadzanie-interesariuszami-wg-wplywu-pilnosci-i-legitymacji",
+    "locale": "pl",
+    "alternate": "/en/salience-model-stakeholder-management-by-power-urgency-and-legitimacy",
+    "title": "Model saliencji - zarządzanie interesariuszami wg wpływu, pilności i legitymacji | PMbility",
+    "description": "Poznaj model saliencji interesariuszy i klasyfikację według władzy, pilności oraz legitymacji.",
+    "kind": "article"
+  },
+  {
+    "path": "/pl/model-tuckmana-etapy-rozwoju-zespolu",
+    "locale": "pl",
+    "alternate": "/en/model-tuckmana-etapy-rozwoju-zespolu",
+    "title": "Model Tuckmana - etapy rozwoju zespołu | PMbility",
+    "description": "Poznaj etapy rozwoju zespołu według Tuckmana: forming, storming, norming, performing i adjourning.",
+    "kind": "article"
+  },
+  {
+    "path": "/pl/modele-konfliktu-w-zarzadzaniu-projektami-6-strategii-wg-pmi",
+    "locale": "pl",
+    "alternate": "/en/conflict-models-in-project-management-6-strategies-according-to-pmi",
+    "title": "Modele konfliktu wg PMI - 6 strategii | PMbility",
+    "description": "Poznaj 6 strategii zarządzania konfliktem według PMI: konfrontację, kompromis, łagodzenie, przymus, wycofanie i współpracę.",
+    "kind": "article"
+  },
+  {
+    "path": "/pl/modele-przywodztwa-rozne-style-jeden-cel-skuteczne-kierowanie-zespolem",
+    "locale": "pl",
+    "alternate": "/en/leadership-models-different-styles-one-goal",
+    "title": "Modele przywództwa - skuteczne kierowanie zespołem | PMbility",
+    "description": "Poznaj modele przywództwa i zobacz, jak dopasować styl lidera do sytuacji oraz dojrzałości zespołu.",
+    "kind": "article"
+  },
+  {
+    "path": "/pl/modele-zarzadzania-konfliktem",
+    "locale": "pl",
+    "alternate": "/en/conflict-management-models",
+    "title": "Modele zarządzania konfliktem | PMbility",
+    "description": "Poznaj 6 strategii rozwiązywania konfliktów według PMI: konfrontację, kompromis, łagodzenie, przymus, unikanie i współpracę.",
+    "kind": "article"
+  },
+  {
+    "path": "/pl/motywacja-wewnetrzna-wg-daniela-pinka-w-zarzadzaniu-projektami-pmi",
+    "locale": "pl",
+    "alternate": "/en/daniel-pink-intrinsic-motivation-in-project-management",
+    "title": "Motywacja wewnętrzna Daniela Pinka w projektach | PMbility",
+    "description": "Poznaj trzy filary motywacji wewnętrznej wg Daniela Pinka: autonomię, mistrzostwo i cel w zarządzaniu projektami.",
+    "kind": "article"
+  },
+  {
+    "path": "/pl/myers-briggs-type-indicator-mbti-poznaj-swoj-typ-osobowosci",
+    "locale": "pl",
+    "alternate": "/en/myers-briggs-type-indicator-mbti-know-your-personality-type",
+    "title": "Myers-Briggs Type Indicator (MBTI®) - poznaj swój typ osobowości | PMbility",
+    "description": "Poznaj 16 typów osobowości MBTI® i cztery wymiary preferencji. Sprawdź, jak wykorzystać MBTI® w pracy zespołowej i zarządzaniu projektami.",
+    "kind": "article"
+  },
+  {
+    "path": "/pl/o-mnie",
+    "locale": "pl",
+    "alternate": "/en/o-mnie",
+    "title": "Mateusz Florczak - Project Manager | Doświadczenie, kompetencje i pasja",
+    "description": "Mateusz Florczak - Project Manager z doświadczeniem w projektach utrzymaniowych, wdrożeniowych i rozwojowych, zarządzaniu zespołem, interesariuszami oraz procesach BPMN.",
+    "kind": "profile"
+  },
+  {
+    "path": "/pl/oligopol-rynek-pod-kontrola-kilku-graczy",
+    "locale": "pl",
+    "alternate": "/en/oligopoly-market-controlled-by-few-players",
+    "title": "Oligopol - rynek pod kontrolą kilku graczy | PMbility",
+    "description": "Poznaj cechy oligopolu i zobacz, jak niewielka liczba firm wpływa na ceny, konkurencję i strategię.",
+    "kind": "article"
+  },
+  {
+    "path": "/pl/opuszczona-paleczka-dropped-baton-w-zarzadzaniu-projektami",
+    "locale": "pl",
+    "alternate": "/en/dropped-baton-in-project-management",
+    "title": "Opuszczona pałeczka Dropped Baton w projektach | PMbility",
+    "description": "Poznaj zjawisko Dropped Baton i sprawdź, jak poprawić przekazywanie pracy oraz odpowiedzialności.",
+    "kind": "article"
+  },
+  {
+    "path": "/pl",
+    "locale": "pl",
+    "alternate": "/en",
+    "title": "PMbility — kalkulatory i narzędzia zarządzania projektami",
+    "description": "Bezpłatne kalkulatory EVM, PERT i CPM, macierz RACI oraz szablony zarządzania projektami. Praktyczne poradniki Mateusza Florczaka, PMP.",
+    "kind": "page"
+  },
+  {
+    "path": "/pl/pairing-swarming-mobbing-i-refactoring-techniki-zespolow-agile",
+    "locale": "pl",
+    "alternate": "/en/pairing-swarming-mobbing-and-refactoring-agile-team-techniques",
+    "title": "Pairing, Swarming, Mobbing i Refactoring - techniki zespołów Agile | PMbility",
+    "description": "Poznaj praktyczne techniki zespołów Agile: pairing, swarming, mobbing i refactoring oraz ich zastosowanie w pracy projektowej.",
+    "kind": "article"
+  },
+  {
+    "path": "/pl/pareto",
+    "locale": "pl",
+    "alternate": "/en/pareto",
+    "title": "Kalkulator Pareto - analiza 80/20 online | PMbility",
+    "description": "Oblicz udział procentowy, procent skumulowany i kluczowe przyczyny problemów metodą Pareto. Interaktywny kalkulator 80/20 dla Project Managerów.",
+    "kind": "page"
+  },
+  {
+    "path": "/pl/pert",
+    "locale": "pl",
+    "alternate": "/en/pert",
+    "title": "Kalkulator PERT - szacowanie czasu projektu | PMbility",
+    "description": "Oblicz oczekiwany czas trwania metodą PERT. Wprowadź czas optymistyczny, realistyczny i pesymistyczny, a kalkulator wyliczy E, SD, wariancję i estymację trójpunktową.",
+    "kind": "page"
+  },
+  {
+    "path": "/pl/poka-yoke-w-lean-management",
+    "locale": "pl",
+    "alternate": "/en/poka-yoke-in-lean-management",
+    "title": "Poka-Yoke w Lean Management | PMbility",
+    "description": "Poznaj Poka-Yoke w Lean Management: zabezpieczanie procesów przed błędami, zasady, wdrożenie, przykłady, korzyści i najczęstsze błędy.",
+    "kind": "article"
+  },
+  {
+    "path": "/pl/portfolio",
+    "locale": "pl",
+    "alternate": "/en/portfolio",
+    "title": "Portfolio Mateusza Florczaka - Projekty IT, R&D, zarządzanie projektami",
+    "description": "Portfolio Mateusza Florczaka - Project Managera z doświadczeniem w zarządzaniu projektami IT, CRM, ERP, aplikacjami mobilnymi i R&D.",
+    "kind": "page"
+  },
+  {
+    "path": "/pl/prawo-littlea-zwiazek-miedzy-czasem-wip-i-przepustowoscia",
+    "locale": "pl",
+    "alternate": "/en/littles-law-relationship-between-time-wip-and-throughput",
+    "title": "Prawo Little’a - WIP, cycle time i throughput | PMbility",
+    "description": "Poznaj Prawo Little’a i zależność między WIP, throughput oraz cycle time. Zobacz wzór, przykłady i zastosowanie w projektach.",
+    "kind": "article"
+  },
+  {
+    "path": "/pl/project-management-information-system-pmis-system-informacyjny-w-zarzadzaniu-projektem",
+    "locale": "pl",
+    "alternate": "/en/project-management-information-system-pmis-in-project-management",
+    "title": "PMIS - system informacyjny w zarządzaniu projektem | PMbility",
+    "description": "Dowiedz się, czym jest Project Management Information System, jakie elementy obejmuje PMIS i jak wspiera kontrolę, raportowanie oraz współpracę w projekcie.",
+    "kind": "article"
+  },
+  {
+    "path": "/pl/reakcje-na-spory-w-projektach-podejscie-pmi",
+    "locale": "pl",
+    "alternate": "/en/dispute-reactions-in-projects-pmi-approach",
+    "title": "Reakcje na spory w projektach - podejście PMI | PMbility",
+    "description": "Poznaj sześć technik rozwiązywania konfliktów według PMI: unikanie, wygładzanie, kompromis, wymuszanie, współpracę i uległość.",
+    "kind": "article"
+  },
+  {
+    "path": "/pl/rezerwa-awaryjna-contingency-reserve-w-zarzadzaniu-projektami",
+    "locale": "pl",
+    "alternate": "/en/contingency-reserve-in-project-management",
+    "title": "Rezerwa awaryjna w projekcie - czym jest i jak ją stosować? | PMbility",
+    "description": "Dowiedz się, czym jest rezerwa awaryjna w zarządzaniu projektami i jak stosować ją w budżecie oraz harmonogramie.",
+    "kind": "article"
+  },
+  {
+    "path": "/pl/rodzaje-wladzy-w-zarzadzaniu-projektami-ktore-z-nich-dzialaja-najlepiej",
+    "locale": "pl",
+    "alternate": "/en/types-of-power-in-project-management-which-work-best",
+    "title": "Rodzaje władzy w zarządzaniu projektami - 5 typów wpływu | PMbility",
+    "description": "Poznaj 5 rodzajów władzy lidera: formalną, referencyjną, ekspercką, nagradzającą i przymusu oraz ich zastosowanie w zarządzaniu projektami.",
+    "kind": "article"
+  },
+  {
+    "path": "/pl/ryzyka-w-projektach-strategie-reakcji-wedlug-pmi",
+    "locale": "pl",
+    "alternate": "/en/ryzyka-w-projektach-strategie-reakcji-wedlug-pmi",
+    "title": "Ryzyka w projektach - strategie reakcji według PMI | PMbility",
+    "description": "Poznaj strategie reakcji na zagrożenia i szanse w projektach zgodnie z podejściem PMI.",
+    "kind": "article"
+  },
+  {
+    "path": "/pl/smart-formulowanie-celow-w-projektach-zgodnie-z-metodyka-pmi",
+    "locale": "pl",
+    "alternate": "/en/smart-goals-in-project-management-pmi",
+    "title": "SMART - formułowanie celów w projektach | PMbility",
+    "description": "Poznaj metodę SMART i zobacz, jak definiować konkretne, mierzalne oraz terminowe cele projektowe.",
+    "kind": "article"
+  },
+  {
+    "path": "/pl/tailoring-dostosowanie-podejscia-do-projektu",
+    "locale": "pl",
+    "alternate": "/en/tailoring-adapting-the-approach-to-the-project",
+    "title": "Tailoring - dostosowanie podejścia do projektu | PMbility",
+    "description": "Poznaj tailoring w zarządzaniu projektami: dopasowanie podejścia, procesów, cyklu życia, dokumentacji i narzędzi do kontekstu projektu.",
+    "kind": "article"
+  },
+  {
+    "path": "/pl/teoria-motywacji-herzberga-jak-skutecznie-motywowac-zespol",
+    "locale": "pl",
+    "alternate": "/en/herzbergs-motivation-theory-how-to-motivate-a-team-effectively",
+    "title": "Teoria motywacji Herzberga - czynniki higieniczne i motywacyjne | PMbility",
+    "description": "Poznaj teorię motywacji Herzberga, czynniki higieniczne i motywacyjne oraz praktyczne zastosowanie w zarządzaniu zespołem projektowym.",
+    "kind": "article"
+  },
+  {
+    "path": "/pl/teoria-potrzeb-davida-mcclellanda-w-zarzadzaniu-projektami",
+    "locale": "pl",
+    "alternate": "/en/david-mcclelland-needs-theory-in-project-management",
+    "title": "Teoria potrzeb McClellanda - jak motywować zespół projektowy? | PMbility",
+    "description": "Poznaj teorię McClellanda: potrzeby osiągnięć, przynależności i władzy oraz ich zastosowanie w zespołach projektowych.",
+    "kind": "article"
+  },
+  {
+    "path": "/pl/teorie-x-y-i-z-jak-rozne-podejscia-do-motywacji-wplywaja-na-zarzadzanie",
+    "locale": "pl",
+    "alternate": "/en/theories-x-y-and-z-how-motivation-approaches-affect-management",
+    "title": "Teorie X, Y i Z - style zarządzania i motywacji | PMbility",
+    "description": "Poznaj różnice między teorią X, Y i Z w zarządzaniu oraz sprawdź, jak dopasować styl kierowania do zespołu i kultury organizacyjnej.",
+    "kind": "article"
+  },
+  {
+    "path": "/pl/work-breakdown-structure-wbs-jak-skutecznie-uporzadkowac-projekt",
+    "locale": "pl",
+    "alternate": "/en/work-breakdown-structure-wbs-how-to-organize-a-project-effectively",
+    "title": "WBS - struktura podziału pracy w projektach | PMbility",
+    "description": "Poznaj Work Breakdown Structure: czym jest WBS, jak działa numeracja, jak dzielić projekt na pakiety robocze i porządkować zakres prac.",
+    "kind": "article"
+  },
+  {
+    "path": "/pl/wskaznik-bcr-benefit-cost-ratio",
+    "locale": "pl",
+    "alternate": "/en/bcr-benefit-cost-ratio",
+    "title": "BCR - Benefit-Cost Ratio | PMbility",
+    "description": "Dowiedz się, czym jest wskaźnik BCR, jak obliczyć relację korzyści do kosztów oraz jak interpretować wynik.",
+    "kind": "article"
+  },
+  {
+    "path": "/en/5s-workplace-organization-method-in-lean-management",
+    "locale": "en",
+    "alternate": "/pl/5s-metoda-organizacji-miejsca-pracy-w-lean-management",
+    "title": "5S - workplace organization method in Lean Management | PMbility",
+    "description": "Learn the 5S method in Lean Management: sort, set in order, shine, standardize, and sustain in project work.",
+    "kind": "article"
+  },
+  {
+    "path": "/en/adkar-model-5-steps-to-effective-change-in-an-organization",
+    "locale": "en",
+    "alternate": "/pl/model-adkar-5-krokow-skutecznej-zmiany-w-organizacji",
+    "title": "ADKAR model - 5 steps to effective change | PMbility",
+    "description": "Learn the ADKAR model, five stages of effective change management, and practical ways to sustain organizational change.",
+    "kind": "article"
+  },
+  {
+    "path": "/en/agile-declaration-of-interdependence",
+    "locale": "en",
+    "alternate": "/pl/deklaracja-wspolzaleznosci-agile-declaration-of-interdependence",
+    "title": "Agile Declaration of Interdependence | PMbility",
+    "description": "Learn how the Declaration of Interdependence supports agile project management and shared responsibility.",
+    "kind": "article"
+  },
+  {
+    "path": "/en/alternative-dispute-resolution-adr-in-projects",
+    "locale": "en",
+    "alternate": "/pl/alternatywne-rozwiazywanie-sporow-adr-w-projektach",
+    "title": "Alternative Dispute Resolution (ADR) in Projects | PMbility",
+    "description": "Learn ADR methods: mediation, arbitration, negotiation, and conciliation, and how they support project conflict resolution.",
+    "kind": "article"
+  },
+  {
+    "path": "/en/assumption-log-in-project-management",
+    "locale": "en",
+    "alternate": "/pl/assumption-log-dziennik-zalozen-i-ograniczen-w-projekcie",
+    "title": "Assumption Log in project management | PMbility",
+    "description": "Learn how to use an Assumption Log to manage assumptions, constraints, and uncertainty in projects.",
+    "kind": "article"
+  },
+  {
+    "path": "/en/bcr-benefit-cost-ratio",
+    "locale": "en",
+    "alternate": "/pl/wskaznik-bcr-benefit-cost-ratio",
+    "title": "BCR - Benefit-Cost Ratio | PMbility",
+    "description": "Learn what BCR is, how to calculate the benefit-cost relationship, and how to interpret the result.",
+    "kind": "article"
+  },
+  {
+    "path": "/en/blog",
+    "locale": "en",
+    "alternate": "/pl/blog",
+    "title": "Project management blog - Inspiration and advice | Knowledge zone",
+    "description": "Practical materials, advice, and inspiration about project management, teamwork, and personal development.",
+    "kind": "page"
+  },
+  {
+    "path": "/en/change-control-board-ccb",
+    "locale": "en",
+    "alternate": "/pl/change-control-board-zarzad-kontroli-zmian-ccb",
+    "title": "Change Control Board CCB | PMbility",
+    "description": "Learn how a CCB reviews and approves project changes while protecting scope, time, and budget.",
+    "kind": "article"
+  },
+  {
+    "path": "/en/conflict-management-models",
+    "locale": "en",
+    "alternate": "/pl/modele-zarzadzania-konfliktem",
+    "title": "Conflict Management Models | PMbility",
+    "description": "Learn 6 conflict resolution strategies according to PMI: confronting, compromising, smoothing, forcing, avoiding, and collaboration.",
+    "kind": "article"
+  },
+  {
+    "path": "/en/conflict-models-in-project-management-6-strategies-according-to-pmi",
+    "locale": "en",
+    "alternate": "/pl/modele-konfliktu-w-zarzadzaniu-projektami-6-strategii-wg-pmi",
+    "title": "Conflict models according to PMI - 6 strategies | PMbility",
+    "description": "Learn 6 PMI conflict management strategies: confronting, compromising, smoothing, forcing, avoiding, and collaboration.",
+    "kind": "article"
+  },
+  {
+    "path": "/en/contingency-reserve-in-project-management",
+    "locale": "en",
+    "alternate": "/pl/rezerwa-awaryjna-contingency-reserve-w-zarzadzaniu-projektami",
+    "title": "Contingency Reserve in Project Management | PMbility",
+    "description": "Learn what a contingency reserve is and how it supports project budget, schedule, and known risk responses.",
+    "kind": "article"
+  },
+  {
+    "path": "/en/cpm",
+    "locale": "en",
+    "alternate": "/pl/cpm",
+    "title": "CPM - critical path calculator | PMbility",
+    "description": "Create a project critical path online. Enter tasks, durations, and predecessors, and the CPM calculator will generate results and an AON diagram.",
+    "kind": "page"
+  },
+  {
+    "path": "/en/cynefin-model-how-to-make-decisions-in-a-complex-world",
+    "locale": "en",
+    "alternate": "/pl/model-cynefin-jak-podejmowac-decyzje-w-zlozonym-swiecie",
+    "title": "Cynefin Model - How to Make Decisions in a Complex World | PMbility",
+    "description": "Learn the Cynefin model, five decision domains, and how to match management style to the complexity of the situation.",
+    "kind": "article"
+  },
+  {
+    "path": "/en/daniel-pink-intrinsic-motivation-in-project-management",
+    "locale": "en",
+    "alternate": "/pl/motywacja-wewnetrzna-wg-daniela-pinka-w-zarzadzaniu-projektami-pmi",
+    "title": "Daniel Pink's Intrinsic Motivation in Project Management | PMbility",
+    "description": "Learn Daniel Pink's three pillars of intrinsic motivation: autonomy, mastery, and purpose in project management.",
+    "kind": "article"
+  },
+  {
+    "path": "/en/david-mcclelland-needs-theory-in-project-management",
+    "locale": "en",
+    "alternate": "/pl/teoria-potrzeb-davida-mcclellanda-w-zarzadzaniu-projektami",
+    "title": "David McClelland’s Needs Theory in Project Management | PMbility",
+    "description": "Learn McClelland’s needs theory: achievement, affiliation, and power, and how to use it in project teams.",
+    "kind": "article"
+  },
+  {
+    "path": "/en/diagram-ishikawy",
+    "locale": "en",
+    "alternate": "/pl/diagram-ishikawy",
+    "title": "Ishikawa Diagram - cause-and-effect analysis | PMbility",
+    "description": "Create an Ishikawa diagram online. Describe the problem, add categories and causes, then analyze factors affecting project quality, process, or risk.",
+    "kind": "page"
+  },
+  {
+    "path": "/en/dispute-reactions-in-projects-pmi-approach",
+    "locale": "en",
+    "alternate": "/pl/reakcje-na-spory-w-projektach-podejscie-pmi",
+    "title": "Dispute Reactions in Projects - PMI Approach | PMbility",
+    "description": "Learn six PMI conflict resolution techniques: avoiding, smoothing, compromising, forcing, collaborating, and accommodating.",
+    "kind": "article"
+  },
+  {
+    "path": "/en/drexler-sibbet-team-performance-model-7-steps-to-a-high-performing-team",
+    "locale": "en",
+    "alternate": "/pl/model-drexler-sibbet-team-performance-7-krokow-do-wydajnego-zespolu",
+    "title": "Drexler/Sibbet model - 7 steps to a high-performing team | PMbility",
+    "description": "Learn the Drexler/Sibbet Team Performance Model: 7 stages of team development from orientation and trust to high performance and renewal.",
+    "kind": "article"
+  },
+  {
+    "path": "/en/dropped-baton-in-project-management",
+    "locale": "en",
+    "alternate": "/pl/opuszczona-paleczka-dropped-baton-w-zarzadzaniu-projektami",
+    "title": "Dropped Baton in project management | PMbility",
+    "description": "Learn what Dropped Baton means and how to improve handovers, ownership, and project transitions.",
+    "kind": "article"
+  },
+  {
+    "path": "/en/earned-value-management-what-it-is-and-how-it-helps-project-management",
+    "locale": "en",
+    "alternate": "/pl/earned-value-management-czym-jest-i-jak-pomaga-w-zarzadzaniu-projektami",
+    "title": "Earned Value Management (EVM) - formulas and indicators | PMbility",
+    "description": "Learn the Earned Value Management (EVM) formulas and indicators that help monitor project cost and schedule performance.",
+    "kind": "article"
+  },
+  {
+    "path": "/en/evm",
+    "locale": "en",
+    "alternate": "/pl/evm",
+    "title": "EVM Calculator - Earned Value Management | PMbility",
+    "description": "Calculate EVM indicators online: EV, PV, AC, CPI, SPI, CV, SV, EAC, ETC, VAC, and TCPI. Check project budget, schedule, and forecast.",
+    "kind": "page"
+  },
+  {
+    "path": "/en/fast-tracking-and-crashing-schedule-compression",
+    "locale": "en",
+    "alternate": "/pl/fast-tracking-i-crashing-techniki-przyspieszania-harmonogramu-projektu",
+    "title": "Fast Tracking and Crashing - schedule compression | PMbility",
+    "description": "Learn fast tracking and crashing as project schedule compression techniques with costs and risks.",
+    "kind": "article"
+  },
+  {
+    "path": "/en/financial-metrics",
+    "locale": "en",
+    "alternate": "/pl/metryki-finansowe",
+    "title": "Financial Metrics Calculator | PMbility",
+    "description": "Calculate gross profit, operating profit, net profit, net margin, EBITDA, ROA, ROE, debt ratio, and current ratio.",
+    "kind": "page"
+  },
+  {
+    "path": "/en/financial-metrics-key-indicators-of-company-health",
+    "locale": "en",
+    "alternate": "/pl/metryki-finansowe-kluczowe-wskazniki-oceny-kondycji-firmy",
+    "title": "Financial metrics - key indicators of company health | PMbility",
+    "description": "Learn the most important financial metrics: revenue, gross profit, net profit, net margin, EBITDA, ROA, ROE, debt ratio, and liquidity.",
+    "kind": "article"
+  },
+  {
+    "path": "/en/fist-to-five-method-in-project-management",
+    "locale": "en",
+    "alternate": "/pl/fist-to-five-metoda-piesc-do-pieciu-w-zarzadzaniu-projektami",
+    "title": "Fist to Five - decision-making method | PMbility",
+    "description": "Learn how the Fist to Five method works, how to interpret the 0-5 scale, and how to use it for fast team decisions.",
+    "kind": "article"
+  },
+  {
+    "path": "/en/herzbergs-motivation-theory-how-to-motivate-a-team-effectively",
+    "locale": "en",
+    "alternate": "/pl/teoria-motywacji-herzberga-jak-skutecznie-motywowac-zespol",
+    "title": "Herzberg's motivation theory - hygiene factors and motivators | PMbility",
+    "description": "Learn Herzberg's motivation theory, hygiene factors, motivators, and practical use in project team management.",
+    "kind": "article"
+  },
+  {
+    "path": "/en/ishikawa-model-how-to-identify-root-causes-in-projects",
+    "locale": "en",
+    "alternate": "/pl/model-ishikawy-jak-zidentyfikowac-przyczyny-problemow-w-projekcie",
+    "title": "Ishikawa model - identify root causes in projects | PMbility",
+    "description": "Learn the Ishikawa model, fishbone diagram, 6M classification, and how to analyze root causes in projects.",
+    "kind": "article"
+  },
+  {
+    "path": "/en/just-in-time-jit-in-lean-management",
+    "locale": "en",
+    "alternate": "/pl/just-in-time-jit-w-lean-management",
+    "title": "Just in Time (JIT) in Lean Management | PMbility",
+    "description": "Learn Just in Time in Lean Management: principles, project implementation, benefits, risks, and practical examples.",
+    "kind": "article"
+  },
+  {
+    "path": "/en/kaizen-continuous-improvement-in-lean-management",
+    "locale": "en",
+    "alternate": "/pl/kaizen-ciagle-doskonalenie-w-lean-management",
+    "title": "Kaizen - continuous improvement in Lean Management | PMbility",
+    "description": "Learn Kaizen in Lean Management: small improvements, the improvement cycle, project examples, benefits, and implementation mistakes.",
+    "kind": "article"
+  },
+  {
+    "path": "/en/kalkulatory",
+    "locale": "en",
+    "alternate": "/pl/kalkulatory",
+    "title": "Calc-Manager - calculators for Project Managers | PMbility",
+    "description": "Calc-Manager is a catalog of practical calculators and tools for Project Managers: EVM, PERT, Pareto, communication channels, RACI, Ishikawa, and CPM.",
+    "kind": "page"
+  },
+  {
+    "path": "/en/kanal-komunikacji",
+    "locale": "en",
+    "alternate": "/pl/kanal-komunikacji",
+    "title": "Communication Channels Calculator - formula and tool | PMbility",
+    "description": "Calculate the number of communication channels in a project with the n(n-1)/2 formula. See how team size affects communication complexity.",
+    "kind": "page"
+  },
+  {
+    "path": "/en/kanban-in-lean-management",
+    "locale": "en",
+    "alternate": "/pl/kanban-w-lean-management",
+    "title": "Kanban in Lean Management | PMbility",
+    "description": "Learn Kanban in Lean Management: principles, board design, WIP limits, implementation, benefits, and common mistakes.",
+    "kind": "article"
+  },
+  {
+    "path": "/en/kano-model-product-features-from-the-customer-perspective",
+    "locale": "en",
+    "alternate": "/pl/model-kano-analiza-cech-produktow-z-perspektywy-klienta",
+    "title": "Kano Model - Product Features from the Customer Perspective | PMbility",
+    "description": "Learn how the Kano Model helps analyze customer needs, classify product features, and prioritize functions that increase satisfaction.",
+    "kind": "article"
+  },
+  {
+    "path": "/en/kontakt",
+    "locale": "en",
+    "alternate": "/pl/kontakt",
+    "title": "PMbility - Contact",
+    "description": "Contact Mateusz Florczak about projects, management, or cooperation.",
+    "kind": "page"
+  },
+  {
+    "path": "/en/leadership-models-different-styles-one-goal",
+    "locale": "en",
+    "alternate": "/pl/modele-przywodztwa-rozne-style-jeden-cel-skuteczne-kierowanie-zespolem",
+    "title": "Leadership models - different styles, one goal | PMbility",
+    "description": "Learn leadership models and how to match leadership style to context and team maturity.",
+    "kind": "article"
+  },
+  {
+    "path": "/en/lean-management",
+    "locale": "en",
+    "alternate": "/pl/lean-management",
+    "title": "Lean Management - waste elimination | PMbility",
+    "description": "Learn Lean Management: principles, 7 types of waste, Lean tools, Kaizen, VSM, Kanban, and implementation benefits.",
+    "kind": "article"
+  },
+  {
+    "path": "/en/littles-law-relationship-between-time-wip-and-throughput",
+    "locale": "en",
+    "alternate": "/pl/prawo-littlea-zwiazek-miedzy-czasem-wip-i-przepustowoscia",
+    "title": "Little’s Law - WIP, cycle time, and throughput | PMbility",
+    "description": "Learn Little’s Law and the relationship between WIP, throughput, and cycle time. See the formula, examples, and project applications.",
+    "kind": "article"
+  },
+  {
+    "path": "/en/macierz-raci",
+    "locale": "en",
+    "alternate": "/pl/macierz-raci",
+    "title": "RACI Matrix - project roles and responsibilities | PMbility",
+    "description": "Create a RACI matrix online. Define Responsible, Accountable, Consulted, and Informed roles, validate the matrix, and generate an XLS file.",
+    "kind": "page"
+  },
+  {
+    "path": "/en/mapa-strumienia-wartosci-value-stream-mapping",
+    "locale": "en",
+    "alternate": "/pl/mapa-strumienia-wartosci-value-stream-mapping",
+    "title": "Value Stream Mapping (VSM) - how to analyze and improve processes | PMbility",
+    "description": "Learn what Value Stream Mapping is, how to create it, and how to use it to eliminate waste in processes.",
+    "kind": "article"
+  },
+  {
+    "path": "/en/model-tuckmana-etapy-rozwoju-zespolu",
+    "locale": "en",
+    "alternate": "/pl/model-tuckmana-etapy-rozwoju-zespolu",
+    "title": "Tuckman's model - stages of team development | PMbility",
+    "description": "Learn Tuckman's stages of team development: forming, storming, norming, performing, and adjourning.",
+    "kind": "article"
+  },
+  {
+    "path": "/en/myers-briggs-type-indicator-mbti-know-your-personality-type",
+    "locale": "en",
+    "alternate": "/pl/myers-briggs-type-indicator-mbti-poznaj-swoj-typ-osobowosci",
+    "title": "Myers-Briggs Type Indicator (MBTI®) - Know Your Personality Type | PMbility",
+    "description": "Learn 16 MBTI® personality types and four preference dimensions. See how to use MBTI® in teamwork and project management.",
+    "kind": "article"
+  },
+  {
+    "path": "/en/o-mnie",
+    "locale": "en",
+    "alternate": "/pl/o-mnie",
+    "title": "Mateusz Florczak - Project Manager | Experience, skills, and passion",
+    "description": "Mateusz Florczak - Project Manager experienced in maintenance, implementation, and development projects, team and stakeholder management, and BPMN business processes.",
+    "kind": "profile"
+  },
+  {
+    "path": "/en/oligopoly-market-controlled-by-few-players",
+    "locale": "en",
+    "alternate": "/pl/oligopol-rynek-pod-kontrola-kilku-graczy",
+    "title": "Oligopoly - market controlled by few players | PMbility",
+    "description": "Learn how oligopoly works and how a few companies influence prices, competition, and strategy.",
+    "kind": "article"
+  },
+  {
+    "path": "/en/organizational-process-assets-opa",
+    "locale": "en",
+    "alternate": "/pl/aktywa-procesow-organizacyjnych-opa-organizational-process-assets",
+    "title": "Organizational Process Assets OPA | PMbility",
+    "description": "Learn what OPA are and how standards, templates, and lessons learned support project delivery.",
+    "kind": "article"
+  },
+  {
+    "path": "/en/oscar-model-practical-tool-in-coaching-and-mentoring",
+    "locale": "en",
+    "alternate": "/pl/model-oscar-praktyczne-narzedzie-w-coachingu-i-mentoringu",
+    "title": "OSCAR model - coaching and mentoring in 5 steps | PMbility",
+    "description": "Learn the OSCAR model: Outcome, Situation, Choices, Actions, and Review. A practical tool for coaching, mentoring, and development conversations.",
+    "kind": "article"
+  },
+  {
+    "path": "/en",
+    "locale": "en",
+    "alternate": "/pl",
+    "title": "PMbility — project management calculators and templates",
+    "description": "Free EVM, PERT and CPM calculators, RACI matrices and project templates. Practical guides by Mateusz Florczak, PMP.",
+    "kind": "page"
+  },
+  {
+    "path": "/en/pairing-swarming-mobbing-and-refactoring-agile-team-techniques",
+    "locale": "en",
+    "alternate": "/pl/pairing-swarming-mobbing-i-refactoring-techniki-zespolow-agile",
+    "title": "Pairing, Swarming, Mobbing, and Refactoring - Agile Team Techniques | PMbility",
+    "description": "Learn practical Agile team techniques: pairing, swarming, mobbing, and refactoring, and how they support project work.",
+    "kind": "article"
+  },
+  {
+    "path": "/en/pareto",
+    "locale": "en",
+    "alternate": "/pl/pareto",
+    "title": "Pareto Calculator - online 80/20 analysis | PMbility",
+    "description": "Calculate percentage share, cumulative percentage, and key problem causes with the Pareto method. Interactive 80/20 calculator for Project Managers.",
+    "kind": "page"
+  },
+  {
+    "path": "/en/pareto-method-8020-rule-in-project-management-pmi",
+    "locale": "en",
+    "alternate": "/pl/metoda-pareto-zasada-8020-w-zarzadzaniu-projektami-pmi",
+    "title": "Pareto method in PMI - 80/20 analysis in projects | PMbility",
+    "description": "Learn how to use the Pareto chart and the 80/20 rule in PMI project management, quality analysis, and key issue identification.",
+    "kind": "article"
+  },
+  {
+    "path": "/en/pert",
+    "locale": "en",
+    "alternate": "/pl/pert",
+    "title": "PERT Calculator - project duration estimation | PMbility",
+    "description": "Calculate expected duration using PERT. Enter optimistic, most likely, and pessimistic time, and the calculator will return E, SD, variance, and three-point estimation.",
+    "kind": "page"
+  },
+  {
+    "path": "/en/pert-formula-how-to-estimate-task-duration-in-projects",
+    "locale": "en",
+    "alternate": "/pl/formula-pert-jak-precyzyjnie-szacowac-czas-trwania-zadan-w-projekcie",
+    "title": "PERT formula - how to estimate task duration | PMbility",
+    "description": "Learn what PERT is and how to use it in projects. Explore formulas for expected time, variance, and standard deviation.",
+    "kind": "article"
+  },
+  {
+    "path": "/en/poka-yoke-in-lean-management",
+    "locale": "en",
+    "alternate": "/pl/poka-yoke-w-lean-management",
+    "title": "Poka-Yoke in Lean Management | PMbility",
+    "description": "Learn Poka-Yoke in Lean Management: mistake-proofing processes, principles, implementation, examples, benefits, and common mistakes.",
+    "kind": "article"
+  },
+  {
+    "path": "/en/portfolio",
+    "locale": "en",
+    "alternate": "/pl/portfolio",
+    "title": "Mateusz Florczak Portfolio - IT, R&D, and project management projects",
+    "description": "Mateusz Florczak's portfolio - Project Manager experienced in IT, CRM, ERP, mobile application, and R&D project management.",
+    "kind": "page"
+  },
+  {
+    "path": "/en/project-management-information-system-pmis-in-project-management",
+    "locale": "en",
+    "alternate": "/pl/project-management-information-system-pmis-system-informacyjny-w-zarzadzaniu-projektem",
+    "title": "PMIS - information system in project management | PMbility",
+    "description": "Learn what a Project Management Information System is, what PMIS includes, and how it supports control, reporting, and collaboration in projects.",
+    "kind": "article"
+  },
+  {
+    "path": "/en/push-and-pull-communication-two-approaches-to-sharing-information-in-projects",
+    "locale": "en",
+    "alternate": "/pl/komunikacja-push-i-pull-dwa-podejscia-do-przekazywania-informacji-w-projektach",
+    "title": "Push and Pull communication - two approaches in projects | PMbility",
+    "description": "Learn the differences between push and pull communication, their features, examples, advantages, disadvantages, and use in project management.",
+    "kind": "article"
+  },
+  {
+    "path": "/en/ram-matrix-resource-assignment-matrix",
+    "locale": "en",
+    "alternate": "/pl/macierz-ram-resource-assignment-matrix",
+    "title": "RAM Matrix - Resource Assignment Matrix | PMbility",
+    "description": "Learn what a RAM matrix is, how it supports resource assignment, and how it connects with the RACI model in project management.",
+    "kind": "article"
+  },
+  {
+    "path": "/en/rolling-wave-planning-in-project-management",
+    "locale": "en",
+    "alternate": "/pl/metoda-fali-toczacej-rolling-wave-planning-w-zarzadzaniu-projektami",
+    "title": "Rolling Wave Planning in Project Management | PMbility",
+    "description": "Learn rolling wave planning: a progressive planning technique that combines flexibility and precision in projects.",
+    "kind": "article"
+  },
+  {
+    "path": "/en/ryzyka-w-projektach-strategie-reakcji-wedlug-pmi",
+    "locale": "en",
+    "alternate": "/pl/ryzyka-w-projektach-strategie-reakcji-wedlug-pmi",
+    "title": "Project risks - response strategies according to PMI | PMbility",
+    "description": "Learn PMI risk response strategies for threats and opportunities in project management.",
+    "kind": "article"
+  },
+  {
+    "path": "/en/salience-model-stakeholder-management-by-power-urgency-and-legitimacy",
+    "locale": "en",
+    "alternate": "/pl/model-saliencji-istotnosci-zarzadzanie-interesariuszami-wg-wplywu-pilnosci-i-legitymacji",
+    "title": "Salience Model - Stakeholder Management by Power, Urgency, and Legitimacy | PMbility",
+    "description": "Learn the stakeholder salience model and classification by power, urgency, and legitimacy.",
+    "kind": "article"
+  },
+  {
+    "path": "/en/smart-goals-in-project-management-pmi",
+    "locale": "en",
+    "alternate": "/pl/smart-formulowanie-celow-w-projektach-zgodnie-z-metodyka-pmi",
+    "title": "SMART goals in project management | PMbility",
+    "description": "Learn how to define specific, measurable, achievable, relevant, and time-bound project goals.",
+    "kind": "article"
+  },
+  {
+    "path": "/en/stacey-matrix-how-to-choose-management-style-for-complexity",
+    "locale": "en",
+    "alternate": "/pl/macierz-staceya-jak-dobrac-styl-zarzadzania-do-poziomu-zlozonosci",
+    "title": "Stacey Matrix - How to Choose Management Style for Complexity | PMbility",
+    "description": "Learn the Stacey Matrix and how to choose a project approach based on requirement clarity, delivery method, and complexity.",
+    "kind": "article"
+  },
+  {
+    "path": "/en/stakeholder-cube-effective-engagement-management",
+    "locale": "en",
+    "alternate": "/pl/macierz-interesariuszy-stakeholder-cube-skuteczne-zarzadzanie-zaangazowaniem",
+    "title": "Stakeholder Cube - Effective Engagement Management | PMbility",
+    "description": "Learn the Stakeholder Cube and how to classify stakeholders by power, interest, and attitude.",
+    "kind": "article"
+  },
+  {
+    "path": "/en/swot-analysis-strategic-assessment",
+    "locale": "en",
+    "alternate": "/pl/analiza-swot-ocena-strategiczna-projektu-i-organizacji",
+    "title": "SWOT Analysis - strategic assessment | PMbility",
+    "description": "Learn SWOT analysis and how to structure strengths, weaknesses, opportunities, and threats.",
+    "kind": "article"
+  },
+  {
+    "path": "/en/tailoring-adapting-the-approach-to-the-project",
+    "locale": "en",
+    "alternate": "/pl/tailoring-dostosowanie-podejscia-do-projektu",
+    "title": "Tailoring - Adapting the Approach to the Project | PMbility",
+    "description": "Learn tailoring in project management: adapting the approach, processes, life cycle, documentation, and tools to project context.",
+    "kind": "article"
+  },
+  {
+    "path": "/en/theories-x-y-and-z-how-motivation-approaches-affect-management",
+    "locale": "en",
+    "alternate": "/pl/teorie-x-y-i-z-jak-rozne-podejscia-do-motywacji-wplywaja-na-zarzadzanie",
+    "title": "Theories X, Y, and Z - management and motivation | PMbility",
+    "description": "Learn the differences between theories X, Y, and Z in management and how to adapt leadership style to the team and organizational culture.",
+    "kind": "article"
+  },
+  {
+    "path": "/en/types-of-power-in-project-management-which-work-best",
+    "locale": "en",
+    "alternate": "/pl/rodzaje-wladzy-w-zarzadzaniu-projektami-ktore-z-nich-dzialaja-najlepiej",
+    "title": "Types of power in project management - 5 types of influence | PMbility",
+    "description": "Learn 5 types of leader power: formal, referent, expert, reward, and coercive power, and how to use them in project management.",
+    "kind": "article"
+  },
+  {
+    "path": "/en/work-breakdown-structure-wbs-how-to-organize-a-project-effectively",
+    "locale": "en",
+    "alternate": "/pl/work-breakdown-structure-wbs-jak-skutecznie-uporzadkowac-projekt",
+    "title": "WBS - Work Breakdown Structure for projects | PMbility",
+    "description": "Learn what Work Breakdown Structure is, how WBS numbering works, and how to break a project into clear work packages.",
+    "kind": "article"
+  },
+  {
+    "path": "/pl/prywatnosc",
+    "locale": "pl",
+    "alternate": "/en/prywatnosc",
+    "title": "Prywatność | PMbility",
+    "description": "Informacje o danych, zgodzie na analitykę i kontakcie.",
+    "kind": "page"
+  },
+  {
+    "path": "/pl/materialy",
+    "locale": "pl",
+    "alternate": "/en/materialy",
+    "title": "Szablony zarządzania projektami do pobrania | PMbility",
+    "description": "Pobierz macierz RACI, rejestr ryzyk, rejestr założeń, arkusz EVM i checklistę projektu.",
+    "kind": "page"
+  },
+  {
+    "path": "/en/prywatnosc",
+    "locale": "en",
+    "alternate": "/pl/prywatnosc",
+    "title": "Privacy | PMbility",
+    "description": "Information about data, analytics consent and contact.",
+    "kind": "page"
+  },
+  {
+    "path": "/en/materialy",
+    "locale": "en",
+    "alternate": "/pl/materialy",
+    "title": "Project management templates | PMbility",
+    "description": "Download a RACI matrix, risk register, assumption log, EVM worksheet and project checklist.",
+    "kind": "page"
+  }
+]

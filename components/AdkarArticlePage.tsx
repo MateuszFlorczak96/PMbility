@@ -1,3 +1,5 @@
+import { SiteNavigation } from "./SiteNavigation";
+import { SiteImage } from "./SiteImage";
 type Locale = "pl" | "en";
 
 type AdkarArticleCopy = {
@@ -201,26 +203,7 @@ export function AdkarArticlePage({ locale }: { locale: Locale }) {
 
   return (
     <main className="site-shell">
-      <nav className="nav" aria-label="Primary navigation">
-        <div className="nav-inner">
-          <a className="brand" href={`/${locale}`}>
-            PMbility
-            <span>{t.brandLine}</span>
-          </a>
-          <div className="nav-links">
-            {t.nav.map((item) => (
-              <a href={item.href} key={item.href}>
-                {item.label}
-              </a>
-            ))}
-          </div>
-          <div className="lang-switch" aria-label="Language switcher">
-            <span className="active">{locale.toUpperCase()}</span>
-            <span>/</span>
-            <a href={t.otherLocale.href}>{t.otherLocale.label}</a>
-          </div>
-        </div>
-      </nav>
+      <SiteNavigation locale={locale} brandLine={t.brandLine} links={t.nav} otherLocale={t.otherLocale} />
 
       <article className="article-shell">
         <header className="article-hero">
@@ -234,9 +217,9 @@ export function AdkarArticlePage({ locale }: { locale: Locale }) {
               <p className="article-date">{t.date}</p>
               <p className="lead">{t.lead}</p>
             </div>
-            <img
+            <SiteImage
               className="article-hero-image"
-              src="/images/blog/adkar.png"
+              src="/images/blog/adkar.webp"
               alt={locale === "pl" ? "Grafika przedstawiająca model ADKAR" : "Graphic showing the ADKAR model"}
             />
           </div>

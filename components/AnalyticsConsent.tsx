@@ -30,7 +30,7 @@ export default function AnalyticsConsent() {
   }, []);
 
   useEffect(() => {
-    if (consent !== "granted") return;
+    if (consent !== "granted" || !["pmbility.com", "www.pmbility.com"].includes(location.hostname)) return;
     const analytics = window as AnalyticsWindow;
     analytics["ga-disable-G-BZC9DKKQ45"] = false;
     analytics.dataLayer = analytics.dataLayer || [];
@@ -83,6 +83,7 @@ export default function AnalyticsConsent() {
           <p>{english
             ? "With your permission, Google Analytics uses cookies and sends information about visits and interactions to Google to help improve this website. Analytics stays off until you accept. You can withdraw consent using Analytics settings."
             : "Za Twoją zgodą Google Analytics używa plików cookie i przesyła Google informacje o odwiedzinach i interakcjach, aby pomóc ulepszać tę stronę. Analityka pozostaje wyłączona do czasu akceptacji. Zgodę możesz wycofać przez Ustawienia analityki."}</p>
+          <p><a href={english ? "/en/prywatnosc/" : "/pl/prywatnosc/"}>{english ? "Privacy information" : "Informacja o prywatności"}</a></p>
           <p><a href="https://policies.google.com/technologies/partner-sites" target="_blank" rel="noopener noreferrer">{english ? "How Google uses data" : "Jak Google wykorzystuje dane"}</a></p>
           <div className="analytics-consent-actions">
             <button type="button" onClick={() => choose("denied")}>{english ? "Reject analytics" : "Odrzuć analitykę"}</button>

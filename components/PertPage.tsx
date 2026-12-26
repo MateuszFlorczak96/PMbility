@@ -1,4 +1,9 @@
 "use client";
+import { SiteNavigation } from "./SiteNavigation";
+
+import { SiteImage } from "./SiteImage";
+
+import { trackEvent } from "@/lib/analytics";
 
 import { useMemo, useState } from "react";
 import { MathFormula, pertFormulaValues } from "./MathFormula";
@@ -244,26 +249,7 @@ export function PertPage({ locale }: { locale: Locale }) {
 
   return (
     <main className="site-shell">
-      <nav className="nav" aria-label="Primary navigation">
-        <div className="nav-inner">
-          <a className="brand" href={`/${locale}`}>
-            PMbility
-            <span>{t.brandLine}</span>
-          </a>
-          <div className="nav-links">
-            {t.nav.map((item) => (
-              <a href={item.href} key={item.href}>
-                {item.label}
-              </a>
-            ))}
-          </div>
-          <div className="lang-switch" aria-label="Language switcher">
-            <span className="active">{locale.toUpperCase()}</span>
-            <span>/</span>
-            <a href={t.otherLocale.href}>{t.otherLocale.label}</a>
-          </div>
-        </div>
-      </nav>
+      <SiteNavigation locale={locale} brandLine={t.brandLine} links={t.nav} otherLocale={t.otherLocale} />
 
       <section className="evm-hero">
         <div>
@@ -279,7 +265,7 @@ export function PertPage({ locale }: { locale: Locale }) {
             </a>
           </div>
         </div>
-        <img className="calculator-hero-image" src="/images/calculators/pert-estimation.png" alt={t.visualAlt} />
+        <SiteImage className="calculator-hero-image" src="/images/calculators/pert-estimation.webp" alt={t.visualAlt} />
       </section>
 
       <section className="section evm-layout" id="calculator">
@@ -288,6 +274,7 @@ export function PertPage({ locale }: { locale: Locale }) {
           onSubmit={(event) => {
             event.preventDefault();
             setTouched(true);
+            trackEvent(errors.length ? "calculator_error" : "calculator_calculate", {tool:"pert",locale});
           }}
         >
           <h2>{t.formTitle}</h2>
