@@ -31,6 +31,30 @@ index 63425264ea6c96ee02bf5fd44f6363344117ab79..245893a001113cbb2fb3eb214911c14e
  tools/
  source-*.html
  .vercel
+diff --git a/app/globals.css b/app/globals.css
+index 47c6ca9034376bfd45d6b52f4b63b0211cd0a29b..cabaac3d1e9ae57eb5c0dd69ea11a10291347260 100644
+--- a/app/globals.css
++++ b/app/globals.css
+@@ -85,6 +85,11 @@ a {
+   text-decoration: none;
+ }
+ 
++img {
++  max-width: 100%;
++  height: auto;
++}
++
+ .site-shell {
+   min-height: 100vh;
+   background:
+@@ -3193,6 +3198,7 @@ td.raci-sticky {
+ }
+ 
+ @media (max-width: 560px) {
++  .portrait-wrap::before { inset: 12px 0 -12px 12px; }
+   .nav-inner,
+   .hero,
+   .about-hero,
 diff --git a/lib/site.ts b/lib/site.ts
 index 3445012b46b44f9f51ae37940b32c6e41fa3920b..c2a572cd99ba648ba783fa3cd8184d711b154cf4 100644
 --- a/lib/site.ts
@@ -1350,10 +1374,10 @@ index 0000000000000000000000000000000000000000..db4665d2913eac287c97aa3c0da5f6d2
 +}
 diff --git a/scripts/smoke-browser.mjs b/scripts/smoke-browser.mjs
 new file mode 100644
-index 0000000000000000000000000000000000000000..3fe9ab23e80c4e23b22af31b139db1e7df3bc5ac
+index 0000000000000000000000000000000000000000..f3fc0cf2df61b007e3e40133a7a523b3c9d3aaa8
 --- /dev/null
 +++ b/scripts/smoke-browser.mjs
-@@ -0,0 +1,32 @@
+@@ -0,0 +1,33 @@
 +import assert from 'node:assert/strict';
 +import {chromium} from 'playwright';
 +const origin=process.env.PMBILITY_TEST_ORIGIN||'http://127.0.0.1:3000';
@@ -1366,8 +1390,9 @@ index 0000000000000000000000000000000000000000..3fe9ab23e80c4e23b22af31b139db1e7
 + assert.match(await page.locator('h1').innerText(),/Praktyczne narzędzia/);
 + assert.equal(await page.locator('html').getAttribute('lang'),'pl');
 + assert.ok(await page.locator('img.portrait').evaluate(image=>image.complete&&image.naturalWidth>0));
-+ assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),'Mobile horizontal overflow');
++ const mobileLayout=await page.evaluate(()=>({viewport:innerWidth,scrollWidth:document.documentElement.scrollWidth,overflow:[...document.querySelectorAll('body *')].map(element=>({tag:element.tagName,class:element.className,left:element.getBoundingClientRect().left,right:element.getBoundingClientRect().right})).filter(element=>element.right>innerWidth+1||element.left< -1).slice(0,20)}));console.log('MOBILE_LAYOUT '+JSON.stringify(mobileLayout));
 + console.log('PMBILITY_SCREENSHOT_MOBILE_BEGIN');console.log((await page.screenshot()).toString('base64'));console.log('PMBILITY_SCREENSHOT_MOBILE_END');
++ assert.ok(mobileLayout.scrollWidth<=mobileLayout.viewport,'Mobile horizontal overflow');
 + const menu=page.locator('details.mobile-menu');await menu.locator('summary').click();assert.ok(await menu.evaluate(element=>element.open));
 + await menu.getByRole('link',{name:'Kalkulatory',exact:true}).click();await page.waitForURL('**/pl/kalkulatory/');
 + await page.goto(origin+'/pl/evm/');await page.getByRole('button',{name:'Oblicz',exact:true}).click();
