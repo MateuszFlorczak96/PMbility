@@ -3551,3 +3551,5 @@ h1 { letter-spacing:-.045em; line-height:1.04; font-size:clamp(2.5rem,5.5vw,4.7r
  .site-footer { margin-top:0; padding:28px 20px; }
 }
 @media(prefers-reduced-motion:reduce) { html { scroll-behavior:auto; } *,*::before,*::after { animation:none!important; transition:none!important; } }
+
+@media(max-width:760px){.nav-inner{display:flex;flex-wrap:nowrap;gap:12px}.nav-inner>.brand{margin-right:auto}.mobile-menu{grid-column:auto;width:auto;position:static}.mobile-menu summary{font-size:0;gap:0;min-width:44px;justify-content:center}.mobile-menu summary::after{content:'☰';font-size:20px;line-height:1}.mobile-menu .nav-links{position:absolute;top:100%;left:18px;right:18px;z-index:20;background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:12px;box-shadow:0 12px 30px #103e3415}.nav-inner>.lang-switch{font-size:.68rem;gap:6px}}
