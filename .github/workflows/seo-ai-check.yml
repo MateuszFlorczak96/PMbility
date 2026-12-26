@@ -41,7 +41,7 @@ jobs:
       - name: Prepare isolated browser tests
         run: |
           npm install --no-save --package-lock=false --no-audit --no-fund playwright@1.62.1
-          npx playwright install --with-deps chromium
+          npx playwright install chromium --only-shell
       - name: HTTP and browser verification
         run: |
           node node_modules/next/dist/bin/next start --hostname 127.0.0.1 --port 3000 > /tmp/pmbility-server.log 2>&1 &
