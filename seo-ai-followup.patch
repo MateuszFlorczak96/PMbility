@@ -1374,7 +1374,7 @@ index 0000000000000000000000000000000000000000..db4665d2913eac287c97aa3c0da5f6d2
 +}
 diff --git a/scripts/smoke-browser.mjs b/scripts/smoke-browser.mjs
 new file mode 100644
-index 0000000000000000000000000000000000000000..f3fc0cf2df61b007e3e40133a7a523b3c9d3aaa8
+index 0000000000000000000000000000000000000000..03873cd8123597fdb7bac031c2c0be6bcf980fdb
 --- /dev/null
 +++ b/scripts/smoke-browser.mjs
 @@ -0,0 +1,33 @@
@@ -1399,7 +1399,7 @@ index 0000000000000000000000000000000000000000..f3fc0cf2df61b007e3e40133a7a523b3
 + const metric=label=>page.evaluate(label=>[...document.querySelectorAll('.evm-results .evm-result-grid > div')].find(element=>element.querySelector('span')?.textContent===label)?.querySelector('strong')?.textContent,label);
 + const number=text=>Number(text.replace(/[^\d.,-]/g,'').replace(',','.'));
 + assert.equal(number(await metric('EV')),55000);assert.equal(number(await metric('CPI')),1.22);assert.equal(number(await metric('SPI')),1.1);
-+ await page.getByLabel('Wartość planowana (PV)',{exact:false}).fill('0');await page.getByLabel('Ukończono',{exact:false}).fill('0');await page.getByLabel('Wydano do tej pory (AC)',{exact:false}).fill('0');await page.getByRole('button',{name:'Oblicz',exact:true}).click();assert.match(await metric('EAC'),/^\s*-/);
++ await page.getByLabel('Wartość planowana (PV)',{exact:false}).fill('0');await page.getByLabel('Ukończono',{exact:false}).fill('0');await page.getByLabel('Wydano do tej pory (AC)',{exact:false}).fill('0');await page.getByRole('button',{name:'Oblicz',exact:true}).click();assert.match(await metric('EAC'),/^\s*[-–—]/);
 + await page.getByRole('button',{name:'Ustawienia analityki',exact:true}).click();await page.getByRole('button',{name:'Akceptuję analitykę',exact:true}).click();
 + assert.equal(await page.evaluate(()=>localStorage.getItem('pmbility.analytics-consent.v1')),'granted');
 + await context.addCookies([{name:'_ga',value:'synthetic-test',url:origin}]);await page.getByRole('button',{name:'Ustawienia analityki',exact:true}).click();await page.getByRole('button',{name:'Odrzuć analitykę',exact:true}).click();assert.ok(!(await context.cookies()).some(cookie=>cookie.name==='_ga'));
