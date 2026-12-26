@@ -13,7 +13,7 @@ export const siteMetadata: Metadata = {
   icons: {icon:"/icon.svg",apple:"/apple-icon.png"},
   verification: {
     google:googleSiteVerification,
-    ...(process.env.NEXT_PUBLIC_BING_SITE_VERIFICATION ? {other:{"msvalidate.01":process.env.NEXT_PUBLIC_BING_SITE_VERIFICATION}} : {})
+    other:{"msvalidate.01":process.env.NEXT_PUBLIC_BING_SITE_VERIFICATION||"6718BECA85625C8F937F5CFF37635A36"}
   },
   robots: {index:true,follow:true}
 };
@@ -25,3 +25,4 @@ export function withSocial<T extends Metadata>(metadata:T):T & Metadata {
  const url=typeof canonical==='string'||canonical instanceof URL?canonical:canonical?.url;
  return {...metadata,openGraph:{...siteMetadata.openGraph,title,description,url},twitter:{...siteMetadata.twitter,title,description}};
 }
+
