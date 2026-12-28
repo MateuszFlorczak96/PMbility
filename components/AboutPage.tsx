@@ -1,5 +1,6 @@
 import { SiteNavigation } from "./SiteNavigation";
 import { SiteImage } from "./SiteImage";
+import { CertificateGallery } from "./CertificateGallery";
 type Locale = "pl" | "en";
 
 type AboutCopy = {
@@ -27,8 +28,6 @@ type AboutCopy = {
   stackItems: string[];
   aiToolsTitle: string;
   aiTools: Array<{ label: string; src: string }>;
-  certificatesTitle: string;
-  certificates: Array<{ label: string; src: string }>;
   contactTitle: string;
   contactDetails: Array<{ label: string; href: string }>;
 };
@@ -124,12 +123,6 @@ export const aboutCopy: Record<Locale, AboutCopy> = {
       { label: "Gemini", src: "/images/about/gemini.webp" },
       { label: "Perplexity", src: "/images/about/perplexity.webp" },
       { label: "Copilot", src: "/images/about/copilot.webp" }
-    ],
-    certificatesTitle: "Lista certyfikatów",
-    certificates: [
-      { label: "PeopleCert Scrum Master I Certificate", src: "/images/about/scrum-master.webp" },
-      { label: "AgilePM Foundation", src: "/images/about/agilepm-foundation.webp" },
-      { label: "Project Management Professional (PMP)", src: "/images/about/pmp.webp" }
     ],
     contactTitle: "Kontakt",
     contactDetails: [
@@ -227,12 +220,6 @@ export const aboutCopy: Record<Locale, AboutCopy> = {
       { label: "Gemini", src: "/images/about/gemini.webp" },
       { label: "Perplexity", src: "/images/about/perplexity.webp" },
       { label: "Copilot", src: "/images/about/copilot.webp" }
-    ],
-    certificatesTitle: "Certificate list",
-    certificates: [
-      { label: "PeopleCert Scrum Master I Certificate", src: "/images/about/scrum-master.webp" },
-      { label: "AgilePM Foundation", src: "/images/about/agilepm-foundation.webp" },
-      { label: "Project Management Professional (PMP)", src: "/images/about/pmp.webp" }
     ],
     contactTitle: "Contact",
     contactDetails: [
@@ -357,19 +344,7 @@ export function AboutPage({ locale }: { locale: Locale }) {
         </div>
       </section>
 
-      <section className="section">
-        <div className="section-header">
-          <h2>{copy.certificatesTitle}</h2>
-        </div>
-        <div className="certificate-list">
-            {copy.certificates.map((certificate) => (
-            <figure className="certificate-card" key={certificate.label}>
-              <SiteImage src={certificate.src} alt={certificate.label} />
-              <figcaption>{certificate.label}</figcaption>
-            </figure>
-            ))}
-        </div>
-      </section>
+      <CertificateGallery locale={locale} />
 
       <section className="section" id="contact">
         <div className="contact-band compact">
@@ -386,3 +361,4 @@ export function AboutPage({ locale }: { locale: Locale }) {
     </main>
   );
 }
+
