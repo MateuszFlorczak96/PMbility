@@ -30,13 +30,13 @@ function unzip(buffer){
   result[name]=(method===8?inflateRawSync(compressed):compressed).toString();offset=start+size;
  }return result;
 }
-test('all 18 Office files are valid ZIP packages with instructions and labeled examples',()=>{
+test('all 18 Excel files are valid ZIP packages with instructions and labeled examples',()=>{
  const files=JSON.parse(fs.readFileSync(new URL('../data/template-files.json',import.meta.url)));
- assert.equal(Object.keys(files).length,18);
+ assert.equal(Object.keys(files).length,18);assert.ok(Object.keys(files).every(name=>name.endsWith(".xlsx")));
  for(const [name,item]of Object.entries(files)){
   const zip=unzip(Buffer.from(item.base64,'base64'));assert.ok(zip['[Content_Types].xml'],name);assert.ok(!Object.keys(zip).some(name=>/vbaProject|externalLinks/.test(name)),name);
   if(name.endsWith('.xlsx')){assert.ok(zip['xl/workbook.xml'].includes(name.startsWith('pl')?'Przykład':'Example'),name);assert.ok(zip['xl/workbook.xml'].includes(name.startsWith('pl')?'Instrukcja':'Instructions'),name);}
   else assert.match(zip['word/document.xml'],name.startsWith('pl')?/fikcyjn/:/fictional/);
  }
- for(const locale of ['pl','en']){const zip=unzip(Buffer.from(files[locale+'/evm.xlsx'].base64,'base64'));assert.match(zip['xl/worksheets/sheet2.xml'],/COUNT\(B6:B9\)/);assert.match(zip['xl/worksheets/sheet3.xml'],/100000/);assert.match(zip['xl/worksheets/sheet4.xml'],/G25/);}
+ for(const locale of ['pl','en']){const start=unzip(Buffer.from(files[locale+'/start.xlsx'].base64,'base64'));assert.ok(start['xl/workbook.xml'].includes(locale==='pl'?'Checklista':'Checklist'));assert.match(start['xl/worksheets/sheet2.xml'],/A13/);const zip=unzip(Buffer.from(files[locale+'/evm.xlsx'].base64,'base64'));assert.match(zip['xl/worksheets/sheet2.xml'],/COUNT\(B6:B9\)/);assert.match(zip['xl/worksheets/sheet3.xml'],/100000/);assert.match(zip['xl/worksheets/sheet4.xml'],/G25/);}
 });
