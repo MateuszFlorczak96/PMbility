@@ -16,7 +16,7 @@ function render(node:MathNode,key:string):ReactNode{
  }
 }
 export function MathFormula({value}:{value:string}){
- return <span className="math-display" data-math-value={value} tabIndex={0}>{h('math',{className:'math-expression',display:'inline','aria-label':value},render(parseMath(value),'formula'))}</span>;
+ return <span className="math-display" data-math-value={value} tabIndex={0}>{h('math',{className:'math-expression',display:'inline',displaystyle:'true','aria-label':value},render(parseMath(value),'formula'))}</span>;
 }
 
 export const evmFormulaValues = [
