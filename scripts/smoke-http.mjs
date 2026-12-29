@@ -19,3 +19,16 @@ const robots=await get('/robots.txt');assert.equal(robots.status,200);assert.ok(
 for(const redirect of redirects){let url=redirect.source;let reached=false;for(let hop=0;hop<5;hop++){const response=await get(url);if(response.status===200){assert.equal(new URL(url,origin).pathname,redirect.destination+'/');reached=true;break;}assert.ok([301,302,307,308].includes(response.status),`${redirect.source}: HTTP ${response.status} at ${url}`);const location=response.headers.get('location');assert.ok(location);url=new URL(location,origin).pathname;}assert.ok(reached,redirect.source+' redirect loop');}
 for(const path of ['/','/pl/','/en/blog/?page=2','/robots.txt','/sitemap.xml','/icon.svg','/images/home/hero-mobile.webp']){const www=await new Promise((resolve,reject)=>{const request=http.request(new URL(path,origin),{headers:{host:'www.pmbility.com'}},response=>{response.resume();resolve({status:response.statusCode,location:response.headers.location});});request.on('error',reject);request.end();});assert.equal(www.status,308,path);assert.equal(www.location,'https://pmbility.com'+path,path);}
 console.log(`HTTP checks passed: ${checked} canonical pages, 18 blog listings, sitemap, robots, 404s and ${redirects.length} legacy redirects.`);
+
+
+// Office downloads must return actual, complete packages and safe attachment headers.
+const templates=JSON.parse(fs.readFileSync(new URL('../data/template-files.json',import.meta.url),'utf8'));
+for(const [name,item]of Object.entries(templates)){
+ const response=await get('/templates/'+name);assert.equal(response.status,200,name);
+ assert.equal(response.headers.get('content-type'),item.mime,name);
+ assert.ok(response.headers.get('content-disposition')?.includes(item.filename),name);
+ assert.equal(response.headers.get('x-robots-tag'),'noindex');
+ assert.deepEqual(Buffer.from(await response.arrayBuffer()),Buffer.from(item.base64,'base64'),name);
+}
+assert.equal((await get('/templates/pl/missing.xlsx')).status,404);
+console.log('18 Office downloads passed: byte comparison, MIME types, filenames and noindex.');

@@ -55,9 +55,33 @@ try{
  await page.setViewportSize({width:390,height:844});
  await page.goto(origin+'/en/blog/?page=2');assert.equal(await page.locator('html').getAttribute('lang'),'en');assert.equal(await page.locator('.blog-page-numbers [aria-current="page"]').innerText(),'2');assert.equal(await page.locator('.blog-card').count(),6);
  for(const tool of ['pert','kanal-komunikacji','cpm','macierz-raci','pareto','diagram-ishikawy','metryki-finansowe']){await page.goto(`${origin}/pl/${tool}/`);assert.equal(await page.locator('h1').count(),1,tool);}
+
+ // Toolkit journeys: real filtering, file downloads, EVM history and contact fallback.
+ await page.goto(origin+'/pl/blog/');
+ await page.getByLabel('Wyszukiwarka',{exact:true}).fill('earned value');
+ await page.getByRole('heading',{name:'Wyniki wyszukiwania',exact:true}).waitFor();
+ assert.ok(await page.locator('.blog-card').count()>0);
+ for(const title of await page.locator('.blog-card h3').allTextContents())assert.match(title,/earned value/i);
+ assert.equal(await page.locator('.blog-page-numbers').count(),0);
+ await page.getByRole('button',{name:'Wyczyść filtry',exact:true}).click();
+ assert.equal(await page.locator('.blog-card').count(),6);
+ await page.getByRole('button',{name:'Harmonogram',exact:true}).click();assert.ok(await page.locator('.blog-card').count()>0);
+ await page.getByLabel('Wyszukiwarka',{exact:true}).fill('zzzz-no-match');assert.equal(await page.locator('.blog-card').count(),0);
+ await page.goto(origin+'/pl/materialy/');assert.equal(await page.locator('.resource-card').count(),9);
+ assert.ok(await page.locator('.nav').isVisible());
+ const officePromise=page.waitForEvent('download');await page.locator('#template-evm a[download]').first().click();const office=await officePromise;assert.match(office.suggestedFilename(),/evm\.xlsx$/);
+ await page.goto(origin+'/pl/evm/');await page.getByRole('button',{name:'Oblicz',exact:true}).click();
+ await page.getByLabel('Data pomiaru',{exact:true}).fill('2026-01-15');await page.getByRole('button',{name:'Zapisz punkt w tej sesji',exact:true}).click();
+ await page.getByLabel('Wydano do tej pory (AC)',{exact:false}).fill('60000');await page.getByLabel('Data pomiaru',{exact:true}).fill('2026-01-22');await page.getByRole('button',{name:'Zapisz punkt w tej sesji',exact:true}).click();assert.equal(await page.locator('.evm-insights tbody tr').count(),2);
+ const csvPromise=page.waitForEvent('download');await page.getByRole('button',{name:'Eksportuj CSV',exact:true}).click();const csv=await csvPromise;
+ const csvText=await (await import('node:fs/promises')).readFile(await csv.path(),'utf8');assert.equal(csvText.split('\r\n').length,3);assert.ok(csvText.includes('45000'));assert.ok(csvText.includes('60000'));
+ for(const width of [320,390,768,880]){await page.setViewportSize({width,height:844});for(const locale of ['pl','en'])for(const route of ['materialy','blog','evm']){await page.goto(`${origin}/${locale}/${route}/`);assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),`${locale}/${route} overflow at ${width}`);}}
+ await page.goto(origin+'/pl/kontakt/');await context.grantPermissions(['clipboard-read','clipboard-write']);await page.getByRole('button',{name:'Kopiuj adres e-mail',exact:true}).click();assert.match(await page.getByRole('status').innerText(),/Skopiowano/);assert.equal(await page.evaluate(()=>navigator.clipboard.readText()),'mateusz.florczak.96@gmail.com');
+ console.log('Toolkit journeys passed: filtering, 9 resource cards, XLSX download, EVM CSV/history, clipboard fallback and 24 responsive checks.');
  await page.setViewportSize({width:1440,height:1000});await page.goto(origin+'/en/');assert.match(await page.locator('h1').innerText(),/Practical project management tools/);assert.ok(!(await page.locator('details.mobile-menu').isVisible()));
  console.log('PMBILITY_SCREENSHOT_DESKTOP_BEGIN');console.log((await page.screenshot()).toString('base64'));console.log('PMBILITY_SCREENSHOT_DESKTOP_END');
  assert.deepEqual(errors,[]);assert.deepEqual(analyticsRequests,[]);
  console.log('Browser checks passed: mobile menu, images, EVM, consent and withdrawal, contact validation, English pagination, desktop layout, no preview GA4 and no page errors.');
 }finally{await browser.close();}
+
 
