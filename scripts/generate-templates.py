@@ -1,4 +1,4 @@
-"""Regenerate first-party Office templates. Dev only: openpyxl + python-docx.
+"""Regenerate first-party Excel templates. Dev only: openpyxl.
 Examples are fictional; no client or project data is embedded.
 """
 from pathlib import Path
@@ -11,8 +11,6 @@ from openpyxl.styles import Font, PatternFill, Alignment
 from openpyxl.worksheet.datavalidation import DataValidation
 from openpyxl.formatting.rule import ColorScaleRule
 from openpyxl.workbook.properties import CalcProperties
-from docx import Document
-from docx.shared import Pt
 ROOT=Path(__file__).resolve().parents[1]
 files={}
 GREEN='123F35'; LIGHT='EAF2ED'
@@ -26,7 +24,7 @@ def stable_zip(raw):
     return out.getvalue()
 def save(locale,id,ext,raw):
     name=f'{id}.{ext}';data=stable_zip(raw)
-    files[f'{locale}/{name}']={'base64':base64.b64encode(data).decode(),'filename':f'PMbility-{locale}-{name}','mime':'application/vnd.openxmlformats-officedocument.'+('spreadsheetml.sheet' if ext=='xlsx' else 'wordprocessingml.document')}
+    files[f'{locale}/{name}']={'base64':base64.b64encode(data).decode(),'filename':f'PMbility-{locale}-{name}','mime':'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'}
 def sheet(wb,name,headers,rows,example=False):
     ws=wb.create_sheet(name);ws.append(headers)
     for row in rows:ws.append(row)
@@ -94,19 +92,25 @@ for locale in ['pl','en']:
                 ws.cell(r,6,f'=IF(COUNT(B{r}:E{r})<4,"",IF(OR(B{r}<=0,C{r}<0,C{r}>B{r},D{r}<0,D{r}>100,E{r}<0),"",B{r}*D{r}/100))')
                 ws.cell(r,7,f'=IF(AND(ISNUMBER(F{r}),E{r}>0),F{r}/E{r},"")');ws.cell(r,8,f'=IF(AND(ISNUMBER(F{r}),C{r}>0),F{r}/C{r},"")');ws.cell(r,9,f'=IF(AND(ISNUMBER(G{r}),G{r}>0),B{r}/G{r},"")')
         raw=BytesIO();wb.save(raw);raw.seek(0);save(locale,id,'xlsx',raw)
-    doc=Document();doc.core_properties.author='PMbility · Mateusz Florczak';doc.core_properties.created=doc.core_properties.modified=datetime(2026,1,1)
-    doc.add_heading(txt('Karta rozpoczęcia projektu','Project charter'),0)
-    doc.add_paragraph(txt('Szablon do uzupełnienia. Przykład na końcu jest fikcyjny.','Blank template. The example at the end is fictional.'))
+    wb=Workbook();wb.remove(wb.active);wb.properties.creator='PMbility · Mateusz Florczak';wb.properties.created=wb.properties.modified=datetime(2026,1,1)
+    guide=wb.create_sheet(txt('Instrukcja','Instructions'))
+    for row in [[txt('Karta projektu i checklista rozpoczęcia','Project charter and start checklist')],[txt('1. Uzupełnij arkusz Szablon razem ze sponsorem i zespołem.','1. Complete Template with the sponsor and team.')],[txt('2. Arkusz Przykład zawiera fikcyjne dane demonstracyjne.','2. Example contains fictional demonstration data.')],[txt('3. Sprawdź gotowość na arkuszu Checklista i przypisz właścicieli.','3. Review readiness in Checklist and assign owners.')],[txt('4. Uzgodnij kryteria odbioru, daty i budżet przed zatwierdzeniem projektu.','4. Agree acceptance criteria, dates and budget before approval.')],[txt('5. Zapisz kopię pod własną nazwą. Dane projektu pozostają w Twoim pliku.','5. Save a copy under your own filename. Project data stays in your file.')]]:guide.append(row)
+    guide.column_dimensions['A'].width=110
+    for row in guide:
+        row[0].alignment=Alignment(wrap_text=True,vertical='top');guide.row_dimensions[row[0].row].height=36
+    guide['A1'].font=Font(size=18,bold=True,color=GREEN)
     fields=[('Nazwa projektu','Project name'),('Problem i cel biznesowy','Problem and business goal'),('Miernik sukcesu i wartość docelowa','Success metric and target'),('Sponsor i właściciel biznesowy','Sponsor and business owner'),('Zakres i wyłączenia','Scope and exclusions'),('Rezultaty i kryteria odbioru','Deliverables and acceptance criteria'),('Kamienie milowe i zależności','Milestones and dependencies'),('Budżet bazowy i założenia','Baseline budget and assumptions'),('Role i odpowiedzialność RACI','RACI roles and accountability'),('Najważniejsze ryzyka i reakcje','Main risks and responses'),('Zasady statusów, decyzji i zmian','Status, decision and change rules'),('Akceptacja sponsora / data','Sponsor approval / date')]
-    table=doc.add_table(rows=0,cols=2);table.style='Light Shading Accent 1'
-    for a,b in fields:
-        row=table.add_row().cells;row[0].text=txt(a,b);row[1].text=txt('Do uzupełnienia','To complete')
-    doc.add_heading(txt('Checklista przed startem','Before-start checklist'),1)
-    for line in ['Cel i kryteria odbioru uzgodnione.|Goal and acceptance criteria agreed.','Właściciele, zakres i plan bazowy zatwierdzone.|Owners, scope and baseline approved.','Ryzyka, zależności i zasady zmian zapisane.|Risks, dependencies and change rules recorded.','Pierwszy przegląd postępu zaplanowany.|First progress review scheduled.']:
-        a,b=line.split('|');doc.add_paragraph('☐ '+txt(a,b))
-    doc.add_page_break();doc.add_heading(txt('Przykład fikcyjny — uporządkowanie raportowania statusu','Fictional example — standardize status reporting'),1)
-    doc.add_paragraph(txt('Problem: zespoły raportują różne informacje. Cel: jeden uzgodniony format statusu. Rezultat: szablon i instrukcja, zaakceptowane przez sponsora. Zakres: jeden zespół pilotażowy. Wyłączenie: zakup systemu PMIS. Miernik: kompletność wymaganych pól w czterech kolejnych raportach. Ryzyko: brak właściciela danych. Reakcja: uzgodnić zastępstwo przed pilotażem. Daty, budżet i próg akceptacji należy uzgodnić przed zatwierdzeniem projektu.','Problem: teams report different information. Goal: one agreed status format. Deliverable: a sponsor-approved template and instructions. Scope: one pilot team. Exclusion: purchasing a PMIS. Metric: completeness of required fields in four successive reports. Risk: no data owner. Response: agree a backup before the pilot. Dates, budget and acceptance threshold must be agreed before project approval.'))
-    doc.add_paragraph('PMbility · https://pmbility.com/'+locale+'/materialy/')
-    raw=BytesIO();doc.save(raw);raw.seek(0);save(locale,'start','docx',raw)
+    examples=[('Jednolity raport statusowy — przykład fikcyjny','Standard status report — fictional example'),('Różne formaty informacji. Cel: jeden uzgodniony standard.','Inconsistent information formats. Goal: one agreed standard.'),('Komplet wymaganych pól w czterech kolejnych raportach.','Required fields complete in four consecutive reports.'),('Sponsor i właściciel procesu: do wskazania.','Sponsor and process owner: to be assigned.'),('Jeden zespół pilotażowy. Poza zakresem: zakup systemu PMIS.','One pilot team. Exclusion: purchasing a PMIS.'),('Szablon i instrukcja zaakceptowane przez sponsora.','Template and instructions accepted by the sponsor.'),('Warsztat → pilotaż → przegląd. Daty do uzgodnienia.','Workshop → pilot → review. Dates to be agreed.'),('Budżet i dostępność zespołu do potwierdzenia przed startem.','Budget and team availability to be confirmed before start.'),('PM koordynuje; sponsor akceptuje; zespół przygotowuje raport.','PM coordinates; sponsor approves; team prepares the report.'),('Brak właściciela danych. Działanie: uzgodnić zastępstwo.','No data owner. Action: agree a backup.'),('Cotygodniowy status; zmiany i decyzje zapisywane w rejestrze.','Weekly status; changes and decisions recorded in a log.'),('Do zatwierdzenia po uzgodnieniu dat, budżetu i ról.','To approve after dates, budget and roles are agreed.')]
+    for example in [False,True]:
+        ws=sheet(wb,txt('Przykład','Example') if example else txt('Szablon','Template'),[txt('Element karty','Charter item'),txt('Ustalenia','Agreement')],[[txt(a,b),txt(*examples[i]) if example else None] for i,(a,b) in enumerate(fields)])
+        ws.column_dimensions['A'].width=42;ws.column_dimensions['B'].width=85
+        for row in range(2,14):ws.row_dimensions[row].height=56
+        ws.sheet_properties.pageSetUpPr.fitToPage=True;ws.page_setup.orientation='landscape';ws.page_setup.paperSize=ws.PAPERSIZE_A4;ws.page_setup.fitToWidth=1;ws.page_setup.fitToHeight=1
+    checks=[('Cel i miernik sukcesu uzgodnione','Goal and success metric agreed'),('Sponsor i właściciel biznesowy wskazani','Sponsor and business owner assigned'),('Zakres oraz wyłączenia zapisane','Scope and exclusions recorded'),('Kryteria odbioru ustalone','Acceptance criteria agreed'),('Role RACI omówione','RACI roles agreed'),('Harmonogram bazowy zatwierdzony','Schedule baseline approved'),('Budżet bazowy zatwierdzony','Budget baseline approved'),('Ryzyka, założenia i zależności zapisane','Risks, assumptions and dependencies recorded'),('Zasady komunikacji i zmian uzgodnione','Communication and change rules agreed'),('Pierwszy przegląd postępu zaplanowany','First progress review scheduled')]
+    ws=sheet(wb,txt('Checklista','Checklist'),[txt('Kryterium gotowości','Readiness criterion'),txt('Właściciel','Owner'),txt('Termin','Due'),txt('Status','Status'),txt('Dowód / uwagi','Evidence / notes')],[[txt(a,b),None,None,txt('Do ustalenia','To agree'),None] for a,b in checks])
+    ws.column_dimensions['A'].width=54;ws.column_dimensions['E'].width=50
+    for row in range(2,12):ws.row_dimensions[row].height=36
+    dv=DataValidation(type='list',formula1='"'+txt('Do ustalenia,W toku,Gotowe,Nie dotyczy','To agree,In progress,Done,Not applicable')+'"',allow_blank=True);dv.showErrorMessage=True;ws.add_data_validation(dv);dv.add('D2:D11')
+    raw=BytesIO();wb.save(raw);raw.seek(0);save(locale,'start','xlsx',raw)
 (ROOT/'data/template-files.json').write_text(json.dumps(files,separators=(',',':'))+'\n')
-print(f'Generated {len(files)} Office templates with blank sheets and fictional examples.')
+print(f'Generated {len(files)} Excel templates with blank sheets and fictional examples.')

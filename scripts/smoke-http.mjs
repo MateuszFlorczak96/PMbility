@@ -32,3 +32,6 @@ for(const [name,item]of Object.entries(templates)){
 }
 assert.equal((await get('/templates/pl/missing.xlsx')).status,404);
 console.log('18 Office downloads passed: byte comparison, MIME types, filenames and noindex.');
+
+for(const locale of ['pl','en'])for(const id of ['start','raci','ryzyka','zalozenia','evm']){const response=await get(`/templates/${locale}/${id}.md`);assert.equal(response.status,308);assert.equal(response.headers.get('location'),`/templates/${locale}/${id}.xlsx`);}
+console.log('10 legacy Markdown links redirect to ready-to-use Excel templates.');
