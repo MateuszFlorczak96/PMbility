@@ -3623,3 +3623,17 @@ h1 { letter-spacing:-.045em; line-height:1.04; font-size:clamp(2.5rem,5.5vw,4.7r
 .resources-page .resource-hero { width:min(1120px,calc(100% - 32px)); max-width:1120px; margin:0 auto; }.resource-hero h1{max-width:860px;}.resource-hero .lead{max-width:760px;}
 select:focus-visible { outline:3px solid var(--brand); outline-offset:3px; }
 @media(max-width:880px){.evm-hero .evm-metric-stack{display:none;}}
+/* EVM status applies to the whole metric tile, with text as well as colour. */
+.evm-result-grid .evm-metric-card { align-content:start; }
+.evm-result-grid .evm-metric-card.is-good { background:#edf4f1; border-color:#cddfd5; }
+.evm-result-grid .evm-metric-card.is-alert { background:#faeaea; border-color:#e3b8b8; }
+.evm-result-grid .evm-metric-card.is-reference,.evm-result-grid .evm-metric-card.is-unavailable { background:#f3f4f3; border-color:#dfe3df; }
+.evm-result-grid .metric-status { font-size:.75rem; color:#285646; }
+.evm-result-grid .is-alert .metric-status { color:#8d2929; }
+.evm-result-grid .is-reference .metric-status,.evm-result-grid .is-unavailable .metric-status { color:#59635f; }
+.evm-result-grid .metric-cause,.evm-result-grid .metric-recovery { margin:4px 0 0; font-size:.82rem; line-height:1.55; overflow-wrap:anywhere; }
+.evm-result-grid .metric-recovery { padding-top:10px; border-top:1px solid #e3b8b8; }
+.evm-status-legend { font-size:.82rem; line-height:1.6; color:var(--muted); }
+.tool-guide-link { white-space:normal; }
+.sr-only { position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0; }
+.tool-method-guide { max-width:860px; line-height:1.75; }.tool-method-guide h1{font-size:clamp(2rem,4vw,3.8rem);}.tool-method-guide>.button{margin:20px 0;}.guide-contents{padding:24px;margin:32px 0;border:1px solid var(--line);border-radius:16px;background:var(--soft);}.guide-contents h2{font-size:1.2rem;}.guide-section{margin:40px 0;scroll-margin-top:100px;}.guide-section h2{font-size:clamp(1.5rem,3vw,2rem);}
