@@ -93,6 +93,26 @@ try{
  console.log('Toolkit journeys passed: filtering, 9 resource cards, XLSX download, EVM CSV/history, clipboard fallback and 24 responsive checks.');
  await page.setViewportSize({width:1440,height:1000});await page.goto(origin+'/en/');assert.match(await page.locator('h1').innerText(),/Practical project management tools/);assert.ok(!(await page.locator('details.mobile-menu').isVisible()));
  console.log('PMBILITY_SCREENSHOT_DESKTOP_BEGIN');console.log((await page.screenshot()).toString('base64'));console.log('PMBILITY_SCREENSHOT_DESKTOP_END');
+ // Mathematical layout: native fractions, one horizontal equation and local overflow only.
+ const guideData=JSON.parse(await (await import('node:fs/promises')).readFile(new URL('../data/tool-guides.json',import.meta.url),'utf8'));
+ const formulaRoutes=['kanal-komunikacji','pert','evm','cpm'];
+ const allRoutes=JSON.parse(await (await import('node:fs/promises')).readFile(new URL('../data/routes.json',import.meta.url),'utf8'));
+ const formulaArticles=['/pl/earned-value-management-czym-jest-i-jak-pomaga-w-zarzadzaniu-projektami','/pl/formula-pert-jak-precyzyjnie-szacowac-czas-trwania-zadan-w-projekcie','/pl/metryki-finansowe-kluczowe-wskazniki-oceny-kondycji-firmy','/pl/wskaznik-bcr-benefit-cost-ratio','/pl/prawo-littlea-zwiazek-miedzy-czasem-wip-i-przepustowoscia','/pl/metoda-pareto-zasada-8020-w-zarzadzaniu-projektami-pmi'];
+ for(const width of [320,390,768,1440]){await page.setViewportSize({width,height:1000});for(const locale of ['pl','en']){
+  const articlePaths=formulaArticles.map(path=>{const route=allRoutes.find(route=>route.path===path);assert.ok(route,'Missing formula article: '+path);return locale==='pl'?route.path:route.alternate;});
+  const routes=[...formulaRoutes,locale==='pl'?'metryki-finansowe':'financial-metrics',...articlePaths.map(path=>path.replace('/'+locale+'/','')),guideData.communication[locale].href.replace('/'+locale+'/',''),guideData.cpm[locale].href.replace('/'+locale+'/','')];
+  for(const route of routes){
+   await page.goto(`${origin}/${locale}/${route}/`);
+   const layout=await page.evaluate(()=>({overflow:document.documentElement.scrollWidth>innerWidth,formulas:[...document.querySelectorAll('.math-display')].map(wrapper=>({label:wrapper.dataset.mathValue,whiteSpace:getComputedStyle(wrapper).whiteSpace,math:!!wrapper.querySelector('math'),rect:wrapper.getBoundingClientRect().toJSON(),fractions:[...wrapper.querySelectorAll('mfrac')].map(fraction=>{const [n,d]=fraction.children;return {n:n.getBoundingClientRect().toJSON(),d:d.getBoundingClientRect().toJSON()};})}))}));
+   const label=`${locale}/${route} at ${width}px`;assert.equal(layout.overflow,false,label+' body overflow');assert.ok(layout.formulas.length,label+' missing formulas');
+   for(const formula of layout.formulas){assert.ok(formula.math,label);assert.equal(formula.whiteSpace,'nowrap',label);assert.ok(formula.rect.left>=-1&&formula.rect.right<=width+1,label+' formula outside viewport');for(const fraction of formula.fractions){assert.ok(fraction.n.top<fraction.d.top,label+' numerator must be above denominator');assert.ok(fraction.n.bottom<=fraction.d.top+1,label+' fraction parts must not overlap');}}
+   if(route==='kanal-komunikacji'){
+    const formula=page.locator('[data-math-value="L = n × (n - 1) / 2"]');assert.equal(await formula.locator('mfrac').count(),1);assert.match(await formula.locator('mfrac > :first-child').innerText(),/n.*n.*1/s);assert.equal(await formula.locator('mfrac > :last-child').innerText(),'2');
+    if(locale==='pl'&&width===390){await formula.scrollIntoViewIfNeeded();console.log('PMBILITY_SCREENSHOT_FORMULA_BEGIN');console.log((await page.screenshot()).toString('base64'));console.log('PMBILITY_SCREENSHOT_FORMULA_END');}
+   }
+  }
+ }}
+ console.log('Formula checks passed: 104 responsive PL/EN journeys, native fraction geometry, no page overflow and communication equation structure.');
  assert.deepEqual(errors,[]);assert.deepEqual(analyticsRequests,[]);
  console.log('Browser checks passed: mobile menu, images, EVM, consent and withdrawal, contact validation, English pagination, desktop layout, no preview GA4 and no page errors.');
 }finally{await browser.close();}
