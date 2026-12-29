@@ -3581,7 +3581,7 @@ select:focus-visible { outline:3px solid var(--brand); outline-offset:3px; }
 .tool-method-guide { max-width:860px; line-height:1.75; }.tool-method-guide h1{font-size:clamp(2rem,4vw,3.8rem);}.tool-method-guide>.button{margin:20px 0;}.guide-contents{padding:24px;margin:32px 0;border:1px solid var(--line);border-radius:16px;background:var(--soft);}.guide-contents h2{font-size:1.2rem;}.guide-section{margin:40px 0;scroll-margin-top:100px;}.guide-section h2{font-size:clamp(1.5rem,3vw,2rem);}
 /* Native MathML keeps each equation on one mathematical baseline. */
 .math-display,.formula-card .math-display,.inline-formula-list .math-display {
- display:block;width:max-content;max-width:100%;min-width:0;overflow-x:auto;overflow-y:hidden;
+ display:block;width:100%;max-width:100%;min-width:0;overflow-x:auto;overflow-y:hidden;
  padding:12px 14px;border:1px solid #d3e2da;border-radius:8px;background:var(--soft);
  color:var(--brand-dark);font:inherit;font-weight:400;line-height:normal;white-space:nowrap;overflow-wrap:normal;
 }
