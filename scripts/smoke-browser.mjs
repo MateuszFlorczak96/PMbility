@@ -69,7 +69,7 @@ try{
  await page.getByLabel('Wyszukiwarka',{exact:true}).fill('zzzz-no-match');assert.equal(await page.locator('.blog-card').count(),0);
  await page.goto(origin+'/pl/materialy/');assert.equal(await page.locator('.resource-card').count(),9);
  assert.ok(await page.locator('.nav').isVisible());
- await page.setViewportSize({width:1440,height:1000});console.log('PMBILITY_SCREENSHOT_TOOLKIT_BEGIN');console.log((await page.screenshot({fullPage:true})).toString('base64'));console.log('PMBILITY_SCREENSHOT_TOOLKIT_END');await page.setViewportSize({width:390,height:844});
+ await page.setViewportSize({width:1440,height:1000});const alignment=await page.evaluate(()=>({hero:document.querySelector('.resource-hero').getBoundingClientRect().left,grid:document.querySelector('.resource-grid').getBoundingClientRect().left}));assert.ok(alignment.hero>0&&Math.abs(alignment.hero-alignment.grid)<2,'Resource heading must align with the content grid');console.log('PMBILITY_SCREENSHOT_TOOLKIT_BEGIN');console.log((await page.screenshot({fullPage:true})).toString('base64'));console.log('PMBILITY_SCREENSHOT_TOOLKIT_END');await page.setViewportSize({width:390,height:844});
  const officePromise=page.waitForEvent('download');await page.locator('#template-evm a[download]').first().click();const office=await officePromise;assert.match(office.suggestedFilename(),/evm\.xlsx$/);
  await page.goto(origin+'/pl/evm/');await page.getByRole('button',{name:'Oblicz',exact:true}).click();
  await page.getByLabel('Data pomiaru',{exact:true}).fill('2026-01-15');await page.getByRole('button',{name:'Zapisz punkt w tej sesji',exact:true}).click();
