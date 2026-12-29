@@ -3620,3 +3620,6 @@ h1 { letter-spacing:-.045em; line-height:1.04; font-size:clamp(2.5rem,5.5vw,4.7r
 @media(max-width:600px){.resource-grid{grid-template-columns:minmax(0,1fr);}.starter-kit{padding:24px;gap:12px;}.resource-card-body p{min-height:0;}.resource-card-body .button{width:100%;}.topic-filters{gap:8px;}.filter-chip{padding:9px 12px;}.table-scroll th,.table-scroll td{padding:10px 8px;}.evm-insights .evm-actions>button{width:100%;}.evm-insights input{width:100%;}}
 .desktop-links a:last-child { background:transparent; color:inherit; }.desktop-links a:first-child { background:var(--brand-dark); color:#fff; }
 @media (min-width:881px) and (max-width:1100px){.nav-inner .desktop-links{gap:4px;}.desktop-links a{padding:9px 6px;font-size:.79rem;}}
+.resources-page .resource-hero { width:min(1120px,calc(100% - 32px)); max-width:1120px; margin:0 auto; }.resource-hero h1{max-width:860px;}.resource-hero .lead{max-width:760px;}
+select:focus-visible { outline:3px solid var(--brand); outline-offset:3px; }
+@media(max-width:880px){.evm-hero .evm-metric-stack{display:none;}}
