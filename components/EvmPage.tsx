@@ -81,7 +81,7 @@ const copy: Record<Locale, EvmCopy> = {
     fields: {
       budget: { label: "Budżet (BAC)", helper: "Całkowity budżet projektu.", suffix: "zł" },
       planned: { label: "Wartość planowana (PV)", helper: "Wartość pracy zaplanowanej do dnia pomiaru według planu bazowego, nie procent czasu.", suffix: "zł" },
-      completed: { label: "Ukończono", helper: "Postęp ważony budżetem pakietów prac: suma wartości wypracowanej / BAC × 100. Nie procent wykonanych zadań ani upływu czasu.", suffix: "%" },
+      completed: { label: "Ukończono", helper: "Postęp ważony budżetem pakietów prac, zgodnie ze wzorem poniżej. Nie procent wykonanych zadań ani upływu czasu.", suffix: "%" },
       spent: { label: "Wydano do tej pory (AC)", helper: "Rzeczywisty koszt poniesiony do teraz.", suffix: "zł" }
     },
     calculate: "Oblicz",
@@ -137,7 +137,7 @@ const copy: Record<Locale, EvmCopy> = {
     fields: {
       budget: { label: "Budget (BAC)", helper: "Total project budget.", suffix: "PLN" },
       planned: { label: "Planned value (PV)", helper: "Budgeted value of work scheduled by the measurement date, from your baseline.", suffix: "PLN" },
-      completed: { label: "Completed", helper: "Budget-weighted completion: earned value / BAC × 100. Not task count or elapsed time.", suffix: "%" },
+      completed: { label: "Completed", helper: "Budget-weighted completion, using the formula below. Not task count or elapsed time.", suffix: "%" },
       spent: { label: "Actual Cost to date (AC)", helper: "Actual cost incurred so far.", suffix: "PLN" }
     },
     calculate: "Calculate",
@@ -325,6 +325,7 @@ export function EvmPage({ locale }: { locale: Locale }) {
                 <strong>{t.fields[key].suffix}</strong>
               </div>
               <small>{t.fields[key].helper}</small>
+              {key === "completed" && <MathFormula value={locale === "pl" ? "Postęp (%) = EV / BAC × 100%" : "Completion (%) = EV / BAC × 100%"}/>}
             </label>
           ))}
           <div className="evm-actions">
