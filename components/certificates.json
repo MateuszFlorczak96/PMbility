@@ -5,13 +5,13 @@
     "issuer": "Project Management Institute",
     "issued": "2025-04",
     "group": "projects",
-    "src": "/images/about/pmp.webp",
-    "width": 145,
-    "height": 145,
+    "src": "/images/about/badge-pmp.png",
+    "width": 340,
+    "height": 340,
     "art": "badge",
-    "url": "https://www.credly.com/badges/61d7ea79-06a3-416d-981c-8b574ca370fa/public_url",
+    "url": "https://www.credly.com/badges/1f323c1f-7448-453a-8b91-49bfb4c81a35/public_url",
     "credentialId": "4076276",
-    "expires": "2028-04"
+    "expires": "2031-04"
   },
   {
     "id": "agilepm",
@@ -19,9 +19,9 @@
     "issuer": "APMG International",
     "issued": "2022-06",
     "group": "projects",
-    "src": "/images/about/agilepm-foundation.webp",
-    "width": 145,
-    "height": 145,
+    "src": "/images/about/badge-agilepm.png",
+    "width": 600,
+    "height": 600,
     "art": "badge",
     "url": "https://www.credly.com/badges/6512bfca-c89d-47f5-8d89-8210fbf1a7e9?source=linked_in_profile"
   },
@@ -44,10 +44,10 @@
     "issuer": "Project Management Institute",
     "issued": "2023-01",
     "group": "projects",
-    "src": "/images/cert-pmi.jpg",
-    "width": 100,
-    "height": 100,
-    "art": "issuer",
+    "src": "/images/about/badge-predictive.png",
+    "width": 340,
+    "height": 340,
+    "art": "badge",
     "url": "https://www.credly.com/badges/41482c64-ec5f-43b1-bb74-119016426315/public_url"
   },
   {
@@ -56,24 +56,36 @@
     "issuer": "Project Management Institute",
     "issued": "2023-01",
     "group": "projects",
-    "src": "/images/cert-pmi.jpg",
-    "width": 100,
-    "height": 100,
-    "art": "issuer",
+    "src": "/images/about/badge-agile-course.png",
+    "width": 340,
+    "height": 340,
+    "art": "badge",
     "url": "https://www.credly.com/badges/6f53648e-da49-41ac-82dc-84bb71335364/public_url"
   },
   {
-    "id": "business-for-all",
-    "title": "Santander Open Academy | Business for All 2024",
-    "issuer": "Harvard Business Impact Education",
-    "issued": "2024-11",
+    "id": "generative-ai",
+    "title": "Generative AI Overview for Project Managers",
+    "issuer": "Project Management Institute",
+    "issued": "2023-09",
     "group": "projects",
-    "src": "/images/cert-harvard.jpg",
+    "src": "/images/about/badge-generative-ai.png",
+    "width": 340,
+    "height": 340,
+    "art": "badge",
+    "url": "https://www.credly.com/badges/f5685e0f-e3b7-4ab0-930b-30459934dca3"
+  },
+  {
+    "id": "azure-ai",
+    "title": "Microsoft Certified: Azure AI Fundamentals",
+    "issuer": "Microsoft",
+    "issued": "2024-06",
+    "group": "ai",
+    "src": "/images/cert-microsoft.jpg",
     "width": 100,
     "height": 100,
     "art": "issuer",
-    "url": "https://certificate.hbsp.harvard.edu/verify/bb3c896719515",
-    "credentialId": "bb3c896719515"
+    "url": "https://learn.microsoft.com/api/credentials/share/pl-pl/MateuszFlorczak-9517/CC5BDFD3DFFCEB20?sharingId",
+    "credentialId": "CC5BDFD3DFFCEB20"
   },
   {
     "id": "aideas",
@@ -129,29 +141,17 @@
     "titleEn": "Santander Artificial Intelligence (AI) for everyone 2025"
   },
   {
-    "id": "azure-ai",
-    "title": "Microsoft Certified: Azure AI Fundamentals",
-    "issuer": "Microsoft",
-    "issued": "2024-06",
+    "id": "business-for-all",
+    "title": "Santander Open Academy | Business for All 2024",
+    "issuer": "Harvard Business Impact Education",
+    "issued": "2024-11",
     "group": "ai",
-    "src": "/images/cert-microsoft.jpg",
+    "src": "/images/cert-harvard.jpg",
     "width": 100,
     "height": 100,
     "art": "issuer",
-    "url": "https://learn.microsoft.com/api/credentials/share/pl-pl/MateuszFlorczak-9517/CC5BDFD3DFFCEB20?sharingId",
-    "credentialId": "CC5BDFD3DFFCEB20"
-  },
-  {
-    "id": "generative-ai",
-    "title": "Generative AI Overview for Project Managers",
-    "issuer": "Project Management Institute",
-    "issued": "2023-09",
-    "group": "ai",
-    "src": "/images/cert-pmi-generative-ai.jpg",
-    "width": 160,
-    "height": 83,
-    "art": "badge",
-    "url": "https://www.credly.com/badges/f5685e0f-e3b7-4ab0-930b-30459934dca3"
+    "url": "https://certificate.hbsp.harvard.edu/verify/bb3c896719515",
+    "credentialId": "bb3c896719515"
   },
   {
     "id": "dynamics-crm",
@@ -182,19 +182,6 @@
     "titleEn": "MA TRIZ Level 1 certification"
   },
   {
-    "id": "altium",
-    "title": "Certyfikat szkolenia z zakresu projektowania obwodów drukowanych - Altium Designer",
-    "issuer": "Politechnika Łódzka",
-    "issued": "2017-04",
-    "group": "technology",
-    "src": "/images/cert-lodz-university.jpg",
-    "width": 100,
-    "height": 100,
-    "art": "issuer",
-    "credentialId": "2017/B1/06",
-    "titleEn": "PCB design with Altium Designer — training certificate"
-  },
-  {
     "id": "siemens",
     "title": "Programowanie sterowników S7-1200 w środowisku TIA Portal",
     "issuer": "Siemens",
@@ -206,5 +193,18 @@
     "art": "issuer",
     "credentialId": "TIA-MICRO1-WR/18/096",
     "titleEn": "Programming S7-1200 controllers in TIA Portal"
+  },
+  {
+    "id": "altium",
+    "title": "Certyfikat szkolenia z zakresu projektowania obwodów drukowanych - Altium Designer",
+    "issuer": "Politechnika Łódzka",
+    "issued": "2017-04",
+    "group": "technology",
+    "src": "/images/cert-lodz-university.jpg",
+    "width": 100,
+    "height": 100,
+    "art": "issuer",
+    "credentialId": "2017/B1/06",
+    "titleEn": "PCB design with Altium Designer — training certificate"
   }
 ]

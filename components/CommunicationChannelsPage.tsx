@@ -1,4 +1,5 @@
 "use client";
+import { CalculatorGuideLink } from "./CalculatorGuideLink";
 import { SiteNavigation } from "./SiteNavigation";
 
 import { trackEvent } from "@/lib/analytics";
@@ -167,13 +168,14 @@ export function CommunicationChannelsPage({ locale }: { locale: Locale }) {
             <a className="button secondary" href={`/${locale}/kalkulatory`}>
               {t.secondaryCta}
             </a>
+          <CalculatorGuideLink tool="communication" locale={locale} />
           </div>
         </div>
-        <div className="evm-metric-stack" aria-label={t.resultsTitle}>
-          {["n", "n - 1", "÷ 2", "L"].map((metric) => (
-            <span key={metric}>{metric}</span>
-          ))}
-        </div>
+        <aside className="communication-formula" aria-label={t.formulaTitle}>
+          <p className="eyebrow">{t.formulaTitle}</p>
+          <MathFormula value="L = n × (n - 1) / 2" />
+          <p>{locale === "pl" ? "n — liczba osób w zespole; L — liczba potencjalnych kanałów komunikacji." : "n — people in the team; L — potential communication channels."}</p>
+        </aside>
       </section>
 
       <section className="section evm-layout" id="calculator">
@@ -279,3 +281,4 @@ export function CommunicationChannelsPage({ locale }: { locale: Locale }) {
     </main>
   );
 }
+

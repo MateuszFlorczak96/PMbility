@@ -1,4 +1,5 @@
 "use client";
+import { CalculatorGuideLink } from "./CalculatorGuideLink";
 import { SiteNavigation } from "./SiteNavigation";
 
 
@@ -267,6 +268,7 @@ export function RaciPage({ locale }: { locale: Locale }) {
             <a className="button secondary" href={`/${locale}/kalkulatory`}>
               {t.secondaryCta}
             </a>
+          <CalculatorGuideLink tool="raci" locale={locale} />
           </div>
         </div>
         <div className="evm-metric-stack" aria-label={t.legendTitle}>
@@ -395,3 +397,4 @@ export function RaciPage({ locale }: { locale: Locale }) {
     </main>
   );
 }
+

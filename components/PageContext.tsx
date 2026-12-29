@@ -1,3 +1,4 @@
+import { ArticlePractice } from "./ArticlePractice";
 import routes from "@/data/routes.json";
 import posts from "@/data/blog-posts.json";
 import { AUTHOR,SITE_URL,jsonLd } from "@/lib/site";
@@ -11,6 +12,7 @@ export function PageContext({path,title,description,children}:{path:string;title
  if(route?.kind==='profile')graph.push({"@type":"ProfilePage",url,mainEntity:AUTHOR});
  const references=/earned-value|\/evm$/.test(path)?[{name:'PMI: Earned value management systems',url:'https://www.pmi.org/learning/library/earned-value-management-systems-analysis-8026'}]:/ishikaw/.test(path)?[{name:'ASQ: Fishbone diagram',url:'https://asq.org/quality-resources/fishbone'}]:/pareto/.test(path)?[{name:'ASQ: Seven basic quality tools',url:'https://asq.org/quality-resources/seven-basic-quality-tools'}]:/5s-/.test(path)?[{name:'Lean Enterprise Institute: 5S',url:'https://www.lean.org/lexicon-terms/five-s/'}]:[];
  return <div id="page-content" tabIndex={-1}><script type="application/ld+json" dangerouslySetInnerHTML={{__html:jsonLd({"@context":"https://schema.org","@graph":graph})}} />{children}
+ {route?.kind==='article'&&<ArticlePractice path={path} locale={locale} />}
  {references.length>0&&<aside className="article-support section"><h2>{pl?'Materiały organizacji branżowych':'Further reading from professional organizations'}</h2><ul>{references.map(r=><li key={r.url}><a href={r.url}>{r.name}</a></li>)}</ul></aside>}
  {route?.kind==='article'&&<aside className="article-support section">
   <p>{pl?'Autor: ':'Author: '}<a rel="author" href={`/${locale}/o-mnie/`}>Mateusz Florczak</a> · PMP</p>
@@ -21,3 +23,4 @@ export function PageContext({path,title,description,children}:{path:string;title
  </aside>}
  </div>;
 }
+

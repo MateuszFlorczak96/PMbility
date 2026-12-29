@@ -1,4 +1,5 @@
 "use client";
+import { CalculatorGuideLink } from "./CalculatorGuideLink";
 import { SiteNavigation } from "./SiteNavigation";
 
 import { trackEvent } from "@/lib/analytics";
@@ -279,6 +280,7 @@ export function ParetoPage({ locale }: { locale: Locale }) {
             <a className="button secondary" href={`/${locale}/kalkulatory`}>
               {t.secondaryCta}
             </a>
+          <CalculatorGuideLink tool="pareto" locale={locale} />
           </div>
         </div>
         <div className="pareto-hero-card" aria-label={t.chartTitle}>
@@ -458,3 +460,4 @@ export function ParetoPage({ locale }: { locale: Locale }) {
     </main>
   );
 }
+

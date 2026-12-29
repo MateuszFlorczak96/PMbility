@@ -423,6 +423,22 @@
       "href": "/pl/model-tuckmana-etapy-rozwoju-zespolu",
       "category": "Team management",
       "readMore": "Czytaj więcej"
+    },
+    {
+      "title": "Metoda CPM — jak wyznaczyć ścieżkę krytyczną projektu?",
+      "excerpt": "Policz najwcześniejsze i najpóźniejsze terminy, zapas całkowity i ścieżkę krytyczną na prostym przykładzie CPM.",
+      "href": "/pl/metoda-cpm-sciezka-krytyczna-w-projekcie",
+      "category": "CPM",
+      "visualLabel": "CPM",
+      "readMore": "Czytaj więcej"
+    },
+    {
+      "title": "Kanały komunikacji w projekcie — wzór i przykład",
+      "excerpt": "Oblicz n × (n − 1) / 2 potencjalnych kanałów komunikacji i wykorzystaj wynik do planowania komunikacji zespołu.",
+      "href": "/pl/kanaly-komunikacji-w-projekcie-wzor-i-przyklad",
+      "category": "Komunikacja zespołu",
+      "visualLabel": "n(n−1)/2",
+      "readMore": "Czytaj więcej"
     }
   ],
   "en": [
@@ -848,6 +864,22 @@
       "image": "/images/blog/tuckman.webp",
       "href": "/en/model-tuckmana-etapy-rozwoju-zespolu",
       "category": "Team management",
+      "readMore": "Read more"
+    },
+    {
+      "title": "CPM — how to find a project’s critical path",
+      "excerpt": "Calculate early and late dates, total float and the critical path using a worked CPM example.",
+      "href": "/en/cpm-critical-path-method-in-projects",
+      "category": "CPM",
+      "visualLabel": "CPM",
+      "readMore": "Read more"
+    },
+    {
+      "title": "Project communication channels — formula and example",
+      "excerpt": "Calculate n × (n − 1) / 2 potential communication channels and use the result to plan team communication.",
+      "href": "/en/project-communication-channels-formula-and-example",
+      "category": "Team communication",
+      "visualLabel": "n(n−1)/2",
       "readMore": "Read more"
     }
   ]

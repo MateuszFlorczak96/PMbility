@@ -1,4 +1,7 @@
 "use client";
+import { CalculatorGuideLink } from "./CalculatorGuideLink";
+import { diagnoseEvm, type MetricKey } from "@/lib/evm-diagnostics";
+import { EvmInsights } from "./EvmInsights";
 import { SiteNavigation } from "./SiteNavigation";
 
 
@@ -78,7 +81,7 @@ const copy: Record<Locale, EvmCopy> = {
     fields: {
       budget: { label: "Budżet (BAC)", helper: "Całkowity budżet projektu.", suffix: "zł" },
       planned: { label: "Wartość planowana (PV)", helper: "Wartość pracy zaplanowanej do dnia pomiaru według planu bazowego, nie procent czasu.", suffix: "zł" },
-      completed: { label: "Ukończono", helper: "Procent faktycznie wykonanej pracy.", suffix: "%" },
+      completed: { label: "Ukończono", helper: "Postęp ważony budżetem pakietów prac, zgodnie ze wzorem poniżej. Nie procent wykonanych zadań ani upływu czasu.", suffix: "%" },
       spent: { label: "Wydano do tej pory (AC)", helper: "Rzeczywisty koszt poniesiony do teraz.", suffix: "zł" }
     },
     calculate: "Oblicz",
@@ -134,7 +137,7 @@ const copy: Record<Locale, EvmCopy> = {
     fields: {
       budget: { label: "Budget (BAC)", helper: "Total project budget.", suffix: "PLN" },
       planned: { label: "Planned value (PV)", helper: "Budgeted value of work scheduled by the measurement date, from your baseline.", suffix: "PLN" },
-      completed: { label: "Completed", helper: "Percentage of actual work completed.", suffix: "%" },
+      completed: { label: "Completed", helper: "Budget-weighted completion, using the formula below. Not task count or elapsed time.", suffix: "%" },
       spent: { label: "Actual Cost to date (AC)", helper: "Actual cost incurred so far.", suffix: "PLN" }
     },
     calculate: "Calculate",
@@ -286,6 +289,7 @@ export function EvmPage({ locale }: { locale: Locale }) {
             <a className="button secondary" href={`/${locale}/kalkulatory`}>
               {t.secondaryCta}
             </a>
+          <CalculatorGuideLink tool="evm" locale={locale} />
           </div>
         </div>
         <div className="evm-metric-stack" aria-label={t.resultsTitle}>
@@ -321,6 +325,7 @@ export function EvmPage({ locale }: { locale: Locale }) {
                 <strong>{t.fields[key].suffix}</strong>
               </div>
               <small>{t.fields[key].helper}</small>
+              {key === "completed" && <MathFormula value={locale === "pl" ? "Postęp (%) = EV / BAC × 100%" : "Completion (%) = EV / BAC × 100%"}/>}
             </label>
           ))}
           <div className="evm-actions">
@@ -339,7 +344,7 @@ export function EvmPage({ locale }: { locale: Locale }) {
         </form>
 
         <aside className="evm-results" aria-live="polite">
-          <h2>{t.resultsTitle}</h2>
+          <h2>{t.resultsTitle}</h2><p className="evm-status-legend">{locale==='pl'?'Zielony: wskaźnik spełnia próg. Czerwony: niekorzystne odchylenie. Szary: dane bazowe lub brak podstaw do oceny. Progi dotyczą bieżącego pomiaru — nie zmieniaj historycznych kosztów ani planu bazowego dla koloru. Zmiana planu wymaga formalnej decyzji i nie usuwa wcześniejszego odchylenia.':'Green: indicator meets its threshold. Red: adverse variance. Grey: base data or cannot assess. Thresholds apply to this measurement. Do not change historical costs or the baseline to change the colour. Rebaselining requires a formal decision and does not erase earlier variance.'}</p>
           {touched && errors.length > 0 ? (
             <div className="evm-alert-list">
               {errors.map((error) => (
@@ -354,19 +359,22 @@ export function EvmPage({ locale }: { locale: Locale }) {
                 <section className="evm-result-group" key={group.title}>
                   <h3>{group.title}</h3>
                   <div className="evm-result-grid">
-                    {group.items.map((item) => (
-                      <div className={item.alert ? "is-alert" : ""} key={item.label}>
-                        <span>{item.label}</span>
-                        <strong>
-                          {item.value} {item.suffix ?? ""}
-                        </strong>
-                      </div>
-                    ))}
+                    {group.items.map((item) => {
+                      const diagnostic=diagnoseEvm(item.label as MetricKey,results,locale);
+                      return <div className={`evm-metric-card ${diagnostic.status==='bad'?'is-alert':diagnostic.status==='unavailable'?'is-unavailable':diagnostic.status==='reference'?'is-reference':'is-good'}`} data-metric={item.label} data-status={diagnostic.status} key={item.label}>
+                        <span>{item.label}</span><strong>{item.value} {item.suffix ?? ""}</strong>
+                        <span className="metric-status">{diagnostic.label}</span>
+                        {evmFormulaValues.find(value=>value.startsWith(item.label+" =")) && !["PV","EV"].includes(item.label) && <MathFormula value={evmFormulaValues.find(value=>value.startsWith(item.label+" ="))!}/>}
+                        {diagnostic.status!=='reference'&&<p className="metric-cause">{diagnostic.cause}</p>}
+                        {diagnostic.recovery&&<p className="metric-recovery"><b>{locale==='pl'?'Warunek poprawy: ':'Recovery condition: '}</b>{diagnostic.recovery}</p>}
+                      </div>;
+                    })}
                   </div>
                 </section>
               ))}
             </div>
           ) : null}
+          {touched && results ? <EvmInsights result={results} locale={locale} /> : null}
         </aside>
       </section>
 
@@ -408,3 +416,4 @@ export function EvmPage({ locale }: { locale: Locale }) {
     </main>
   );
 }
+

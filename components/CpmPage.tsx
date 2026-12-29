@@ -1,4 +1,6 @@
 "use client";
+import { MathFormula } from "./MathFormula";
+import { CalculatorGuideLink } from "./CalculatorGuideLink";
 import { SiteNavigation } from "./SiteNavigation";
 
 import { trackEvent } from "@/lib/analytics";
@@ -95,7 +97,7 @@ const copy: Record<Locale, CpmCopy> = {
     secondaryCta: "Wróć do kalkulatorów",
     toolTitle: "CPM - kalkulator i diagram AON",
     instruction:
-      "Nazwy zadań powinny być unikalne, np. A, B, C. Poprzedników podawaj po przecinku. Obliczenia są 1-based: ES startu = 1, EF = ES + czas - 1.",
+      "Nazwy zadań powinny być unikalne, np. A, B, C. Poprzedników podawaj po przecinku. Dni liczymy od 1. Zadanie początkowe zaczyna się w dniu 1.",
     addTask: "+ Dodaj zadanie",
     calculate: "Oblicz CPM",
     insertBelow: "Wstaw poniżej",
@@ -157,7 +159,7 @@ const copy: Record<Locale, CpmCopy> = {
     secondaryCta: "Back to calculators",
     toolTitle: "CPM - calculator and AON diagram",
     instruction:
-      "Task names should be unique, such as A, B, C. Enter predecessors separated by commas. Calculations are 1-based: start ES = 1, EF = ES + duration - 1.",
+      "Task names should be unique, such as A, B, C. Enter predecessors separated by commas. Days are numbered from 1. Initial activities start on day 1.",
     addTask: "+ Add task",
     calculate: "Calculate CPM",
     insertBelow: "Insert below",
@@ -445,6 +447,7 @@ export function CpmPage({ locale }: { locale: Locale }) {
             <a className="button secondary" href={`/${locale}/kalkulatory`}>
               {t.secondaryCta}
             </a>
+          <CalculatorGuideLink tool="cpm" locale={locale} />
           </div>
         </div>
         <div className="cpm-hero-card" aria-label={t.criticalPath}>
@@ -457,7 +460,7 @@ export function CpmPage({ locale }: { locale: Locale }) {
       <section className="section cpm-tool" id="cpm-tool">
         <div className="section-header">
           <h2>{t.toolTitle}</h2>
-          <p>{t.instruction}</p>
+          <p>{t.instruction}</p><MathFormula value={locale === "pl" ? "EF = ES + czas - 1" : "EF = ES + duration - 1"}/>
         </div>
         <div className="cpm-actions">
           <button type="button" onClick={() => addTask()}>
@@ -605,3 +608,4 @@ export function CpmPage({ locale }: { locale: Locale }) {
     </main>
   );
 }
+

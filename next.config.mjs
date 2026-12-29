@@ -1,5 +1,6 @@
 import fs from "node:fs";
 const migrationRedirects=JSON.parse(fs.readFileSync(new URL("./data/redirects.json",import.meta.url),"utf8")).map(r=>({...r,source:encodeURI(r.source).replace(/[(){}\[\]+?:*]/g,"\\$&")}));
+const legacyTemplateRedirects=['pl','en'].flatMap(locale=>['start','raci','ryzyka','zalozenia','evm'].map(id=>({source:`/templates/${locale}/${id}.md`,destination:`/templates/${locale}/${id}.xlsx`,permanent:true})));
 const wwwHost = [{ type: "host", value: "www\\.pmbility\\.com" }];
 export default {
   trailingSlash: true,
@@ -10,6 +11,7 @@ export default {
       { source: "/", has: wwwHost, destination: "https://pmbility.com/", permanent: true },
       { source: "/:path(.*\\..*)", has: wwwHost, destination: "https://pmbility.com/:path", permanent: true },
       { source: "/:path*", has: wwwHost, destination: "https://pmbility.com/:path*/", permanent: true },
+      ...legacyTemplateRedirects,
       ...migrationRedirects
     ];
   },
@@ -21,3 +23,4 @@ export default {
     ] }];
   }
 };
+

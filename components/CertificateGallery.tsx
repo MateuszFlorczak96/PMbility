@@ -6,14 +6,14 @@ const copy = {
   pl: {
     title: "Certyfikaty i szkolenia",
     intro: "Zarządzanie projektami, sztuczna inteligencja i technologie — kompetencje, które łączę w codziennej pracy.",
-    groups: { projects: "Projekty i biznes", ai: "AI i transformacja cyfrowa", technology: "Technologie i rozwiązywanie problemów" },
+    groups: { projects: "Zarządzanie projektami", ai: "AI i biznes", technology: "Technologie i rozwiązywanie problemów" },
     issued: "Wydano", expires: "Ważny do", id: "Identyfikator", credential: "Pokaż poświadczenie", profile: "Zobacz na LinkedIn",
     source: "Pełna lista na LinkedIn", artwork: { issuer: "Logo wystawcy", badge: "Odznaka", certificate: "Podgląd certyfikatu" }
   },
   en: {
     title: "Certifications and training",
     intro: "Project management, artificial intelligence and technology — skills I bring together in my daily work.",
-    groups: { projects: "Projects and business", ai: "AI and digital transformation", technology: "Technology and problem solving" },
+    groups: { projects: "Project management", ai: "AI and business", technology: "Technology and problem solving" },
     issued: "Issued", expires: "Valid until", id: "Credential ID", credential: "View credential", profile: "View on LinkedIn",
     source: "Full list on LinkedIn", artwork: { issuer: "Issuer logo", badge: "Badge", certificate: "Certificate preview" }
   }
@@ -48,7 +48,7 @@ export function CertificateGallery({ locale }: { locale: "pl" | "en" }) {
               return (
                 <article className={styles.card} key={certificate.id}>
                   <div className={`${styles.art} ${certificate.art === "issuer" ? styles.logo : ""}`}>
-                    <img src={certificate.src} width={certificate.width} height={certificate.height} loading="lazy" decoding="async" alt={certificate.art === "issuer" ? `${artLabel}: ${certificate.issuer}` : `${artLabel}: ${title}`} />
+                    <img src={certificate.src} width={certificate.width} height={certificate.height} loading="lazy" decoding="async" style={{ width: "auto", height: "auto", maxWidth: Math.min(256, certificate.width / 2), maxHeight: Math.min(112, certificate.height / 2) }} alt={certificate.art === "issuer" ? `${artLabel}: ${certificate.issuer}` : `${artLabel}: ${title}`} />
                     <span>{artLabel}</span>
                   </div>
                   <div className={styles.body}>
@@ -70,3 +70,4 @@ export function CertificateGallery({ locale }: { locale: "pl" | "en" }) {
     </section>
   );
 }
+
