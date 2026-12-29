@@ -363,6 +363,7 @@ export function EvmPage({ locale }: { locale: Locale }) {
                       return <div className={`evm-metric-card ${diagnostic.status==='bad'?'is-alert':diagnostic.status==='unavailable'?'is-unavailable':diagnostic.status==='reference'?'is-reference':'is-good'}`} data-metric={item.label} data-status={diagnostic.status} key={item.label}>
                         <span>{item.label}</span><strong>{item.value} {item.suffix ?? ""}</strong>
                         <span className="metric-status">{diagnostic.label}</span>
+                        {evmFormulaValues.find(value=>value.startsWith(item.label+" =")) && !["PV","EV"].includes(item.label) && <MathFormula value={evmFormulaValues.find(value=>value.startsWith(item.label+" ="))!}/>}
                         {diagnostic.status!=='reference'&&<p className="metric-cause">{diagnostic.cause}</p>}
                         {diagnostic.recovery&&<p className="metric-recovery"><b>{locale==='pl'?'Warunek poprawy: ':'Recovery condition: '}</b>{diagnostic.recovery}</p>}
                       </div>;
