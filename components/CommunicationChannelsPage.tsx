@@ -1,4 +1,5 @@
 "use client";
+import { CalculatorGuideLink } from "./CalculatorGuideLink";
 import { SiteNavigation } from "./SiteNavigation";
 
 import { trackEvent } from "@/lib/analytics";
@@ -167,6 +168,7 @@ export function CommunicationChannelsPage({ locale }: { locale: Locale }) {
             <a className="button secondary" href={`/${locale}/kalkulatory`}>
               {t.secondaryCta}
             </a>
+          <CalculatorGuideLink tool="communication" locale={locale} />
           </div>
         </div>
         <div className="evm-metric-stack" aria-label={t.resultsTitle}>
@@ -279,3 +281,4 @@ export function CommunicationChannelsPage({ locale }: { locale: Locale }) {
     </main>
   );
 }
+

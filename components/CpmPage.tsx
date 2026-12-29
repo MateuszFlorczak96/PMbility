@@ -1,4 +1,5 @@
 "use client";
+import { CalculatorGuideLink } from "./CalculatorGuideLink";
 import { SiteNavigation } from "./SiteNavigation";
 
 import { trackEvent } from "@/lib/analytics";
@@ -445,6 +446,7 @@ export function CpmPage({ locale }: { locale: Locale }) {
             <a className="button secondary" href={`/${locale}/kalkulatory`}>
               {t.secondaryCta}
             </a>
+          <CalculatorGuideLink tool="cpm" locale={locale} />
           </div>
         </div>
         <div className="cpm-hero-card" aria-label={t.criticalPath}>
@@ -605,3 +607,4 @@ export function CpmPage({ locale }: { locale: Locale }) {
     </main>
   );
 }
+

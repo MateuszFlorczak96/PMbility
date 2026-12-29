@@ -1,4 +1,5 @@
 "use client";
+import { CalculatorGuideLink } from "./CalculatorGuideLink";
 import { SiteNavigation } from "./SiteNavigation";
 
 
@@ -339,6 +340,7 @@ export function IshikawaPage({ locale }: { locale: Locale }) {
             <a className="button secondary" href={`/${locale}/kalkulatory`}>
               {t.secondaryCta}
             </a>
+          <CalculatorGuideLink tool="ishikawa" locale={locale} />
           </div>
         </div>
         <div className="ishikawa-hero-card" aria-label={t.toolTitle}>
@@ -464,3 +466,4 @@ export function IshikawaPage({ locale }: { locale: Locale }) {
     </main>
   );
 }
+

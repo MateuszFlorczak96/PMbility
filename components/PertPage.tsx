@@ -1,4 +1,5 @@
 "use client";
+import { CalculatorGuideLink } from "./CalculatorGuideLink";
 import { SiteNavigation } from "./SiteNavigation";
 
 import { SiteImage } from "./SiteImage";
@@ -263,6 +264,7 @@ export function PertPage({ locale }: { locale: Locale }) {
             <a className="button secondary" href={`/${locale}/kalkulatory`}>
               {t.secondaryCta}
             </a>
+          <CalculatorGuideLink tool="pert" locale={locale} />
           </div>
         </div>
         <SiteImage className="calculator-hero-image" src="/images/calculators/pert-estimation.webp" alt={t.visualAlt} />
@@ -377,3 +379,4 @@ export function PertPage({ locale }: { locale: Locale }) {
     </main>
   );
 }
+

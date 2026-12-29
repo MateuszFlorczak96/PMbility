@@ -1,4 +1,6 @@
 "use client";
+import { CalculatorGuideLink } from "./CalculatorGuideLink";
+import { diagnoseEvm, type MetricKey } from "@/lib/evm-diagnostics";
 import { EvmInsights } from "./EvmInsights";
 import { SiteNavigation } from "./SiteNavigation";
 
@@ -287,6 +289,7 @@ export function EvmPage({ locale }: { locale: Locale }) {
             <a className="button secondary" href={`/${locale}/kalkulatory`}>
               {t.secondaryCta}
             </a>
+          <CalculatorGuideLink tool="evm" locale={locale} />
           </div>
         </div>
         <div className="evm-metric-stack" aria-label={t.resultsTitle}>
@@ -340,7 +343,7 @@ export function EvmPage({ locale }: { locale: Locale }) {
         </form>
 
         <aside className="evm-results" aria-live="polite">
-          <h2>{t.resultsTitle}</h2>
+          <h2>{t.resultsTitle}</h2><p className="evm-status-legend">{locale==='pl'?'Zielony: wskaźnik spełnia próg. Czerwony: niekorzystne odchylenie. Szary: dane bazowe lub brak podstaw do oceny. Progi dotyczą bieżącego pomiaru — nie zmieniaj historycznych kosztów ani planu bazowego dla koloru. Zmiana planu wymaga formalnej decyzji i nie usuwa wcześniejszego odchylenia.':'Green: indicator meets its threshold. Red: adverse variance. Grey: base data or cannot assess. Thresholds apply to this measurement. Do not change historical costs or the baseline to change the colour. Rebaselining requires a formal decision and does not erase earlier variance.'}</p>
           {touched && errors.length > 0 ? (
             <div className="evm-alert-list">
               {errors.map((error) => (
@@ -355,14 +358,15 @@ export function EvmPage({ locale }: { locale: Locale }) {
                 <section className="evm-result-group" key={group.title}>
                   <h3>{group.title}</h3>
                   <div className="evm-result-grid">
-                    {group.items.map((item) => (
-                      <div className={item.alert ? "is-alert" : ""} key={item.label}>
-                        <span>{item.label}</span>
-                        <strong>
-                          {item.value} {item.suffix ?? ""}
-                        </strong>
-                      </div>
-                    ))}
+                    {group.items.map((item) => {
+                      const diagnostic=diagnoseEvm(item.label as MetricKey,results,locale);
+                      return <div className={`evm-metric-card ${diagnostic.status==='bad'?'is-alert':diagnostic.status==='unavailable'?'is-unavailable':diagnostic.status==='reference'?'is-reference':'is-good'}`} data-metric={item.label} data-status={diagnostic.status} key={item.label}>
+                        <span>{item.label}</span><strong>{item.value} {item.suffix ?? ""}</strong>
+                        <span className="metric-status">{diagnostic.label}</span>
+                        {diagnostic.status!=='reference'&&<p className="metric-cause">{diagnostic.cause}</p>}
+                        {diagnostic.recovery&&<p className="metric-recovery"><b>{locale==='pl'?'Warunek poprawy: ':'Recovery condition: '}</b>{diagnostic.recovery}</p>}
+                      </div>;
+                    })}
                   </div>
                 </section>
               ))}

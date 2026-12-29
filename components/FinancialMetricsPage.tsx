@@ -1,4 +1,5 @@
 "use client";
+import { CalculatorGuideLink } from "./CalculatorGuideLink";
 import { SiteNavigation } from "./SiteNavigation";
 
 import { trackEvent } from "@/lib/analytics";
@@ -287,6 +288,7 @@ export function FinancialMetricsPage({ locale }: { locale: Locale }) {
             <a className="button secondary" href={`/${locale}/kalkulatory`}>
               {t.secondaryCta}
             </a>
+          <CalculatorGuideLink tool="financial" locale={locale} />
           </div>
         </div>
         <SiteImage
@@ -451,3 +453,4 @@ export function FinancialMetricsPage({ locale }: { locale: Locale }) {
     </main>
   );
 }
+
