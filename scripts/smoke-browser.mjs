@@ -24,6 +24,35 @@ try{
  assert.equal(await page.evaluate(()=>localStorage.getItem('pmbility.analytics-consent.v1')),'granted');
  await context.addCookies([{name:'_ga',value:'synthetic-test',url:origin}]);await page.getByRole('button',{name:'Ustawienia analityki',exact:true}).click();await page.getByRole('button',{name:'Odrzuć analitykę',exact:true}).click();assert.ok(!(await context.cookies()).some(cookie=>cookie.name==='_ga'));
  await page.goto(origin+'/pl/kontakt/');const form=page.locator('form.message-form');assert.equal(await form.evaluate(element=>element.checkValidity()),false);await page.getByLabel('Temat',{exact:true}).fill('Test formularza');await page.getByLabel('Wiadomość',{exact:true}).fill('Przykładowa wiadomość testowa bez danych osobowych.');assert.equal(await form.evaluate(element=>element.checkValidity()),true);assert.ok(!page.url().includes('Test'));
+ // Regression: narrow Portfolio and Contact variants must stack and stay within the viewport.
+ for(const width of [320,390,768,880]){
+  await page.setViewportSize({width,height:844});
+  for(const locale of ['pl','en']){
+   for(const route of ['portfolio','kontakt','o-mnie']){
+    await page.goto(`${origin}/${locale}/${route}/`);
+    const selectors=route==='portfolio'?['.portfolio-hero.pro','.portfolio-sections','.process-grid','.contact-band.compact']:route==='kontakt'?['.contact-hero','.contact-layout']:['.contact-band.compact'];
+    const layout=await page.evaluate(selectors=>({viewport:innerWidth,scrollWidth:document.documentElement.scrollWidth,grids:selectors.map(selector=>{const grid=document.querySelector(selector);const bounds=grid.getBoundingClientRect();const children=[...grid.children].map(element=>{const b=element.getBoundingClientRect();return {left:b.left,right:b.right,top:b.top,bottom:b.bottom,width:b.width};});return {selector,columns:getComputedStyle(grid).gridTemplateColumns.split(' ').length,left:bounds.left,right:bounds.right,width:bounds.width,children};})}),selectors);
+    const label=`${locale}/${route} at ${width}px`;
+    assert.ok(layout.scrollWidth<=layout.viewport,label+' horizontal overflow');
+    for(const grid of layout.grids){
+     assert.equal(grid.columns,1,label+' '+grid.selector+' must have one column');
+     assert.ok(grid.left>=-1&&grid.right<=width+1,label+' '+grid.selector+' exceeds viewport');
+     for(const [index,child] of grid.children.entries()){
+      assert.ok(child.left>=grid.left-1&&child.right<=grid.right+1,label+' child exceeds grid');
+      if(!(grid.selector==='.contact-hero'&&index===1))assert.ok(Math.abs(child.width-grid.width)<2,label+' child must fill grid width');
+      if(index)assert.ok(child.top>=grid.children[index-1].bottom-1,label+' children must stack vertically');
+     }
+    }
+   }
+  }
+ }
+ await page.setViewportSize({width:1440,height:1000});
+ for(const route of ['portfolio','kontakt']){
+  await page.goto(origin+'/pl/'+route+'/');
+  const selector=route==='portfolio'?'.portfolio-hero.pro':'.contact-layout';
+  assert.equal(await page.locator(selector).evaluate(element=>getComputedStyle(element).gridTemplateColumns.split(' ').length),2,'Desktop '+route+' must retain two columns');
+ }
+ await page.setViewportSize({width:390,height:844});
  await page.goto(origin+'/en/blog/?page=2');assert.equal(await page.locator('html').getAttribute('lang'),'en');assert.equal(await page.locator('.blog-page-numbers [aria-current="page"]').innerText(),'2');assert.equal(await page.locator('.blog-card').count(),6);
  for(const tool of ['pert','kanal-komunikacji','cpm','macierz-raci','pareto','diagram-ishikawy','metryki-finansowe']){await page.goto(`${origin}/pl/${tool}/`);assert.equal(await page.locator('h1').count(),1,tool);}
  await page.setViewportSize({width:1440,height:1000});await page.goto(origin+'/en/');assert.match(await page.locator('h1').innerText(),/Practical project management tools/);assert.ok(!(await page.locator('details.mobile-menu').isVisible()));
@@ -31,3 +60,4 @@ try{
  assert.deepEqual(errors,[]);assert.deepEqual(analyticsRequests,[]);
  console.log('Browser checks passed: mobile menu, images, EVM, consent and withdrawal, contact validation, English pagination, desktop layout, no preview GA4 and no page errors.');
 }finally{await browser.close();}
+
