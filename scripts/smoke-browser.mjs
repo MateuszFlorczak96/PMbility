@@ -107,7 +107,7 @@ try{
    const label=`${locale}/${route} at ${width}px`;assert.equal(layout.overflow,false,label+' body overflow');assert.ok(layout.formulas.length,label+' missing formulas');
    for(const formula of layout.formulas){assert.ok(formula.math,label);assert.equal(formula.whiteSpace,'nowrap',label);assert.ok(formula.rect.left>=-1&&formula.rect.right<=width+1,label+' formula outside viewport');for(const fraction of formula.fractions){assert.ok(fraction.n.top<fraction.d.top,label+' numerator must be above denominator');assert.ok(fraction.n.bottom<=fraction.d.top+1,label+' fraction parts must not overlap');}}
    if(route==='kanal-komunikacji'){
-    const formula=page.locator('[data-math-value="L = n × (n - 1) / 2"]');assert.equal(await formula.locator('mfrac').count(),1);assert.match(await formula.locator('mfrac > :first-child').innerText(),/n.*n.*1/s);assert.equal(await formula.locator('mfrac > :last-child').innerText(),'2');
+    const formula=page.locator('[data-math-value="L = n × (n - 1) / 2"]');assert.equal(await formula.locator('mfrac').count(),1);assert.match(await formula.locator('mfrac > :first-child').textContent(),/n.*n.*1/s);assert.equal(await formula.locator('mfrac > :last-child').textContent(),'2');
     if(locale==='pl'&&width===390){await formula.scrollIntoViewIfNeeded();console.log('PMBILITY_SCREENSHOT_FORMULA_BEGIN');console.log((await page.screenshot()).toString('base64'));console.log('PMBILITY_SCREENSHOT_FORMULA_END');}
    }
   }
