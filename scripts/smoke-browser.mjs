@@ -69,10 +69,12 @@ try{
  await page.getByLabel('Wyszukiwarka',{exact:true}).fill('zzzz-no-match');assert.equal(await page.locator('.blog-card').count(),0);
  await page.goto(origin+'/pl/materialy/');assert.equal(await page.locator('.resource-card').count(),9);
  assert.ok(await page.locator('.nav').isVisible());
+ await page.setViewportSize({width:1440,height:1000});console.log('PMBILITY_SCREENSHOT_TOOLKIT_BEGIN');console.log((await page.screenshot({fullPage:true})).toString('base64'));console.log('PMBILITY_SCREENSHOT_TOOLKIT_END');await page.setViewportSize({width:390,height:844});
  const officePromise=page.waitForEvent('download');await page.locator('#template-evm a[download]').first().click();const office=await officePromise;assert.match(office.suggestedFilename(),/evm\.xlsx$/);
  await page.goto(origin+'/pl/evm/');await page.getByRole('button',{name:'Oblicz',exact:true}).click();
  await page.getByLabel('Data pomiaru',{exact:true}).fill('2026-01-15');await page.getByRole('button',{name:'Zapisz punkt w tej sesji',exact:true}).click();
  await page.getByLabel('Wydano do tej pory (AC)',{exact:false}).fill('60000');await page.getByLabel('Data pomiaru',{exact:true}).fill('2026-01-22');await page.getByRole('button',{name:'Zapisz punkt w tej sesji',exact:true}).click();assert.equal(await page.locator('.evm-insights tbody tr').count(),2);
+ console.log('PMBILITY_SCREENSHOT_EVM_BEGIN');console.log((await page.screenshot({fullPage:true})).toString('base64'));console.log('PMBILITY_SCREENSHOT_EVM_END');
  const csvPromise=page.waitForEvent('download');await page.getByRole('button',{name:'Eksportuj CSV',exact:true}).click();const csv=await csvPromise;
  const csvText=await (await import('node:fs/promises')).readFile(await csv.path(),'utf8');assert.equal(csvText.split('\r\n').length,3);assert.ok(csvText.includes('45000'));assert.ok(csvText.includes('60000'));
  for(const width of [320,390,768,880]){await page.setViewportSize({width,height:844});for(const locale of ['pl','en'])for(const route of ['materialy','blog','evm']){await page.goto(`${origin}/${locale}/${route}/`);assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),`${locale}/${route} overflow at ${width}`);}}
