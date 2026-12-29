@@ -48,7 +48,7 @@ export const blogCopy: Record<Locale, BlogCopy> = {
     ],
     otherLocale: { label: "EN", href: "/en/blog" },
     heroEyebrow: "Strefa wiedzy",
-    heroTitle: "Blog internetowy",
+    heroTitle: "Poradniki zarządzania projektami",
     heroText:
       "Zapraszam do odwiedzenia bloga w Strefie wiedzy. Znajdziesz tu wartościowe materiały i inspiracje dotyczące zarządzania projektami, które mam nadzieję pomogą Ci w pracy i nie tylko.",
     searchLabel: "Wyszukiwarka",
@@ -555,7 +555,7 @@ export const blogCopy: Record<Locale, BlogCopy> = {
     ],
     otherLocale: { label: "PL", href: "/pl/blog" },
     heroEyebrow: "Knowledge zone",
-    heroTitle: "Blog",
+    heroTitle: "Project management guides",
     heroText:
       "I invite you to visit the blog in the Knowledge zone. You will find valuable materials and inspiration about project management that I hope will help you at work and beyond.",
     searchLabel: "Search",
@@ -1082,3 +1082,4 @@ export function BlogPage({ locale, page = 1 }: { locale: Locale; page?: number }
     </main>
   );
 }
+

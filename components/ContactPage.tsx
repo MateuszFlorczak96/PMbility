@@ -40,9 +40,9 @@ export const contactCopy: Record<Locale, ContactCopy> = {
     ],
     otherLocale: { label: "EN", href: "/en/kontakt" },
     heroEyebrow: "Kontakt",
-    heroTitle: "Opisz swój case",
+    heroTitle: "Porozmawiajmy o Twoim projekcie",
     heroText:
-      "Jeśli chcesz się skontaktować, zapraszam na LinkedIn. Jeśli masz konkretny case, czy to projektowy, czy życiowy, i chcesz mieć go w jednym wątku mailowym, opisz go poniżej.",
+      "Potrzebujesz uporządkować zakres, harmonogram, ryzyka albo odpowiedzialność w zespole? Opisz sytuację i oczekiwany efekt. Możesz też zapytać o narzędzia PMbility lub współpracę.",
     formTitle: "Napisz wiadomość",
     fields: {
       name: "Imię",
@@ -72,9 +72,9 @@ export const contactCopy: Record<Locale, ContactCopy> = {
     ],
     otherLocale: { label: "PL", href: "/pl/kontakt" },
     heroEyebrow: "Contact",
-    heroTitle: "Describe your case",
+    heroTitle: "Let’s talk about your project",
     heroText:
-      "If you want to get in touch, I invite you to connect on LinkedIn. If you have a specific case, whether project-related or life-related, and want to keep it in one email thread, describe it below.",
+      "Need to clarify scope, schedule, risks or team accountability? Describe your situation and the outcome you need. You can also ask about PMbility tools or collaboration.",
     formTitle: "Write a message",
     fields: {
       name: "Name",
@@ -126,3 +126,4 @@ export function ContactPage({ locale }: { locale: Locale }) {
     </main>
   );
 }
+

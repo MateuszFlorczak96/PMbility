@@ -68,7 +68,7 @@ export const aboutCopy: Record<Locale, AboutCopy> = {
     heroTitle: "Mateusz Florczak",
     heroText:
       "Project Manager, który łączy praktykę projektową z ciekawością ludzi, procesów i narzędzi. Na co dzień pracuję z projektami utrzymaniowymi, wdrożeniowymi i rozwojowymi, dbając o strukturę pracy, komunikację i sensowne decyzje.",
-    experienceTitle: "Podczas mojego zawodowego doświadczenia mam czynną styczność z takimi zagadnieniami jak:",
+    experienceTitle: "Doświadczenie w praktyce",
     experienceItems: [
       "Prowadzenie projektów utrzymaniowych i serwisowych",
       "Prowadzenie projektów wdrożeniowych",
@@ -128,7 +128,7 @@ export const aboutCopy: Record<Locale, AboutCopy> = {
     additionalTitle: "Dodatkowe umiejętności",
     additionalItems: [
       "Pełne, samodzielne utworzenie strony, którą właśnie oglądasz",
-      "Utworzenie strony dla domku z Bali w górach: babiogorskiazyl.pl",
+      "Utworzenie strony dla domku z bali w górach: babiogorskiazyl.pl",
       "Doświadczenie zawodowe jako elektronik"
     ],
     stackTitle: "Stos technologiczny",
@@ -266,6 +266,7 @@ export function AboutPage({ locale }: { locale: Locale }) {
       </section>
 
       <CertificateGallery locale={locale} />
+      <section className="section experience-clarity"><h2>{locale==='pl'?'Doświadczenie zawodowe a praca PM-a':'Professional experience and project management'}</h2><p>{locale==='pl'?'6 lat doświadczenia zawodowego obejmuje role techniczne i projektowe. Ponad 3 lata to doświadczenie w zarządzaniu projektami. Łączę znajomość technologii z pracą nad zakresem, ryzykiem i komunikacją.':'Six years of professional experience includes technical and project roles. Over three years relates to project management. I combine technology knowledge with scope, risk and communication work.'}</p><a href={`/${locale}/portfolio/`}>{locale==='pl'?'Zobacz obszary i realizacje →':'Explore areas and selected work →'}</a></section>
 
       <section className="section">
         <div className="section-header">
@@ -387,5 +388,6 @@ export function AboutPage({ locale }: { locale: Locale }) {
     </main>
   );
 }
+
 
 

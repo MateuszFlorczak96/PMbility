@@ -1,3 +1,4 @@
+import { PortfolioExamples } from "./PortfolioExamples";
 import { SiteNavigation } from "./SiteNavigation";
 import { SiteImage } from "./SiteImage";
 type Locale = "pl" | "en";
@@ -44,7 +45,7 @@ export const portfolioCopy: Record<Locale, PortfolioCopy> = {
     heroEyebrow: "Portfolio",
     heroTitle: "Projekty",
     heroText:
-      "Od ponad 3 lat zawodowo z pasją zajmuję się zarządzaniem projektami, z powodzeniem je dowożąc i dbając o satysfakcję klienta.",
+      "Ponad 3 lata doświadczenia w zarządzaniu projektami w ramach 6 lat doświadczenia zawodowego. Pracuję z wdrożeniami ERP i CRM, projektami utrzymaniowymi i inicjatywami R&D.",
     stats: [
       { value: "3+", label: "lata zarządzania projektami" },
       { value: "IT / ERP / CRM", label: "główne obszary projektów" },
@@ -113,7 +114,7 @@ export const portfolioCopy: Record<Locale, PortfolioCopy> = {
     heroEyebrow: "Portfolio",
     heroTitle: "Projects",
     heroText:
-      "For more than 3 years, I have been professionally and passionately managing projects, successfully delivering them while caring about client satisfaction.",
+      "Over three years in project management within six years of professional experience. My work spans ERP and CRM implementations, maintenance projects and R&D initiatives.",
     stats: [
       { value: "3+", label: "years of project management" },
       { value: "IT / ERP / CRM", label: "main project areas" },
@@ -197,6 +198,8 @@ export function PortfolioPage({ locale }: { locale: Locale }) {
         </div>
       </section>
 
+      <PortfolioExamples locale={locale} />
+
       <section className="section portfolio-sections">
         {copy.sections.map((section) => (
           <article className="portfolio-panel" key={section.title}>
@@ -240,3 +243,4 @@ export function PortfolioPage({ locale }: { locale: Locale }) {
     </main>
   );
 }
+
