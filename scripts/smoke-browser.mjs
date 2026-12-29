@@ -19,6 +19,11 @@ try{
  const metric=label=>page.evaluate(label=>[...document.querySelectorAll('.evm-results .evm-result-grid > div')].find(element=>element.querySelector('span')?.textContent===label)?.querySelector('strong')?.textContent,label);
  const number=text=>Number(text.replace(/[^\d.,-]/g,'').replace(',','.'));
  assert.equal(number(await metric('EV')),55000);assert.equal(number(await metric('CPI')),1.22);assert.equal(number(await metric('SPI')),1.1);
+
+ await page.getByLabel('Ukończono',{exact:false}).fill('40');await page.getByLabel('Wydano do tej pory (AC)',{exact:false}).fill('60000');await page.getByRole('button',{name:'Oblicz',exact:true}).click();
+ for(const key of ['CV','CPI','SV','SPI','EAC','ETC','VAC','TCPI']){const tile=page.locator(`[data-metric="${key}"]`);assert.equal(await tile.getAttribute('data-status'),'bad',key);assert.equal(await tile.evaluate(element=>getComputedStyle(element).backgroundColor),'rgb(250, 234, 234)',key+' full tile colour');assert.ok(await tile.locator('.metric-cause').innerText());assert.match(await tile.locator('.metric-recovery').innerText(),/Warunek/);}
+ assert.match(await page.locator('[data-metric="CPI"] .metric-recovery').innerText(),/60,00%/);
+ await page.getByLabel('Ukończono',{exact:false}).fill('60');await page.getByRole('button',{name:'Oblicz',exact:true}).click();assert.equal(await page.locator('[data-status="bad"]').count(),0);assert.equal(await page.locator('[data-status="good"]').count(),8);
  await page.getByLabel('Wartość planowana (PV)',{exact:false}).fill('0');await page.getByLabel('Ukończono',{exact:false}).fill('0');await page.getByLabel('Wydano do tej pory (AC)',{exact:false}).fill('0');await page.getByRole('button',{name:'Oblicz',exact:true}).click();assert.match(await metric('EAC'),/^\s*[-–—]/);
  await page.getByRole('button',{name:'Ustawienia analityki',exact:true}).click();await page.getByRole('button',{name:'Akceptuję analitykę',exact:true}).click();
  assert.equal(await page.evaluate(()=>localStorage.getItem('pmbility.analytics-consent.v1')),'granted');
@@ -54,6 +59,11 @@ try{
  }
  await page.setViewportSize({width:390,height:844});
  await page.goto(origin+'/en/blog/?page=2');assert.equal(await page.locator('html').getAttribute('lang'),'en');assert.equal(await page.locator('.blog-page-numbers [aria-current="page"]').innerText(),'2');assert.equal(await page.locator('.blog-card').count(),6);
+
+ const guides=JSON.parse(await (await import('node:fs/promises')).readFile(new URL('../data/tool-guides.json',import.meta.url),'utf8'));
+ const toolPaths={evm:'evm',pert:'pert',cpm:'cpm',raci:'macierz-raci',pareto:'pareto',ishikawa:'diagram-ishikawy',communication:'kanal-komunikacji',financial:'metryki-finansowe'};
+ for(const locale of ['pl','en'])for(const [tool,basePath]of Object.entries(toolPaths)){const path=locale==='en'&&tool==='financial'?'financial-metrics':basePath;await page.goto(`${origin}/${locale}/${path}/`);const guide=page.locator(`[data-tool-guide="${tool}"]`);assert.equal(await guide.count(),1,locale+'/'+tool);assert.equal(await guide.getAttribute('href'),guides[tool][locale].href+'/');await guide.click();await page.waitForURL(origin+guides[tool][locale].href+'/');assert.equal(await page.locator('h1').count(),1);}
+ console.log('Calculator guide links passed for all 8 tools in both languages; adverse EVM tiles show full red backgrounds, causes and recovery thresholds.');
  for(const tool of ['pert','kanal-komunikacji','cpm','macierz-raci','pareto','diagram-ishikawy','metryki-finansowe']){await page.goto(`${origin}/pl/${tool}/`);assert.equal(await page.locator('h1').count(),1,tool);}
 
  // Toolkit journeys: real filtering, file downloads, EVM history and contact fallback.
