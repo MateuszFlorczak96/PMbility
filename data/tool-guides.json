@@ -1,0 +1,378 @@
+{
+  "evm": {
+    "pl": {
+      "href": "/pl/earned-value-management-czym-jest-i-jak-pomaga-w-zarzadzaniu-projektami",
+      "title": "Earned Value Management (EVM) - czym jest i jak pomaga w zarządzaniu projektami?"
+    },
+    "en": {
+      "href": "/en/earned-value-management-what-it-is-and-how-it-helps-project-management",
+      "title": "Earned Value Management (EVM) - what it is and how it helps project management"
+    }
+  },
+  "pert": {
+    "pl": {
+      "href": "/pl/formula-pert-jak-precyzyjnie-szacowac-czas-trwania-zadan-w-projekcie",
+      "title": "Formuła PERT - jak precyzyjnie szacować czas trwania zadań w projekcie?"
+    },
+    "en": {
+      "href": "/en/pert-formula-how-to-estimate-task-duration-in-projects",
+      "title": "PERT formula - how to estimate task duration in projects"
+    }
+  },
+  "raci": {
+    "pl": {
+      "href": "/pl/macierz-ram-resource-assignment-matrix",
+      "title": "Macierz RAM (Resource Assignment Matrix)"
+    },
+    "en": {
+      "href": "/en/ram-matrix-resource-assignment-matrix",
+      "title": "RAM Matrix (Resource Assignment Matrix)"
+    }
+  },
+  "pareto": {
+    "pl": {
+      "href": "/pl/metoda-pareto-zasada-8020-w-zarzadzaniu-projektami-pmi",
+      "title": "Metoda Pareto - zasada 80/20 w zarządzaniu projektami (PMI)"
+    },
+    "en": {
+      "href": "/en/pareto-method-8020-rule-in-project-management-pmi",
+      "title": "Pareto method - the 80/20 rule in project management (PMI)"
+    }
+  },
+  "ishikawa": {
+    "pl": {
+      "href": "/pl/model-ishikawy-jak-zidentyfikowac-przyczyny-problemow-w-projekcie",
+      "title": "Model Ishikawy - jak zidentyfikować przyczyny problemów w projekcie?"
+    },
+    "en": {
+      "href": "/en/ishikawa-model-how-to-identify-root-causes-in-projects",
+      "title": "Ishikawa model - how to identify root causes in projects"
+    }
+  },
+  "financial": {
+    "pl": {
+      "href": "/pl/metryki-finansowe-kluczowe-wskazniki-oceny-kondycji-firmy",
+      "title": "Metryki finansowe - kluczowe wskaźniki oceny kondycji firmy"
+    },
+    "en": {
+      "href": "/en/financial-metrics-key-indicators-of-company-health",
+      "title": "Financial metrics - key indicators of company health"
+    }
+  },
+  "cpm": {
+    "pl": {
+      "href": "/pl/metoda-cpm-sciezka-krytyczna-w-projekcie",
+      "title": "Metoda CPM — jak wyznaczyć ścieżkę krytyczną projektu?",
+      "description": "Policz najwcześniejsze i najpóźniejsze terminy, zapas całkowity i ścieżkę krytyczną na prostym przykładzie CPM.",
+      "intro": "CPM pomaga wskazać łańcuch zależnych zadań, który wyznacza najkrótszy możliwy czas realizacji przy zadanej sieci zależności i czasach zadań.",
+      "sections": [
+        {
+          "title": "Kiedy użyć CPM?",
+          "paragraphs": [
+            "Gdy znasz zadania, ich czasy i zależności oraz chcesz ustalić, które opóźnienia wymagają najszybszej reakcji. W kalkulatorze stosujemy zależności koniec–początek bez opóźnień i czasy w jednej, spójnej jednostce."
+          ]
+        },
+        {
+          "title": "Jak policzyć terminy?",
+          "paragraphs": [
+            "Przejście do przodu: ES zadania to maksimum EF jego poprzedników (dla zadania początkowego ES = 0), a EF = ES + czas trwania.",
+            "Przejście do tyłu: LF zadania to minimum LS jego następców. Dla zadań końcowych przyjmij obliczony termin końca całego projektu. LS = LF − czas trwania. Zapas całkowity TF = LS − ES = LF − EF.",
+            "W tym modelu zadania z zerowym zapasem całkowitym tworzą ścieżkę krytyczną. Może istnieć więcej niż jedna taka ścieżka."
+          ]
+        },
+        {
+          "title": "Przykład fikcyjny",
+          "paragraphs": [
+            "A trwa 2 dni. Po A równolegle ruszają B (3 dni) i C (5 dni). D (1 dzień) czeka na B i C. Ścieżki A–B–D i A–C–D mają odpowiednio 6 i 8 dni. Projekt trwa 8 dni, a krytyczna jest A–C–D. B ma 2 dni zapasu całkowitego."
+          ],
+          "headers": [
+            "Zadanie",
+            "Poprzednik",
+            "Czas",
+            "ES",
+            "EF",
+            "LS",
+            "LF",
+            "TF"
+          ],
+          "rows": [
+            [
+              "A",
+              "—",
+              "2",
+              "0",
+              "2",
+              "0",
+              "2",
+              "0"
+            ],
+            [
+              "B",
+              "A",
+              "3",
+              "2",
+              "5",
+              "4",
+              "7",
+              "2"
+            ],
+            [
+              "C",
+              "A",
+              "5",
+              "2",
+              "7",
+              "2",
+              "7",
+              "0"
+            ],
+            [
+              "D",
+              "B, C",
+              "1",
+              "7",
+              "8",
+              "7",
+              "8",
+              "0"
+            ]
+          ]
+        },
+        {
+          "title": "Od wyniku do decyzji",
+          "paragraphs": [
+            "Najpierw sprawdź właścicieli, zależności i ryzyka zadań krytycznych. Monitoruj też zadania bliskie ścieżce krytycznej — po zmianie czasu inna ścieżka może stać się najdłuższa.",
+            "Przyspieszenie zadania z zapasem nie musi skrócić projektu. Rozważaj skracanie zadań krytycznych wraz z wpływem na koszty, jakość i ryzyko."
+          ]
+        },
+        {
+          "title": "Ograniczenia i typowe błędy",
+          "paragraphs": [
+            "Sieć nie może zawierać cykli. Nie pomijaj zależności tylko dlatego, że wynik wygląda lepiej. Czasy powinny uwzględniać uzgodniony sposób liczenia dni.",
+            "Ten prosty model nie bilansuje ograniczonych zasobów, kalendarzy i dni wolnych. Osiem dni w obliczeniu nie jest automatycznie datą kalendarzową. PERT szacuje czas przy niepewności, a CPM analizuje zależności dla przyjętych czasów."
+          ]
+        }
+      ]
+    },
+    "en": {
+      "href": "/en/cpm-critical-path-method-in-projects",
+      "title": "CPM — how to find a project’s critical path",
+      "description": "Calculate early and late dates, total float and the critical path using a worked CPM example.",
+      "intro": "CPM identifies the chain of dependent activities that determines the shortest possible duration for the specified network and activity durations.",
+      "sections": [
+        {
+          "title": "When to use CPM",
+          "paragraphs": [
+            "Use it when activities, durations and dependencies are known and you need to identify delays requiring prompt attention. This calculator uses finish-to-start dependencies without lag and one consistent time unit."
+          ]
+        },
+        {
+          "title": "Calculate the dates",
+          "paragraphs": [
+            "Forward pass: ES is the maximum EF of all predecessors (initial activities start at 0). EF = ES + duration.",
+            "Backward pass: LF is the minimum LS of successors. For terminal activities, use the calculated finish of the entire project. LS = LF − duration. Total float TF = LS − ES = LF − EF.",
+            "In this model, activities with zero total float form the critical path. Multiple critical paths can exist."
+          ]
+        },
+        {
+          "title": "Fictional worked example",
+          "paragraphs": [
+            "A takes 2 days. B (3 days) and C (5 days) start after A. D (1 day) waits for both B and C. Paths A–B–D and A–C–D take 6 and 8 days. Project duration is 8 days, A–C–D is critical, and B has 2 days of total float."
+          ],
+          "headers": [
+            "Activity",
+            "Predecessor",
+            "Duration",
+            "ES",
+            "EF",
+            "LS",
+            "LF",
+            "TF"
+          ],
+          "rows": [
+            [
+              "A",
+              "—",
+              "2",
+              "0",
+              "2",
+              "0",
+              "2",
+              "0"
+            ],
+            [
+              "B",
+              "A",
+              "3",
+              "2",
+              "5",
+              "4",
+              "7",
+              "2"
+            ],
+            [
+              "C",
+              "A",
+              "5",
+              "2",
+              "7",
+              "2",
+              "7",
+              "0"
+            ],
+            [
+              "D",
+              "B, C",
+              "1",
+              "7",
+              "8",
+              "7",
+              "8",
+              "0"
+            ]
+          ]
+        },
+        {
+          "title": "From result to decision",
+          "paragraphs": [
+            "Check owners, dependencies and risks of critical activities first. Monitor near-critical activities too: a duration change can make another path the longest.",
+            "Speeding up an activity with float may not shorten the project. Assess critical activity compression together with cost, quality and risk."
+          ]
+        },
+        {
+          "title": "Limitations and common mistakes",
+          "paragraphs": [
+            "The network must have no cycles. Do not remove dependencies to improve the result. Durations must follow an agreed way of counting time.",
+            "This simple model does not level constrained resources or account for calendars and holidays. Eight computed days is not automatically a calendar finish date. PERT estimates duration under uncertainty; CPM analyzes dependencies using the chosen durations."
+          ]
+        }
+      ]
+    }
+  },
+  "communication": {
+    "pl": {
+      "href": "/pl/kanaly-komunikacji-w-projekcie-wzor-i-przyklad",
+      "title": "Kanały komunikacji w projekcie — wzór i przykład",
+      "description": "Oblicz n × (n − 1) / 2 potencjalnych kanałów komunikacji i wykorzystaj wynik do planowania komunikacji zespołu.",
+      "intro": "Wraz ze wzrostem zespołu rośnie liczba możliwych relacji między uczestnikami. Kalkulator pokazuje liczbę par osób, a nie rzeczywistą liczbę rozmów czy wiadomości.",
+      "sections": [
+        {
+          "title": "Kiedy użyć?",
+          "paragraphs": [
+            "Przy planowaniu współpracy i zmianie składu zespołu. Wynik pomaga zobaczyć, jak liczba potencjalnych relacji rośnie wraz z dodawaniem uczestników."
+          ]
+        },
+        {
+          "title": "Wzór: n × (n − 1) / 2",
+          "paragraphs": [
+            "Każda z n osób może kontaktować się z n − 1 innymi. Dzielimy przez 2, ponieważ relacja A–B i B–A jest tą samą parą. Zakładamy potencjalne, dwustronne relacje między każdą parą uczestników."
+          ]
+        },
+        {
+          "title": "Przykład fikcyjny",
+          "paragraphs": [
+            "Dla 6 osób: 6 × 5 / 2 = 15 kanałów. Dla 8 osób: 8 × 7 / 2 = 28. Dodanie dwóch osób zwiększa więc liczbę potencjalnych kanałów o 13."
+          ],
+          "headers": [
+            "Liczba osób",
+            "Potencjalne kanały"
+          ],
+          "rows": [
+            [
+              "2",
+              "1"
+            ],
+            [
+              "6",
+              "15"
+            ],
+            [
+              "8",
+              "28"
+            ],
+            [
+              "10",
+              "45"
+            ]
+          ]
+        },
+        {
+          "title": "Co zrobić z wynikiem?",
+          "paragraphs": [
+            "Uzgodnij właścicieli decyzji, sposób eskalacji i jedno miejsce na aktualny status. Rozdziel informacje wymagające rozmowy od materiałów udostępnianych do samodzielnego przeczytania.",
+            "Nie próbuj organizować spotkania dla każdej pary. Zdecyduj, które relacje są potrzebne i jak ułatwić dostęp do informacji. Skorzystaj też z RACI i zasad komunikacji Push/Pull."
+          ]
+        },
+        {
+          "title": "Ograniczenia i typowe błędy",
+          "paragraphs": [
+            "Wynik nie mierzy jakości komunikacji ani obciążenia pracą. Nie uwzględnia częstotliwości kontaktów, podziału zespołu, komunikacji jednokierunkowej i spotkań grupowych.",
+            "Nie traktuj liczby kanałów jako argumentu do automatycznego zmniejszania zespołu. Dopasuj strukturę współpracy do zależności i odpowiedzialności."
+          ]
+        }
+      ]
+    },
+    "en": {
+      "href": "/en/project-communication-channels-formula-and-example",
+      "title": "Project communication channels — formula and example",
+      "description": "Calculate n × (n − 1) / 2 potential communication channels and use the result to plan team communication.",
+      "intro": "As a team grows, the number of possible relationships grows too. The calculator counts pairs of people, not actual conversations or messages.",
+      "sections": [
+        {
+          "title": "When to use it",
+          "paragraphs": [
+            "Use it when planning collaboration or changing team membership. It shows how potential relationships grow as participants are added."
+          ]
+        },
+        {
+          "title": "Formula: n × (n − 1) / 2",
+          "paragraphs": [
+            "Each of n people can contact n − 1 others. Divide by 2 because A–B and B–A describe the same pair. The model assumes a potential two-way relationship between every pair of participants."
+          ]
+        },
+        {
+          "title": "Fictional worked example",
+          "paragraphs": [
+            "For 6 people: 6 × 5 / 2 = 15 channels. For 8: 8 × 7 / 2 = 28. Adding two people creates 13 additional potential channels."
+          ],
+          "headers": [
+            "People",
+            "Potential channels"
+          ],
+          "rows": [
+            [
+              "2",
+              "1"
+            ],
+            [
+              "6",
+              "15"
+            ],
+            [
+              "8",
+              "28"
+            ],
+            [
+              "10",
+              "45"
+            ]
+          ]
+        },
+        {
+          "title": "What to do with the result",
+          "paragraphs": [
+            "Agree decision owners, escalation rules and one place for current status. Separate information that needs a conversation from material people can read asynchronously.",
+            "Do not schedule a meeting for every pair. Decide which relationships are needed and make information easy to access. Also use RACI and Push/Pull communication practices."
+          ]
+        },
+        {
+          "title": "Limitations and common mistakes",
+          "paragraphs": [
+            "This does not measure communication quality or workload. It ignores contact frequency, subteams, one-way communication and group meetings.",
+            "Do not use the count to automatically reduce team size. Design collaboration around dependencies and accountability."
+          ]
+        }
+      ]
+    }
+  }
+}

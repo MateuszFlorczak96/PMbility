@@ -1102,5 +1102,37 @@
     "title": "Project management templates | PMbility",
     "description": "Download a RACI matrix, risk register, assumption log, EVM worksheet and project checklist.",
     "kind": "page"
+  },
+  {
+    "path": "/pl/metoda-cpm-sciezka-krytyczna-w-projekcie",
+    "locale": "pl",
+    "alternate": "/en/cpm-critical-path-method-in-projects",
+    "title": "Metoda CPM — jak wyznaczyć ścieżkę krytyczną projektu? | PMbility",
+    "description": "Policz najwcześniejsze i najpóźniejsze terminy, zapas całkowity i ścieżkę krytyczną na prostym przykładzie CPM.",
+    "kind": "article"
+  },
+  {
+    "path": "/en/cpm-critical-path-method-in-projects",
+    "locale": "en",
+    "alternate": "/pl/metoda-cpm-sciezka-krytyczna-w-projekcie",
+    "title": "CPM — how to find a project’s critical path | PMbility",
+    "description": "Calculate early and late dates, total float and the critical path using a worked CPM example.",
+    "kind": "article"
+  },
+  {
+    "path": "/pl/kanaly-komunikacji-w-projekcie-wzor-i-przyklad",
+    "locale": "pl",
+    "alternate": "/en/project-communication-channels-formula-and-example",
+    "title": "Kanały komunikacji w projekcie — wzór i przykład | PMbility",
+    "description": "Oblicz n × (n − 1) / 2 potencjalnych kanałów komunikacji i wykorzystaj wynik do planowania komunikacji zespołu.",
+    "kind": "article"
+  },
+  {
+    "path": "/en/project-communication-channels-formula-and-example",
+    "locale": "en",
+    "alternate": "/pl/kanaly-komunikacji-w-projekcie-wzor-i-przyklad",
+    "title": "Project communication channels — formula and example | PMbility",
+    "description": "Calculate n × (n − 1) / 2 potential communication channels and use the result to plan team communication.",
+    "kind": "article"
   }
 ]
