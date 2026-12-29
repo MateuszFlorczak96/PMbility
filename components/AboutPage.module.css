@@ -1,0 +1,7 @@
+.about :global(.logo-tile img) { object-fit: contain; flex-shrink: 0; }
+.about :global(.about-portrait) { max-width: 222px; justify-self: end; }
+.about :global(.language-row img) { width: 44px; height: 44px; }
+.stackLogos { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 12px; margin-top: 24px; }
+.stackLogos :global(.logo-tile) { min-width: 0; padding: 14px; }
+.stackLogos :global(.logo-tile img) { max-width: 100%; }
+@media(max-width: 620px) { .stackLogos { grid-template-columns: repeat(2,minmax(0,1fr)); } .about :global(.about-portrait) { justify-self: center; } }

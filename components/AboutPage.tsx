@@ -1,6 +1,8 @@
 import { SiteNavigation } from "./SiteNavigation";
 import { SiteImage } from "./SiteImage";
 import { CertificateGallery } from "./CertificateGallery";
+import dimensions from "@/data/image-dimensions.json";
+import styles from "./AboutPage.module.css";
 type Locale = "pl" | "en";
 
 type AboutCopy = {
@@ -31,6 +33,20 @@ type AboutCopy = {
   contactTitle: string;
   contactDetails: Array<{ label: string; href: string }>;
 };
+
+const stackLogos = [
+  { label: "ClickUp", src: "/images/about/clickup.svg" },
+  { label: "Claude", src: "/images/about/claude.svg" },
+  { label: "GitHub", src: "/images/about/github.svg" },
+  { label: "Vercel", src: "/images/about/vercel.svg" },
+  { label: "Sanity", src: "/images/about/sanity.svg" }
+];
+
+function logoSize(src: string) {
+  if (src.endsWith(".svg")) return { width: 64, height: 64 };
+  const size = (dimensions as Record<string, { width: number; height: number }>)[src];
+  return size ? { width: Math.min(180, size.width / 2), height: Math.min(64, size.height / 2) } : {};
+}
 
 export const aboutCopy: Record<Locale, AboutCopy> = {
   pl: {
@@ -72,7 +88,7 @@ export const aboutCopy: Record<Locale, AboutCopy> = {
     tools: [
       {
         title: "Narzędzia do zarządzania projektami",
-        items: ["Jira", "Confluence", "MS Project", "Azure DevOps", "Trello", "Kanban"]
+        items: ["Jira", "Confluence", "MS Project", "Azure DevOps", "Trello", "ClickUp", "Kanban"]
       },
       {
         title: "Narzędzia do projektowania grafik i stron",
@@ -87,21 +103,21 @@ export const aboutCopy: Record<Locale, AboutCopy> = {
         items: ["BPMN", "backlog refinement", "risk matrix", "stakeholder matrix", "warsztaty projektowe"]
       }
     ],
-    toolLogosTitle: "Grafiki narzędzi ze strony źródłowej",
+    toolLogosTitle: "Narzędzia, z których korzystam",
     toolLogos: [
-      { label: "Canva", src: "/images/about/canva.webp" },
+      { label: "Canva", src: "/images/about/canva.svg" },
       { label: "WebWave", src: "/images/about/webwave.webp" },
-      { label: "Figma", src: "/images/about/figma.webp" },
+      { label: "Figma", src: "/images/about/figma.svg" },
       { label: "Microsoft Office", src: "/images/about/microsoft-office.webp" },
-      { label: "Jira", src: "/images/about/jira.webp" },
-      { label: "Azure DevOps", src: "/images/about/azure-devops.webp" },
-      { label: "Confluence", src: "/images/about/confluence.webp" },
-      { label: "Asana", src: "/images/about/asana.webp" },
+      { label: "Jira", src: "/images/about/jira.svg" },
+      { label: "Azure DevOps", src: "/images/about/azuredevops.svg" },
+      { label: "Confluence", src: "/images/about/confluence.svg" },
+      { label: "Asana", src: "/images/about/asana.svg" },
       { label: "MS Project", src: "/images/about/ms-project.png" },
-      { label: "draw.io", src: "/images/about/drawio.webp" },
-      { label: "Discord", src: "/images/about/discord.webp" },
-      { label: "Slack", src: "/images/about/slack.webp" },
-      { label: "Mattermost", src: "/images/about/mattermost.png" }
+      { label: "draw.io", src: "/images/about/diagramsdotnet.svg" },
+      { label: "Discord", src: "/images/about/discord.svg" },
+      { label: "Slack", src: "/images/about/slack.svg" },
+      { label: "Mattermost", src: "/images/about/mattermost.svg" }
     ],
     languagesTitle: "Języki",
     languages: [
@@ -116,13 +132,14 @@ export const aboutCopy: Record<Locale, AboutCopy> = {
       "Doświadczenie zawodowe jako elektronik"
     ],
     stackTitle: "Stos technologiczny",
-    stackItems: ["Next.js", "React", "TypeScript", "HTML", "CSS", "Sanity CMS", "narzędzia Microsoft"],
+    stackItems: ["Next.js", "React", "TypeScript", "HTML", "CSS", "Sanity CMS", "GitHub", "Vercel", "ClickUp", "Claude", "narzędzia Microsoft"],
     aiToolsTitle: "Narzędzia AI",
     aiTools: [
       { label: "OpenAI", src: "/images/about/openai.webp" },
-      { label: "Gemini", src: "/images/about/gemini.webp" },
-      { label: "Perplexity", src: "/images/about/perplexity.webp" },
-      { label: "Copilot", src: "/images/about/copilot.webp" }
+      { label: "Gemini", src: "/images/about/googlegemini.svg" },
+      { label: "Perplexity", src: "/images/about/perplexity.svg" },
+      { label: "Copilot", src: "/images/about/copilot.webp" },
+      { label: "Claude", src: "/images/about/claude.svg" }
     ],
     contactTitle: "Kontakt",
     contactDetails: [
@@ -169,7 +186,7 @@ export const aboutCopy: Record<Locale, AboutCopy> = {
     tools: [
       {
         title: "Project management tools",
-        items: ["Jira", "Confluence", "MS Project", "Azure DevOps", "Trello", "Kanban"]
+        items: ["Jira", "Confluence", "MS Project", "Azure DevOps", "Trello", "ClickUp", "Kanban"]
       },
       {
         title: "Graphic and website design tools",
@@ -184,21 +201,21 @@ export const aboutCopy: Record<Locale, AboutCopy> = {
         items: ["BPMN", "backlog refinement", "risk matrix", "stakeholder matrix", "project workshops"]
       }
     ],
-    toolLogosTitle: "Tool graphics from the source page",
+    toolLogosTitle: "Tools I work with",
     toolLogos: [
-      { label: "Canva", src: "/images/about/canva.webp" },
+      { label: "Canva", src: "/images/about/canva.svg" },
       { label: "WebWave", src: "/images/about/webwave.webp" },
-      { label: "Figma", src: "/images/about/figma.webp" },
+      { label: "Figma", src: "/images/about/figma.svg" },
       { label: "Microsoft Office", src: "/images/about/microsoft-office.webp" },
-      { label: "Jira", src: "/images/about/jira.webp" },
-      { label: "Azure DevOps", src: "/images/about/azure-devops.webp" },
-      { label: "Confluence", src: "/images/about/confluence.webp" },
-      { label: "Asana", src: "/images/about/asana.webp" },
+      { label: "Jira", src: "/images/about/jira.svg" },
+      { label: "Azure DevOps", src: "/images/about/azuredevops.svg" },
+      { label: "Confluence", src: "/images/about/confluence.svg" },
+      { label: "Asana", src: "/images/about/asana.svg" },
       { label: "MS Project", src: "/images/about/ms-project.png" },
-      { label: "draw.io", src: "/images/about/drawio.webp" },
-      { label: "Discord", src: "/images/about/discord.webp" },
-      { label: "Slack", src: "/images/about/slack.webp" },
-      { label: "Mattermost", src: "/images/about/mattermost.png" }
+      { label: "draw.io", src: "/images/about/diagramsdotnet.svg" },
+      { label: "Discord", src: "/images/about/discord.svg" },
+      { label: "Slack", src: "/images/about/slack.svg" },
+      { label: "Mattermost", src: "/images/about/mattermost.svg" }
     ],
     languagesTitle: "Languages",
     languages: [
@@ -213,13 +230,14 @@ export const aboutCopy: Record<Locale, AboutCopy> = {
       "Professional experience as an electronics technician"
     ],
     stackTitle: "Technology stack",
-    stackItems: ["Next.js", "React", "TypeScript", "HTML", "CSS", "Sanity CMS", "Microsoft tools"],
+    stackItems: ["Next.js", "React", "TypeScript", "HTML", "CSS", "Sanity CMS", "GitHub", "Vercel", "ClickUp", "Claude", "Microsoft tools"],
     aiToolsTitle: "AI tools",
     aiTools: [
       { label: "OpenAI", src: "/images/about/openai.webp" },
-      { label: "Gemini", src: "/images/about/gemini.webp" },
-      { label: "Perplexity", src: "/images/about/perplexity.webp" },
-      { label: "Copilot", src: "/images/about/copilot.webp" }
+      { label: "Gemini", src: "/images/about/googlegemini.svg" },
+      { label: "Perplexity", src: "/images/about/perplexity.svg" },
+      { label: "Copilot", src: "/images/about/copilot.webp" },
+      { label: "Claude", src: "/images/about/claude.svg" }
     ],
     contactTitle: "Contact",
     contactDetails: [
@@ -233,7 +251,7 @@ export function AboutPage({ locale }: { locale: Locale }) {
   const copy = aboutCopy[locale];
 
   return (
-    <main className="site-shell">
+    <main className={`site-shell ${styles.about}`}>
       <SiteNavigation locale={locale} brandLine={copy.brandLine} links={copy.nav} otherLocale={copy.otherLocale} />
 
       <section className="about-hero">
@@ -246,6 +264,8 @@ export function AboutPage({ locale }: { locale: Locale }) {
           <SiteImage src="/images/about/mateusz-about.webp" alt="Mateusz Florczak" />
         </div>
       </section>
+
+      <CertificateGallery locale={locale} />
 
       <section className="section">
         <div className="section-header">
@@ -292,7 +312,7 @@ export function AboutPage({ locale }: { locale: Locale }) {
         <div className="logo-grid">
           {copy.toolLogos.map((logo) => (
             <figure className="logo-tile" key={logo.label}>
-              <SiteImage src={logo.src} alt={logo.label} />
+              <SiteImage src={logo.src} alt={logo.label} style={logoSize(logo.src)} />
               <figcaption>{logo.label}</figcaption>
             </figure>
           ))}
@@ -330,21 +350,27 @@ export function AboutPage({ locale }: { locale: Locale }) {
               <span key={item}>{item}</span>
             ))}
           </div>
+          <div className={styles.stackLogos}>
+            {stackLogos.map((tool) => (
+              <figure className="logo-tile compact-logo" key={tool.label}>
+                <SiteImage src={tool.src} alt={tool.label} width={64} height={64} style={logoSize(tool.src)} />
+                <figcaption>{tool.label}</figcaption>
+              </figure>
+            ))}
+          </div>
         </div>
         <div>
           <h2>{copy.aiToolsTitle}</h2>
           <div className="mini-logo-grid">
             {copy.aiTools.map((tool) => (
               <figure className="logo-tile compact-logo" key={tool.label}>
-                <SiteImage src={tool.src} alt={tool.label} />
+                <SiteImage src={tool.src} alt={tool.label} style={logoSize(tool.src)} />
                 <figcaption>{tool.label}</figcaption>
               </figure>
             ))}
           </div>
         </div>
       </section>
-
-      <CertificateGallery locale={locale} />
 
       <section className="section" id="contact">
         <div className="contact-band compact">
@@ -361,4 +387,5 @@ export function AboutPage({ locale }: { locale: Locale }) {
     </main>
   );
 }
+
 
